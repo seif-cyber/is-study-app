@@ -269,6 +269,91 @@
 
 ---
 
+## 9. 🧑‍🏫 إضافات من السكشن (Sec 9: Deadlock)
+
+### طرق التعامل مع الـ Deadlock (صياغة السكشن)
+
+1. نضمن إن النظام **عمره ما يدخل deadlock**: **Prevention** أو **Avoidance**.
+2. نسمح للنظام **يدخل deadlock وبعدين نعمل recover**.
+3. **نتجاهل المشكلة** ونعمل نفسنا إن الـ deadlock مش بيحصل ← **وده اللي معظم أنظمة التشغيل بتعمله** (Ostrich approach).
+
+### كسر الشروط (Prevention) — أمثلة السكشن
+
+| الشرط | ينفع يتكسر؟ | إزاي / ليه |
+|---|---|---|
+| **Mutual exclusion** | **لأ** (غالبًا) | بعض الموارد **non-sharable** (زي الطابعة). الموارد الـ **sharable** (زي **read-only files**) ممكن تتوصل في نفس الوقت |
+| **Hold and wait** | **آه** | الـ process تطلب مورد **بس لو مش ماسكة أي حاجة**، أو تطلب **كل مواردها قبل ما تبدأ** · العيوب: **low resource utilization** و **starvation ممكنة** |
+| **No preemption** | **آه** | لو process ماسكة موارد وطلبت مورد مش متاح ← **تسيب كل اللي ماسكاه** (مثال: Word ماسك حاجة وطلب حاجة Excel ماسكها ← يسيب) |
+| **Circular wait** | **آه** | **ترتيب للموارد**، دايمًا اطلب بالترتيب R1 ← R2 ← R3 |
+
+### أنواع موارد بأمثلة
+
+| **Shared / Reusable** (بتفضل موجودة) | **Consumable** (بتخلص بعد الاستخدام) |
+|---|---|
+| CPU time · RAM · Printers · Hard disk · Network bandwidth · Database connections | Message في queue · Semaphore signal · ورق الطباعة · Tokens · نتيجة instruction في الـ pipeline |
+
+| **Preemptable** (الـ OS ياخدها) | **Non-preemptable** (لازم تستنى لحد ما تتساب) |
+|---|---|
+| CPU time (context switching) · RAM pages (virtual memory) · Network bandwidth · I/O channel time-slicing | Printer in use · File lock · Semaphore lock · Database transaction lock · Memory allocated to a process |
+
+> [!TIP]
+> الموارد الـ **non-preemptable** هي اللي ممكن تعمل **deadlock**، لأن الـ OS **مضطر يستنى**.
+
+### Prevention vs Avoidance
+
+| | **Prevention** | **Avoidance** |
+|---|---|---|
+| الاستراتيجية | **نمنع شرط** من الأربعة يحصل | **نشيّك على الأمان** قبل ما نوافق |
+| إمتى بيتطبق | **قبل** (قواعد التخصيص) | **أثناء** تخصيص الموارد |
+| المرونة | **صارمة جدًا** | **أكتر مرونة** |
+| الموارد | **ممكن تتهدر** | **استغلال أحسن** |
+| الضمان | الـ deadlock **مستحيل يحصل** | الـ deadlock **مش هيحصل لو الخوارزمية اشتغلت صح** |
+| العيوب | restrictive · wasteful · low efficiency | لازم **نعرف الاحتياجات مقدمًا** · **أعقد وأغلى** في المتابعة |
+
+### تمرين: اوصف الـ Resource-Allocation Graph
+
+> [!EXAMPLE]
+> **الـ graph فيه:**
+> - **3 processes**: P1، P2، P3.
+> - **4 resources**: R1 (**1 instance**)، R2 (**2 instances**)، R3 (**1 instance**)، R4 (**3 instances**).
+>
+> **الوصف:**
+> - P1 **ماسكة** instance من R2، و**طالبة** instance من R1.
+> - P2 **ماسكة** instance من R2 و instance من R1، و**طالبة** instance من R3.
+> - P3 **ماسكة** instance من R3.
+>
+> **هل فيه deadlock؟** لأ: P3 مش طالبة حاجة، فهتخلص وتسيب R3 ← P2 تاخد R3 وتخلص وتسيب R1 و R2 ← P1 تاخد R1 وتخلص. **مفيش cycle**.
+
+### الكود في Python (Deadlock)
+
+```python
+resource_a = threading.Lock()
+resource_b = threading.Lock()
+
+def thread_function_1():
+    with resource_a:                 # Thread 1 locks A first
+        print("Thread 1 acquired resource A")
+        time.sleep(1)
+        print("Thread 1 waiting for resource B")
+        with resource_b:             # ...then waits for B
+            print("Thread 1 acquired resource B")
+
+def thread_function_2():
+    with resource_b:                 # Thread 2 locks B first
+        print("Thread 2 acquired resource B")
+        time.sleep(1)
+        print("Thread 2 waiting for resource A")
+        with resource_a:             # ...then waits for A → DEADLOCK
+            print("Thread 2 acquired resource A")
+```
+
+**الـ output:** "Thread 1 acquired resource A" · "Thread 2 acquired resource B" · "Thread 1 waiting for resource B" · "Thread 2 waiting for resource A" ← **والبرنامج يقف للأبد** (circular wait).
+
+> [!TIP]
+> الحل (**circular wait prevention**): خلّي **الاتنين يطلبوا الـ locks بنفس الترتيب** (A الأول وبعدين B).
+
+---
+
 ## ✅ خلاصة المحاضرة في 10 نقط
 
 1. **Deadlock**: كل process في المجموعة blocked ومستنية event من process تانية blocked في نفس المجموعة · **مفيش حل efficient**.
