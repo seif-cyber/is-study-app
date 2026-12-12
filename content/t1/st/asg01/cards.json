@@ -1,0 +1,30 @@
+[
+ {
+  "front": "Define information storage.",
+  "back": "Information storage is the method of saving digital or physical data so that it can be accessed, updated, or managed in the future. In computing, data is stored as bits (0s and 1s) on storage devices."
+ },
+ {
+  "front": "Define Big Data and describe its ecosystem.",
+  "back": "Big Data refers to data sets (structured and unstructured) whose size and complexity exceed the ability of traditional software tools to capture, store, manage and process them efficiently. Sources: business transactions, web pages, videos, images, e-mails…"
+ },
+ {
+  "front": "What are the key challenges in managing information in modern organizations?",
+  "back": "Explosive data growth (copies, backups and reuse make storage and scaling hard). Dependency on information and its changing value over time. Data quality and integration from different systems. Security, privacy and compliance (e.g. GDPR). Accessibility,…"
+ },
+ {
+  "front": "What are the main core elements of a data center?",
+  "back": "Five core elements: Application (business logic), Database / DBMS (organizes data in tables), Server and operating system (platform that runs applications and databases), Network (communication between clients, servers and storage) and Storage array…"
+ },
+ {
+  "front": "What are the key characteristics of data center elements?",
+  "back": "Availability (data accessible when needed), Security (prevent unauthorized access), Scalability (add resources without interrupting business), Performance (serve requests quickly), Data integrity (data stays correct as written), Capacity (enough space) and…"
+ },
+ {
+  "front": "Define virtualization and cloud computing, and describe their relationship.",
+  "back": "Virtualization creates virtual representations of servers, storage and networks; software imitates hardware so several virtual machines run on one physical machine, improving hardware utilization."
+ },
+ {
+  "front": "What are the three key activities involved in managing a data center's storage infrastructure?",
+  "back": "Monitoring: continuous tracking of security, performance, accessibility and capacity. Reporting: periodic reports on performance, capacity and utilization for decisions and cost allocation. Provisioning: supplying the hardware, software and resources…"
+ }
+]

@@ -1,0 +1,134 @@
+[
+ {
+  "topic": "Mid 2026",
+  "q": "Monitoring activity in the data center means:",
+  "choices": [
+   "Periodic reports on performance",
+   "Continuous tracking of security and performance",
+   "Ensuring future users",
+   "Allocating needed resources"
+  ],
+  "answer": 1,
+  "explain": "Monitoring = مستمر · Reporting = دوري · Provisioning = تخصيص موارد."
+ },
+ {
+  "topic": "Mid 2026",
+  "q": "A typical USB flash drive does NOT include a:",
+  "choices": [
+   "Magnetic platter",
+   "USB connector",
+   "Mass storage controller",
+   "Memory chip"
+  ],
+  "answer": 0,
+  "explain": "الفلاش مفيهوش أجزاء متحركة ولا platters."
+ },
+ {
+  "topic": "Mid 2026",
+  "q": "Which RAID level is known as \"Mirrored Stripes\" and is the gold standard for high-performance databases?",
+  "choices": [
+   "RAID 6",
+   "RAID 5",
+   "RAID 0",
+   "RAID 10"
+  ],
+  "answer": 3,
+  "explain": "RAID 1+0."
+ },
+ {
+  "topic": "Mid 2026",
+  "q": "Block-level striping with distributed parity is:",
+  "choices": [
+   "RAID 3",
+   "RAID 4",
+   "RAID 5",
+   "RAID 6"
+  ],
+  "answer": 2,
+  "explain": "RAID 3 byte-level · RAID 4 dedicated parity · RAID 6 double parity."
+ },
+ {
+  "topic": "Mid 2026",
+  "q": "Storage provisioning helps organizations to:",
+  "choices": [
+   "Provide physical connections for hosts",
+   "Improve resource utilization",
+   "Manage cache",
+   "Accelerate read and write operations"
+  ],
+  "answer": 1,
+  "explain": "الـ provisioning بيخصص التخزين بكفاءة."
+ },
+ {
+  "topic": "Mid 2026",
+  "q": "Which component connects a server to a Fibre Channel SAN?",
+  "choices": [
+   "HBA",
+   "LUN",
+   "RAID",
+   "SP"
+  ],
+  "answer": 0,
+  "explain": "Host Bus Adapter."
+ },
+ {
+  "topic": "Mid 2026",
+  "q": "Two identical disks configured to store identical copies of the same data use:",
+  "choices": [
+   "RAID 0 (striping)",
+   "RAID 5 (distributed parity)",
+   "RAID 3 (dedicated parity)",
+   "RAID 1 (mirroring)"
+  ],
+  "answer": 3,
+  "explain": "Mirroring، و 50% سعة usable."
+ },
+ {
+  "topic": "Mid 2026",
+  "q": "The usable capacity of a RAID 1 set of two 1 TB disks is:",
+  "choices": [
+   "2 TB",
+   "0.5 TB",
+   "1 TB",
+   "1.5 TB"
+  ],
+  "answer": 2,
+  "explain": "نسختين من نفس البيانات ← 50%."
+ },
+ {
+  "topic": "Mid 2026",
+  "q": "A Storage Area Network (SAN) provides access to storage at the:",
+  "choices": [
+   "File level over the LAN",
+   "Block level over a dedicated network",
+   "Object level over REST APIs",
+   "Byte level over USB"
+  ],
+  "answer": 1,
+  "explain": "SAN = block level · NAS = file level."
+ },
+ {
+  "topic": "Mid 2026",
+  "q": "Which is NOT a capability of SAN management software?",
+  "choices": [
+   "Encapsulating SCSI commands in IP packets",
+   "Centralized view",
+   "Device mapping",
+   "Zoning"
+  ],
+  "answer": 0,
+  "explain": "ده iSCSI مش management software."
+ },
+ {
+  "topic": "Mid 2026",
+  "q": "Which is a disadvantage of DAS?",
+  "choices": [
+   "It is expensive and complex",
+   "It needs Fibre Channel switches",
+   "It has slow access for a single system",
+   "It cannot be easily shared between hosts"
+  ],
+  "answer": 3,
+  "explain": "DAS بسيط ورخيص بس مش بيتشارك."
+ }
+]

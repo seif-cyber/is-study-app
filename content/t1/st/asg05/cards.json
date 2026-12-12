@@ -1,0 +1,46 @@
+[
+ {
+  "front": "What are the components of SAN?",
+  "back": "Three main parts: servers, network infrastructure and storage, detailed as: (1) node ports (on HBAs and storage front-end adapters, full-duplex Tx/Rx); (2) cabling (optical fiber for long distances / front end, copper for short back-end links) and…"
+ },
+ {
+  "front": "What are the key capabilities of SAN management software?",
+  "back": "It is the brain of the SAN: (1) centralized view of the whole SAN from one console; (2) resource management of storage devices, switches, servers and HBAs; (3) device mapping of how arrays, servers and switches connect; (4) monitoring and alerts for faults…"
+ },
+ {
+  "front": "What are the key features of the Fibre Channel architecture?",
+  "back": "High speed: 1 Gb/s up to 128 Gb/s. Multiple media: optical fiber and copper. Full duplex: data in both directions at the same time. Scalable: a fabric can theoretically support about 15 million nodes. Standardized by the ANSI T11 committee. High bandwidth,…"
+ },
+ {
+  "front": "Write short notes about zoning.",
+  "back": "Zoning is an FC switch function that logically segments the nodes of a fabric into groups (zones) that can communicate only with each other. When devices log in to the fabric they register with the name server; zoning restricts discovery so only members of…"
+ },
+ {
+  "front": "Compare between zoning types.",
+  "back": "| | Port (hard) zoning | WWN (soft) zoning | Mixed zoning |"
+ },
+ {
+  "front": "What are the advantages and disadvantages of iSCSI SAN?",
+  "back": "Advantages: cost-effective (uses existing Ethernet, no FC hardware); flexible over LAN, WAN or internet; scalable; compatible with most operating systems and hypervisors; easier to deploy and manage. Disadvantages: performance depends on Ethernet speed and…"
+ },
+ {
+  "front": "How does iSCSI SAN work?",
+  "back": "The initiator (host, using a software initiator with a normal NIC or an iSCSI HBA) issues a SCSI command → the command is encapsulated in TCP/IP packets → transmitted over the IP/Ethernet network → the target (storage) decapsulates and executes it → the…"
+ },
+ {
+  "front": "What are the advantages and disadvantages of FCIP SAN?",
+  "back": "Advantages: extends SANs over long distances using IP; cheaper than dedicated fiber; supports business continuity (DR, remote replication); compatible with existing FC SANs; works over any IP WAN. Disadvantages: higher latency; TCP/IP processing overhead;…"
+ },
+ {
+  "front": "How does FCIP (Fibre Channel over IP) work?",
+  "back": "Encapsulation: FC frames are placed inside IP (TCP/IP) packets by FCIP gateways. Transport: packets travel over the IP network (LAN, WAN, internet) beyond fiber distance limits. De-encapsulation: at the remote end the IP header is removed and the FC frame…"
+ },
+ {
+  "front": "What are the advantages and disadvantages of FCoE SAN?",
+  "back": "Advantages: fewer cables, adapters and switches (LAN and SAN on one Ethernet); lower operating cost; integrates existing FC with modern Ethernet; high bandwidth (10/25/40/100 GbE); one unified fabric simplifies the data center. Disadvantages: needs…"
+ },
+ {
+  "front": "How does FCoE work?",
+  "back": "Encapsulation: FC frames are placed directly inside Ethernet frames (not IP). Transmission: over lossless Ethernet using Data Center Bridging (DCB). Decapsulation: Ethernet headers are removed and FC frames reach the storage. Unified fabric: LAN and SAN…"
+ }
+]

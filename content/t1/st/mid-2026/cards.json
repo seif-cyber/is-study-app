@@ -1,0 +1,7 @@
+[
+ {"front":"Storage Mid 2026: MCQ","back":"Monitoring = continuous · free internet ≠ challenge · flash ≠ platter · DBMS = bridge · Platter · NCQ · Strips · Parity · RAID 10 · RAID 5 · Front-end ports · Read hit · LUN · utilization · HBA · Copper"},
+ {"front":"DAS: مميزات وعيوب","back":"✅ بسيط ورخيص وسريع لنظام واحد · ❌ مش بيتشارك، توسع محدود، الـ backup على كل host"},
+ {"front":"ديسكين بنفس البيانات","back":"RAID 1 (mirroring): قراءة سريعة، كتابة مرتين، 50% سعة، يستحمل عطل ديسك"},
+ {"front":"ISS: التعريف والوظايف","back":"Advanced array (cache + virtualization) · أداء · حماية (RAID) · provisioning · توافر · توسع"},
+ {"front":"SAN management capabilities","back":"Centralized view · Resource management · Device mapping · Monitoring & alerts · Zoning"}
+]

@@ -1,0 +1,146 @@
+[
+ {
+  "topic": "Assignment 8",
+  "q": "What is the main goal of Business Continuity (BC)?",
+  "choices": [
+   "To improve marketing strategies",
+   "To ensure business operations continue during disruptions",
+   "To reduce employee workload",
+   "To increase profit margins"
+  ],
+  "answer": 1,
+  "explain": "استمرار الشغل."
+ },
+ {
+  "topic": "Assignment 8",
+  "q": "Which of the following is NOT a key parameter of Information Availability?",
+  "choices": [
+   "Reliability",
+   "Accessibility",
+   "Timeliness",
+   "Profitability"
+  ],
+  "answer": 3,
+  "explain": "Reliability · Accessibility · Timeliness."
+ },
+ {
+  "topic": "Assignment 8",
+  "q": "Which of the following is considered an unplanned outage?",
+  "choices": [
+   "System maintenance",
+   "Backup process",
+   "Database corruption",
+   "Reporting jobs"
+  ],
+  "answer": 2,
+  "explain": "Corruption = unplanned."
+ },
+ {
+  "topic": "Assignment 8",
+  "q": "How is Information Availability (IA) calculated in terms of uptime and downtime?",
+  "choices": [
+   "IA = system downtime / (system uptime + system downtime)",
+   "IA = system uptime / (system uptime + system downtime)",
+   "IA = MTTR / MTBF",
+   "IA = total revenue / total cost"
+  ],
+  "answer": 1,
+  "explain": "uptime ÷ الإجمالي."
+ },
+ {
+  "topic": "Assignment 8",
+  "q": "What does MTBF stand for?",
+  "choices": [
+   "Maximum Time Before Failure",
+   "Mean Time Between Failures",
+   "Mean Time to Backup",
+   "Maximum Time Between Backups"
+  ],
+  "answer": 1,
+  "explain": "MTBF."
+ },
+ {
+  "topic": "Assignment 8",
+  "q": "What does MTTR measure?",
+  "choices": [
+   "Time between system failures",
+   "Time to repair a failed component",
+   "Average downtime per week",
+   "Backup frequency"
+  ],
+  "answer": 1,
+  "explain": "Mean Time To Repair."
+ },
+ {
+  "topic": "Assignment 8",
+  "q": "What is the difference between Disaster Recovery and Disaster Restart?",
+  "choices": [
+   "DR restores from backups, DRR uses replicated copies",
+   "DR uses replication, DRR uses backups",
+   "DR is only for hardware, DRR is only for software",
+   "DR and DRR are the same"
+  ],
+  "answer": 0,
+  "explain": "Recovery = backup · Restart = replication."
+ },
+ {
+  "topic": "Assignment 8",
+  "q": "If the RPO is 1 hour, it means:",
+  "choices": [
+   "Systems must be restored within 1 hour",
+   "Data loss cannot exceed 1 hour",
+   "Backup is done every day",
+   "Maximum downtime is unlimited"
+  ],
+  "answer": 1,
+  "explain": "RPO = أقصى فقد بيانات."
+ },
+ {
+  "topic": "Assignment 8",
+  "q": "Recovery-Time Objective (RTO) defines:",
+  "choices": [
+   "Maximum acceptable downtime",
+   "Maximum data loss",
+   "Backup frequency",
+   "Storage replication speed"
+  ],
+  "answer": 0,
+  "explain": "RTO = أقصى downtime."
+ },
+ {
+  "topic": "Assignment 8",
+  "q": "What is a Single Point of Failure (SPOF)?",
+  "choices": [
+   "A component whose failure does not affect the system",
+   "A component whose failure can terminate the availability of the entire system",
+   "A backup server",
+   "A replicated storage array"
+  ],
+  "answer": 1,
+  "explain": "SPOF."
+ },
+ {
+  "topic": "Assignment 8",
+  "q": "Which of the following is a fault-tolerance mechanism?",
+  "choices": [
+   "Server clustering",
+   "Marketing strategy",
+   "Profit calculation",
+   "Employee training"
+  ],
+  "answer": 0,
+  "explain": "Clustering."
+ },
+ {
+  "topic": "Assignment 8",
+  "q": "Multipathing software primarily improves:",
+  "choices": [
+   "Employee productivity",
+   "Data availability and I/O performance",
+   "Marketing efficiency",
+   "Profit margins"
+  ],
+  "answer": 1,
+  "explain": "Path failover + load sharing."
+ }
+]

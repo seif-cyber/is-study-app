@@ -1,0 +1,74 @@
+[
+ {
+  "topic": "Assignment 9",
+  "q": "Which of the following best describes a backup?",
+  "choices": [
+   "Long-term data storage for compliance",
+   "A copy of production data used for recovery",
+   "An archive of historical records",
+   "Temporary cache for high-speed access"
+  ],
+  "answer": 1,
+  "explain": "Backup = نسخة للاسترجاع."
+ },
+ {
+  "topic": "Assignment 9",
+  "q": "Which backup type copies only the data changed since the last full or incremental backup?",
+  "choices": [
+   "Full backup",
+   "Incremental backup",
+   "Differential backup",
+   "PIT backup"
+  ],
+  "answer": 1,
+  "explain": "Incremental."
+ },
+ {
+  "topic": "Assignment 9",
+  "q": "What is the main advantage of hot backups?",
+  "choices": [
+   "Maximum data consistency",
+   "No downtime for users",
+   "Simpler restore process",
+   "Minimal disk space usage"
+  ],
+  "answer": 1,
+  "explain": "مفيش downtime."
+ },
+ {
+  "topic": "Assignment 9",
+  "q": "Which backup method requires stopping the application to ensure consistency?",
+  "choices": [
+   "Hot backup",
+   "Cold backup",
+   "Incremental backup",
+   "NDMP 3-way backup"
+  ],
+  "answer": 1,
+  "explain": "Cold."
+ },
+ {
+  "topic": "Assignment 9",
+  "q": "Which topology offloads backup traffic from the LAN using SAN?",
+  "choices": [
+   "LAN-based backup",
+   "Mixed topology",
+   "SAN-based backup",
+   "Server-based backup"
+  ],
+  "answer": 2,
+  "explain": "SAN-based = LAN-free."
+ },
+ {
+  "topic": "Assignment 9",
+  "q": "An end-to-end backup solution ensures:",
+  "choices": [
+   "Only local backups are performed",
+   "Protection from data collection to recovery for all systems",
+   "Archival of old data only",
+   "Backup exclusively to tape"
+  ],
+  "answer": 1,
+  "explain": "حماية من الأول للآخر."
+ }
+]

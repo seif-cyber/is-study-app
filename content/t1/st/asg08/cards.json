@@ -1,0 +1,30 @@
+[
+ {
+  "front": "What is Business Continuity (BC)?",
+  "back": "BC is the discipline of ensuring an organization can continue operating with minimal disruption during and after unexpected events. It covers preparing for, responding to and recovering from outages, addressing both service unavailability and degraded…"
+ },
+ {
+  "front": "Why do we need business continuity?",
+  "back": "To keep the business running during crises and recover quickly; minimize downtime and financial loss; protect customer trust; ensure availability of critical services; meet regulatory compliance; and increase organizational resilience."
+ },
+ {
+  "front": "What is Information Availability (IA)?",
+  "back": "IA is the ability of the infrastructure to function according to business expectations during its specified time of operation. It is defined by reliability, accessibility and timeliness, and is calculated as IA = system uptime / (system uptime + system…"
+ },
+ {
+  "front": "Compare and contrast disaster recovery, disaster restart, RTO and RPO.",
+  "back": "Disaster recovery: coordinated restoration of systems and data after a disaster by restoring a backup copy and applying logs to a known point of consistency (backup technology). Disaster restart: restarting operations using mirrored, consistent copies of…"
+ },
+ {
+  "front": "Describe the various methods for implementing fault tolerance in IT infrastructure.",
+  "back": "Eliminate single points of failure by redundancy: multiple HBAs (HBA failure), multiple fabrics/switches (switch failure), multiple storage array ports, RAID (disk failure), a storage array at a remote site (site failure) and server clustering (server…"
+ },
+ {
+  "front": "What are the main objectives of BIA?",
+  "back": "The Business Impact Analysis identifies and evaluates the financial, operational and service impact of disruptions. Its tasks: identify critical business processes; identify their attributes (applications, databases, hardware, software); estimate the cost…"
+ },
+ {
+  "front": "What are the solutions and supporting technologies that enable business continuity and uninterrupted data availability?",
+  "back": "Backup and recovery (to disk or tape, frequency based on RPO/RTO); local storage array replication; remote storage array replication; host-based replication (applications or LVMs). Supporting these: fault-tolerant configurations (no SPOF), multipathing…"
+ }
+]

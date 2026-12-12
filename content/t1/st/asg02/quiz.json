@@ -1,0 +1,322 @@
+[
+ {
+  "topic": "Assignment 2",
+  "q": "………… is built with NAND flash memory, much faster performance, durability (no moving parts), and energy efficiency compared to HDDs.",
+  "choices": [
+   "Magnetic Tapes",
+   "Punch Cards",
+   "Optical Storage",
+   "Solid-State Drives (SSDs)"
+  ],
+  "answer": 3,
+  "explain": "SSD = NAND flash."
+ },
+ {
+  "topic": "Assignment 2",
+  "q": "………… are one of the most advanced storage technologies used today in data centers, enterprise systems, and personal computing.",
+  "choices": [
+   "Magnetic Tapes",
+   "Punch Cards",
+   "NVMe Drives",
+   "Optical Storage"
+  ],
+  "answer": 2,
+  "explain": "NVMe الأحدث والأسرع."
+ },
+ {
+  "topic": "Assignment 2",
+  "q": "………… is small form-factor, non-volatile storage used in USB drives, smartphones, and embedded systems.",
+  "choices": [
+   "Flash Memory",
+   "Punch Cards",
+   "NVMe Drives",
+   "Optical Storage"
+  ],
+  "answer": 0,
+  "explain": "Flash memory."
+ },
+ {
+  "topic": "Assignment 2",
+  "q": "………… acts as a bridge between applications and storage, ensuring data is efficiently organized, retrieved, and managed.",
+  "choices": [
+   "NVMe Drives",
+   "Database management system",
+   "Server",
+   "Host"
+  ],
+  "answer": 1,
+  "explain": "الـ DBMS جسر بين التطبيقات والتخزين."
+ },
+ {
+  "topic": "Assignment 2",
+  "q": "………… is the computer where applications run and data is stored/retrieved.",
+  "choices": [
+   "NVMe Drives",
+   "Database management system",
+   "Server",
+   "Host"
+  ],
+  "answer": 3,
+  "explain": "تعريف الـ host."
+ },
+ {
+  "topic": "Assignment 2",
+  "q": "………… is the link between hosts and peripheral devices (e.g., storage, printers).",
+  "choices": [
+   "Connectivity",
+   "Database management system",
+   "Server",
+   "Host"
+  ],
+  "answer": 0,
+  "explain": "Connectivity."
+ },
+ {
+  "topic": "Assignment 2",
+  "q": "………… is a set of paths enabling data transfer within a computer.",
+  "choices": [
+   "Connectivity",
+   "Database management system",
+   "Bus",
+   "Host"
+  ],
+  "answer": 2,
+  "explain": "Bus."
+ },
+ {
+  "topic": "Assignment 2",
+  "q": "………… is a specialized outlet for host-to-external device connectivity.",
+  "choices": [
+   "Port",
+   "Database management system",
+   "Bus",
+   "Host"
+  ],
+  "answer": 0,
+  "explain": "Port."
+ },
+ {
+  "topic": "Assignment 2",
+  "q": "………… connect hosts to devices via copper or fiber.",
+  "choices": [
+   "Port",
+   "Cables",
+   "Bus",
+   "Host"
+  ],
+  "answer": 1,
+  "explain": "Cables."
+ },
+ {
+  "topic": "Assignment 2",
+  "q": "………… is an example of logical components of connectivity.",
+  "choices": [
+   "PCI",
+   "SCSI",
+   "IDE/ATA",
+   "All of them"
+  ],
+  "answer": 3,
+  "explain": "البروتوكولات كلها logical components."
+ },
+ {
+  "topic": "Assignment 2",
+  "q": "………… is a circular disk inside an HDD, coated with magnetic material on both sides to store data in binary form.",
+  "choices": [
+   "Platter",
+   "Controller",
+   "Spindle",
+   "Read/write head"
+  ],
+  "answer": 0,
+  "explain": "Platter."
+ },
+ {
+  "topic": "Assignment 2",
+  "q": "………… holds and connects all platters in an HDD and is powered by a motor that spins them at constant high speeds.",
+  "choices": [
+   "Platter",
+   "Controller",
+   "Spindle",
+   "Read/write head"
+  ],
+  "answer": 2,
+  "explain": "Spindle."
+ },
+ {
+  "topic": "Assignment 2",
+  "q": "………… holds the R/W heads and moves them to the correct position on the platter.",
+  "choices": [
+   "Platter",
+   "Controller",
+   "Spindle",
+   "The actuator arm"
+  ],
+  "answer": 3,
+  "explain": "Actuator arm."
+ },
+ {
+  "topic": "Assignment 2",
+  "q": "………… is a circuit board at the bottom of the disk drive containing a microprocessor, memory, circuitry, and firmware.",
+  "choices": [
+   "Platter",
+   "Controller",
+   "Spindle",
+   "The actuator arm"
+  ],
+  "answer": 1,
+  "explain": "Controller."
+ },
+ {
+  "topic": "Assignment 2",
+  "q": "Each track is divided into …………, the smallest addressable storage unit.",
+  "choices": [
+   "Controllers",
+   "Sectors",
+   "Spindle",
+   "Cylinder"
+  ],
+  "answer": 1,
+  "explain": "Sector = أصغر وحدة ليها عنوان."
+ },
+ {
+  "topic": "Assignment 2",
+  "q": "………… is the set of aligned tracks across all platter surfaces.",
+  "choices": [
+   "Controllers",
+   "Sectors",
+   "Spindle",
+   "Cylinder"
+  ],
+  "answer": 3,
+  "explain": "Cylinder."
+ },
+ {
+  "topic": "Assignment 2",
+  "q": "………… is the time for the R/W head to move to the correct track.",
+  "choices": [
+   "Seek time",
+   "Rotation time",
+   "Data rate transfer",
+   "Zoned Bit Recording (ZBR)"
+  ],
+  "answer": 0,
+  "explain": "Seek time."
+ },
+ {
+  "topic": "Assignment 2",
+  "q": "………… is the time for the platter to rotate the requested sector under the R/W head.",
+  "choices": [
+   "Seek time",
+   "Rotational time",
+   "Data rate transfer",
+   "Zoned Bit Recording (ZBR)"
+  ],
+  "answer": 1,
+  "explain": "Rotational latency."
+ },
+ {
+  "topic": "Assignment 2",
+  "q": "Faster spindle speeds reduce rotational latency.",
+  "choices": [
+   "True",
+   "False"
+  ],
+  "answer": 0,
+  "explain": "سرعة أعلى = latency أقل."
+ },
+ {
+  "topic": "Assignment 2",
+  "q": "Lower seek times improve random access performance.",
+  "choices": [
+   "True",
+   "False"
+  ],
+  "answer": 0,
+  "explain": "صح."
+ },
+ {
+  "topic": "Assignment 2",
+  "q": "………… is the average speed at which a disk drive delivers data to the Host Bus Adapter.",
+  "choices": [
+   "Seek time",
+   "Rotational time",
+   "Data rate transfer",
+   "Zoned Bit Recording (ZBR)"
+  ],
+  "answer": 2,
+  "explain": "Data transfer rate."
+ },
+ {
+  "topic": "Assignment 2",
+  "q": "………… is a technology used in SATA disk drives to improve performance by reordering commands for optimal execution.",
+  "choices": [
+   "Seek time",
+   "Rotational time",
+   "Native Command Queuing",
+   "Zoned Bit Recording (ZBR)"
+  ],
+  "answer": 2,
+  "explain": "NCQ."
+ },
+ {
+  "topic": "Assignment 2",
+  "q": "………… is a type of data storage attached directly to a computer without going through a network.",
+  "choices": [
+   "DAS",
+   "NAS",
+   "NCQ",
+   "SAN"
+  ],
+  "answer": 0,
+  "explain": "DAS."
+ },
+ {
+  "topic": "Assignment 2",
+  "q": "A typical USB flash drive includes …………",
+  "choices": [
+   "USB connector",
+   "Mass storage controller",
+   "Crystal oscillator",
+   "All of them"
+  ],
+  "answer": 3,
+  "explain": "كلهم من مكوناته."
+ },
+ {
+  "topic": "Assignment 2",
+  "q": "The key characteristics of a flash drive are …………",
+  "choices": [
+   "No moving parts",
+   "Interfaces",
+   "Non-volatile memory types",
+   "All of them"
+  ],
+  "answer": 3,
+  "explain": "كلهم."
+ },
+ {
+  "topic": "Assignment 2",
+  "q": "The advantages of a flash drive are …………",
+  "choices": [
+   "Faster data access",
+   "Lightweight",
+   "Compact and portable",
+   "All of them"
+  ],
+  "answer": 3,
+  "explain": "كلهم."
+ },
+ {
+  "topic": "Assignment 2",
+  "q": "The disadvantages of a flash drive are …………",
+  "choices": [
+   "Higher cost per GB",
+   "Limited write/erase cycles",
+   "Data recovery is more complex",
+   "All of them"
+  ],
+  "answer": 3,
+  "explain": "كلهم."
+ }
+]

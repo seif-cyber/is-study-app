@@ -1,0 +1,30 @@
+[
+ {
+  "front": "Define an Intelligent Storage System (ISS) and list its functions.",
+  "back": "An ISS is an advanced storage array that uses sophisticated software, cache management and virtualization techniques, adding intelligence at the controller level beyond plain RAID."
+ },
+ {
+  "front": "List briefly the functions of front-end ports and front-end controllers in an ISS.",
+  "back": "Front-end ports: provide the physical and logical connections to hosts; execute the transport protocols (SCSI, Fibre Channel, iSCSI); support redundancy for high availability. Front-end controllers: route data between the hosts and the cache over the…"
+ },
+ {
+  "front": "Explain briefly the cache and its two important types in an ISS.",
+  "back": "The cache is semiconductor memory where data is placed temporarily to reduce the time needed to service I/O requests. It hides the mechanical delays of disks (seek time and rotational latency): disk access takes milliseconds, cache access less than a…"
+ },
+ {
+  "front": "Compare between the techniques of write operations with cache.",
+  "back": "| | Write-back | Write-through | Write-around (cache bypass) |"
+ },
+ {
+  "front": "Discuss briefly the Logical Unit Number (LUN).",
+  "back": "A LUN is a logical volume created from physical drives or RAID-protected drive groups and presented to the host as if it were a physical disk. LUNs allow better disk utilization: a host that needs 200 GB gets a 200 GB LUN from a 1 TB disk, leaving the rest…"
+ },
+ {
+  "front": "Compare between traditional (thick) provisioning and virtual (thin) provisioning.",
+  "back": "| | Thick (traditional) | Thin (virtual) |"
+ },
+ {
+  "front": "Why is storage provisioning important?",
+  "back": "It allocates storage to hosts according to their capacity, availability and performance needs. Good provisioning improves resource utilization, avoids wasting unused capacity, reduces cost, supports growth (capacity planning) and ensures applications get…"
+ }
+]

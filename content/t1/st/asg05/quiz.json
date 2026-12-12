@@ -1,0 +1,134 @@
+[
+ {
+  "topic": "Assignment 5",
+  "q": "In …………, hosts and storage are connected via hubs.",
+  "choices": [
+   "Switched Fabric",
+   "IP-based SANs",
+   "FC-AL",
+   "FCIP"
+  ],
+  "answer": 2,
+  "explain": "FC-AL = arbitrated loop بالـ hubs."
+ },
+ {
+  "topic": "Assignment 5",
+  "q": "In …………, FC switches replaced hubs.",
+  "choices": [
+   "Switched Fabric",
+   "IP-based SANs",
+   "FC-AL",
+   "FCIP"
+  ],
+  "answer": 0,
+  "explain": "Switched fabric."
+ },
+ {
+  "topic": "Assignment 5",
+  "q": "In …………, we interconnect remote, geographically separated SANs.",
+  "choices": [
+   "Switched Fabric",
+   "IP-based SANs",
+   "FC-AL",
+   "FCIP"
+  ],
+  "answer": 3,
+  "explain": "FCIP بيربط SANs بعيدة."
+ },
+ {
+  "topic": "Assignment 5",
+  "q": "In FC SAN, ………… are used for short distances (up to 30 m) in back-end connections.",
+  "choices": [
+   "Copper cables",
+   "Optical fiber cables",
+   "Coaxial cable",
+   "Wire"
+  ],
+  "answer": 0,
+  "explain": "Copper للمسافات القصيرة."
+ },
+ {
+  "topic": "Assignment 5",
+  "q": "In FC SAN, ………… carry data as light signals and are used in front-end connections.",
+  "choices": [
+   "Copper cables",
+   "Optical fiber cables",
+   "Coaxial cable",
+   "Wire"
+  ],
+  "answer": 1,
+  "explain": "Optical fiber."
+ },
+ {
+  "topic": "Assignment 5",
+  "q": "………… are larger, more powerful versions of FC switches used in enterprise / data center SANs.",
+  "choices": [
+   "Directors",
+   "Switches",
+   "Hubs",
+   "Host"
+  ],
+  "answer": 0,
+  "explain": "Directors."
+ },
+ {
+  "topic": "Assignment 5",
+  "q": "………… is a node port used in Arbitrated Loop (FC-AL) topology.",
+  "choices": [
+   "NL_port",
+   "E_port",
+   "F_port",
+   "FL_port"
+  ],
+  "answer": 0,
+  "explain": "NL_port."
+ },
+ {
+  "topic": "Assignment 5",
+  "q": "………… is a switch port that connects to an N_port.",
+  "choices": [
+   "NL_port",
+   "E_port",
+   "F_port",
+   "FL_port"
+  ],
+  "answer": 2,
+  "explain": "F_port."
+ },
+ {
+  "topic": "Assignment 5",
+  "q": "………… is a switch port that connects to NL_ports in an FC-AL loop.",
+  "choices": [
+   "N_port",
+   "E_port",
+   "F_port",
+   "FL_port"
+  ],
+  "answer": 3,
+  "explain": "FL_port."
+ },
+ {
+  "topic": "Assignment 5",
+  "q": "………… is a port that connects two switches.",
+  "choices": [
+   "N_port",
+   "E_port",
+   "F_port",
+   "FL_port"
+  ],
+  "answer": 1,
+  "explain": "E_port (expansion)."
+ },
+ {
+  "topic": "Assignment 5",
+  "q": "………… is an FC switch function that enables nodes within the fabric to be logically segmented into groups that can communicate with each other.",
+  "choices": [
+   "Members",
+   "Zone Set",
+   "Zoning",
+   "All of them"
+  ],
+  "answer": 2,
+  "explain": "Zoning."
+ }
+]

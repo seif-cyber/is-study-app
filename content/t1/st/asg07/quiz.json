@@ -1,0 +1,164 @@
+[
+ {
+  "topic": "Assignment 7",
+  "q": "The cloud vendor of file storage is …………",
+  "choices": [
+   "Amazon EFS",
+   "AWS EBS",
+   "Amazon S3",
+   "All of them"
+  ],
+  "answer": 0,
+  "explain": "EFS = Elastic File System."
+ },
+ {
+  "topic": "Assignment 7",
+  "q": "The cloud vendor of block storage is …………",
+  "choices": [
+   "Amazon EFS",
+   "AWS EBS",
+   "Amazon S3",
+   "All of them"
+  ],
+  "answer": 1,
+  "explain": "EBS = Elastic Block Store."
+ },
+ {
+  "topic": "Assignment 7",
+  "q": "The cloud vendor of object storage is …………",
+  "choices": [
+   "Amazon EFS",
+   "AWS EBS",
+   "Amazon S3",
+   "All of them"
+  ],
+  "answer": 2,
+  "explain": "S3 = object storage."
+ },
+ {
+  "topic": "Assignment 7",
+  "q": "A hierarchical file system organizes data in the form of files and directories.",
+  "choices": [
+   "True",
+   "False"
+  ],
+  "answer": 0,
+  "explain": "صح."
+ },
+ {
+  "topic": "Assignment 7",
+  "q": "Cloud-based storage is offered by public and private cloud providers such as …………",
+  "choices": [
+   "Amazon S3",
+   "Microsoft Azure Blob Storage",
+   "Google Cloud Storage",
+   "All of them"
+  ],
+  "answer": 3,
+  "explain": "كلهم."
+ },
+ {
+  "topic": "Assignment 7",
+  "q": "In OSD, the metadata is the actual content.",
+  "choices": [
+   "True",
+   "False"
+  ],
+  "answer": 1,
+  "explain": "المحتوى = data · الـ metadata = وصف."
+ },
+ {
+  "topic": "Assignment 7",
+  "q": "The access protocol of OSD is …………",
+  "choices": [
+   "NFS",
+   "iSCSI",
+   "RESTful APIs",
+   "SMB"
+  ],
+  "answer": 2,
+  "explain": "REST APIs."
+ },
+ {
+  "topic": "Assignment 7",
+  "q": "The object-based storage model is best for …………",
+  "choices": [
+   "Databases",
+   "Unstructured data",
+   "OS storage",
+   "Structured data"
+  ],
+  "answer": 1,
+  "explain": "Unstructured data."
+ },
+ {
+  "topic": "Assignment 7",
+  "q": "OSD nodes are responsible for ………… across the system to ensure reliability.",
+  "choices": [
+   "Replication",
+   "Recovery",
+   "Data distribution",
+   "All of them"
+  ],
+  "answer": 3,
+  "explain": "كلهم."
+ },
+ {
+  "topic": "Assignment 7",
+  "q": "In OSD, ………… is responsible for synchronization, replication, and maintaining system coordination.",
+  "choices": [
+   "Internal Network",
+   "Storage",
+   "OSD nodes",
+   "Storage Pool"
+  ],
+  "answer": 0,
+  "explain": "Internal network."
+ },
+ {
+  "topic": "Assignment 7",
+  "q": "CAS is a specialized storage system for fixed or unchanging content, such as medical images, legal documents, e-mails or backups.",
+  "choices": [
+   "True",
+   "False"
+  ],
+  "answer": 0,
+  "explain": "صح."
+ },
+ {
+  "topic": "Assignment 7",
+  "q": "In CAS, each piece of data is assigned …………, typically generated using a cryptographic hash function (like MD5 or SHA-1) from the data's binary content.",
+  "choices": [
+   "CA",
+   "Content Address",
+   "Unique identifier",
+   "All of them"
+  ],
+  "answer": 3,
+  "explain": "الـ CA = content address = unique identifier."
+ },
+ {
+  "topic": "Assignment 7",
+  "q": "………… is a storage system that supports both file-level and block-level access from the same platform.",
+  "choices": [
+   "Unified storage",
+   "Multiprotocol storage",
+   "A & B",
+   "None of them"
+  ],
+  "answer": 2,
+  "explain": "Unified = multiprotocol."
+ },
+ {
+  "topic": "Assignment 7",
+  "q": "In unified storage, ………… is the core control unit that manages all data operations and communication with the physical disks.",
+  "choices": [
+   "Storage Controller",
+   "OSD Node",
+   "NAS Head",
+   "Storage Pool"
+  ],
+  "answer": 0,
+  "explain": "Storage controller."
+ }
+]

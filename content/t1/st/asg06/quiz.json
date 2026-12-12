@@ -1,0 +1,126 @@
+[
+ {
+  "topic": "Assignment 6",
+  "q": "A NAS device is optimized for file-serving tasks such as storing, retrieving, and accessing files for applications and clients.",
+  "choices": [
+   "True",
+   "False"
+  ],
+  "answer": 0,
+  "explain": "NAS = file server متخصص."
+ },
+ {
+  "topic": "Assignment 6",
+  "q": "NAS is dedicated solely to block services, running a real-time operating system tailored for block serving.",
+  "choices": [
+   "True",
+   "False"
+  ],
+  "answer": 1,
+  "explain": "NAS = file services مش block."
+ },
+ {
+  "topic": "Assignment 6",
+  "q": "In NAS, the file transfer speed is not as fast as DAS.",
+  "choices": [
+   "True",
+   "False"
+  ],
+  "answer": 0,
+  "explain": "من عيوب الـ NAS."
+ },
+ {
+  "topic": "Assignment 6",
+  "q": "The NAS operating system translates file I/O requests into block I/O on the storage media, retrieves the data, and converts it back to file-level I/O for clients.",
+  "choices": [
+   "True",
+   "False"
+  ],
+  "answer": 0,
+  "explain": "صح."
+ },
+ {
+  "topic": "Assignment 6",
+  "q": "In NAS, ………… is a structured way of storing and organizing data files.",
+  "choices": [
+   "File system",
+   "Block system",
+   "A & B",
+   "None of them"
+  ],
+  "answer": 0,
+  "explain": "File system."
+ },
+ {
+  "topic": "Assignment 6",
+  "q": "In NAS, ………… adds encryption for secure file transfer.",
+  "choices": [
+   "FTP",
+   "SFTP",
+   "IP",
+   "HTTP"
+  ],
+  "answer": 1,
+  "explain": "SFTP = secure FTP."
+ },
+ {
+  "topic": "Assignment 6",
+  "q": "In NAS, ………… provide connectivity between NAS and the IP network.",
+  "choices": [
+   "NICs",
+   "HTTP",
+   "FC",
+   "FTP"
+  ],
+  "answer": 0,
+  "explain": "NICs."
+ },
+ {
+  "topic": "Assignment 6",
+  "q": "In NAS, the file-sharing protocol for UNIX/Linux clients is …………",
+  "choices": [
+   "FTP",
+   "NFS",
+   "CIFS",
+   "FC"
+  ],
+  "answer": 1,
+  "explain": "NFS."
+ },
+ {
+  "topic": "Assignment 6",
+  "q": "In NAS, the file-sharing protocol for Windows clients is …………",
+  "choices": [
+   "FTP",
+   "NFS",
+   "CIFS",
+   "FC"
+  ],
+  "answer": 2,
+  "explain": "CIFS/SMB."
+ },
+ {
+  "topic": "Assignment 6",
+  "q": "………… is a self-contained system: NAS head, storage and OS all in one chassis.",
+  "choices": [
+   "Integrated NAS",
+   "Gateway NAS",
+   "NIC",
+   "All of them"
+  ],
+  "answer": 0,
+  "explain": "Integrated NAS."
+ },
+ {
+  "topic": "Assignment 6",
+  "q": "In …………, the NAS head is connected to a SAN back end.",
+  "choices": [
+   "Integrated NAS",
+   "Gateway NAS",
+   "NIC",
+   "All of them"
+  ],
+  "answer": 1,
+  "explain": "Gateway NAS."
+ }
+]

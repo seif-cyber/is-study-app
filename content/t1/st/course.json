@@ -93,6 +93,86 @@
       "title": "Ch10: Local & Remote Replication",
       "titleAr": "النسخ المحلي والبعيد",
       "pdf": "1AHueAqO0pyT32ZPnP6dP161m6QzA1pij"
+    },
+    {
+      "id": "asg01",
+      "kind": "section",
+      "n": 1,
+      "title": "Assignment 1: Introduction & Data Center (Solved)",
+      "titleAr": "أسايمنت 1: مقدمة ومركز البيانات",
+      "pdf": "1xSJwm4Ip-BKhk4m19rupWWWZuW9Td2mr"
+    },
+    {
+      "id": "asg02",
+      "kind": "section",
+      "n": 2,
+      "title": "Assignment 2: Data Center Environment & Disks (Solved)",
+      "titleAr": "أسايمنت 2: بيئة مركز البيانات والديسكات",
+      "pdf": "1Q6qiP_BSV6WNBkJD5Mo6ThIVkMfxS4kQ"
+    },
+    {
+      "id": "asg03",
+      "kind": "section",
+      "n": 3,
+      "title": "Assignment 3: RAID (Solved)",
+      "titleAr": "أسايمنت 3: RAID",
+      "pdf": "1VLrJsfAKh0KqDHXKgZweBzDDGr-S95wY"
+    },
+    {
+      "id": "asg04",
+      "kind": "section",
+      "n": 4,
+      "title": "Assignment 4: Intelligent Storage System (Solved)",
+      "titleAr": "أسايمنت 4: نظام التخزين الذكي",
+      "pdf": "1nJ4Aefvicd0M39dqfvTgTioPcc2DIU8M"
+    },
+    {
+      "id": "asg05",
+      "kind": "section",
+      "n": 5,
+      "title": "Assignment 5: Storage Area Networks (Solved)",
+      "titleAr": "أسايمنت 5: شبكات SAN",
+      "pdf": "1qNqWVVrchaEExHJbpmwmEeNCAlQTFmNX"
+    },
+    {
+      "id": "asg06",
+      "kind": "section",
+      "n": 6,
+      "title": "Assignment 6: Network-Attached Storage (Solved)",
+      "titleAr": "أسايمنت 6: التخزين المتصل بالشبكة NAS",
+      "pdf": "1zCdpU52KAGk8C1V83g8mF7Q-Maq7Ie9k"
+    },
+    {
+      "id": "asg07",
+      "kind": "section",
+      "n": 7,
+      "title": "Assignment 7: Object-Based & Unified Storage (Solved)",
+      "titleAr": "أسايمنت 7: التخزين الكائني والموحّد",
+      "pdf": "1RyOw1VG2nO7aYi3VS6Kl66RVOHPNhGzl"
+    },
+    {
+      "id": "asg08",
+      "kind": "section",
+      "n": 8,
+      "title": "Assignment 8: Business Continuity (Solved)",
+      "titleAr": "أسايمنت 8: استمرارية الأعمال",
+      "pdf": "1yyuvcj8mhk04vuZeLVYLhr8a6J9Lp8Ul"
+    },
+    {
+      "id": "asg09",
+      "kind": "section",
+      "n": 9,
+      "title": "Assignment 9: Backup and Recovery (Solved)",
+      "titleAr": "أسايمنت 9: النسخ الاحتياطي والاسترجاع",
+      "pdf": "16KSfeZH61bwOCNTBLQbtgTsEFmq273to"
+    },
+    {
+      "id": "mid-2026",
+      "kind": "section",
+      "n": 10,
+      "title": "Past Exam: Midterm 2026/2027 (Solved)",
+      "titleAr": "امتحان ميدترم 2026 بالحل",
+      "pdf": "1yGXb45wsOtZzy3s_STAaCCZpFsnOlFkU"
     }
   ]
 }

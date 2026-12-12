@@ -1,0 +1,22 @@
+[
+ {
+  "front": "What are the benefits of NAS?",
+  "back": "Efficiency: offloads file serving from general-purpose servers. Flexibility: serves UNIX and Windows clients with open-standard protocols. Centralized storage: less duplication, easier management and better protection. Simplified management from a central…"
+ },
+ {
+  "front": "What are the disadvantages of NAS?",
+  "back": "File transfer speed is not as fast as DAS. Requires basic networking knowledge. Features depend on the NAS chip and firmware. Shares the LAN, so heavy traffic can affect performance."
+ },
+ {
+  "front": "What are the components of NAS?",
+  "back": "NAS head (CPU and memory): the brain that handles file requests, runs the OS and manages I/O. NICs: connectivity between the NAS and the IP network (one or more for redundancy and throughput). Optimized operating system for file serving, which translates…"
+ },
+ {
+  "front": "Compare between integrated NAS and gateway NAS.",
+  "back": "| | Integrated NAS | Gateway NAS |"
+ },
+ {
+  "front": "Compare between SAN and NAS.",
+  "back": "| | NAS | SAN |"
+ }
+]

@@ -1,0 +1,34 @@
+[
+ {
+  "front": "Define the database management system (DBMS) and state its functions.",
+  "back": "A DBMS provides a structured way to store data in logically organized, interrelated tables. Functions: it optimizes storage and retrieval of data; when an application requests data, the DBMS processes the request and instructs the operating system to read…"
+ },
+ {
+  "front": "Define the host and what are the components of the host?",
+  "back": "The host (compute system) is the computer on which applications run and data is stored and retrieved. It can be physical (server, desktop, laptop) or a virtual machine."
+ },
+ {
+  "front": "Explain briefly the types of hard disk interfaces.",
+  "back": "IDE/ATA (PATA): older parallel interface, high performance at low cost; the most popular for older PCs. SATA: serial ATA, the most common interface for HDDs and SSDs in personal computers. SCSI / SAS: preferred in high-end servers; SAS (Serial-Attached…"
+ },
+ {
+  "front": "Write short notes about: platter, spindle, R/W heads, actuator arm assembly, controller, cylinder, sectors and tracks.",
+  "back": "Platter: a rigid circular disk coated with magnetic material on both surfaces; data is stored as 0s and 1s by polarizing magnetic areas. Spindle: connects all platters and is rotated by a motor at a constant high speed (7,200, 10,000 or 15,000 rpm). R/W…"
+ },
+ {
+  "front": "What are the factors that determine disk drive performance?",
+  "back": "Seek time: time for the R/W head to move to the correct track (lower seek time improves random access). Rotational latency: time for the platter to rotate the requested sector under the head; average = half a rotation; faster spindles reduce it. Data…"
+ },
+ {
+  "front": "What is direct-attached storage (DAS)? What are its advantages and disadvantages?",
+  "back": "DAS is storage attached directly to a computer without a network, either internal or external (HDD, SSD, USB drive)."
+ },
+ {
+  "front": "What is Native Command Queuing (NCQ) and how does it work?",
+  "back": "NCQ is a technology used in SATA drives to improve performance by reordering commands for optimal execution. When several read/write requests arrive, the drive queues them and reorders them to minimize head movement and rotational latency instead of…"
+ },
+ {
+  "front": "What are the components, characteristics, advantages and disadvantages of the flash drive?",
+  "back": "Components (USB flash drive): USB connector, mass storage controller, test point, flash memory chip, crystal oscillator, LED, write-protect switch and space for a second memory chip. Characteristics: no moving parts; interfaces USB, SATA or PCIe (NVMe);…"
+ }
+]

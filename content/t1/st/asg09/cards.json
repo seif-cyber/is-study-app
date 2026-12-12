@@ -1,0 +1,22 @@
+[
+ {
+  "front": "What is backup and why do we need it?",
+  "back": "A backup is a copy of production data retained to recover deleted or corrupted information. We need it for: (1) disaster recovery when the primary site is unavailable; (2) operational backup against routine loss (accidental deletion, corruption, e.g.…"
+ },
+ {
+  "front": "Define RPO and RTO, and explain how they influence backup strategy selection.",
+  "back": "RPO is the maximum acceptable data loss (how far back in time data is recovered); RTO is the maximum acceptable downtime before systems are restored. They are the most important factors in choosing a backup strategy: a small RPO requires frequent backups…"
+ },
+ {
+  "front": "Compare between full, incremental and cumulative (differential) backup.",
+  "back": "| | Full | Incremental | Cumulative (differential) |"
+ },
+ {
+  "front": "Compare hot backup and cold backup methods, including advantages and limitations.",
+  "back": "| | Hot backup | Cold backup |"
+ },
+ {
+  "front": "Compare between direct-attached, LAN-based and SAN-based backup topologies.",
+  "back": "| | Direct-attached | LAN-based | SAN-based (LAN-free) |"
+ }
+]

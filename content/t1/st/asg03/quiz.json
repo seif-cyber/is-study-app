@@ -1,0 +1,146 @@
+[
+ {
+  "topic": "Assignment 3",
+  "q": "………… is implemented at the operating-system level and does not use a dedicated hardware controller to manage the RAID array.",
+  "choices": [
+   "Software RAID",
+   "Enclosures",
+   "Hardware RAID",
+   "Solid-State Drives"
+  ],
+  "answer": 0,
+  "explain": "Software RAID بيستخدم CPU الـ host."
+ },
+ {
+  "topic": "Assignment 3",
+  "q": "………… handles all RAID functions (striping, mirroring, parity calculations), offloading work from the host CPU.",
+  "choices": [
+   "RAID Controller",
+   "Server",
+   "SSD",
+   "Hard disk"
+  ],
+  "answer": 0,
+  "explain": "Hardware RAID controller."
+ },
+ {
+  "topic": "Assignment 3",
+  "q": "………… are the methods used to organize data across disks and determine the data availability and performance characteristics of an array.",
+  "choices": [
+   "RAID Array",
+   "RAID Techniques",
+   "RAID Controller",
+   "Host"
+  ],
+  "answer": 1,
+  "explain": "Striping, mirroring, parity."
+ },
+ {
+  "topic": "Assignment 3",
+  "q": "A predefined number of contiguously addressable disk blocks in each disk are defined as ……",
+  "choices": [
+   "Stripe",
+   "Strip size",
+   "Strips",
+   "RAID"
+  ],
+  "answer": 2,
+  "explain": "Strip = blocks متتالية في ديسك واحد · Stripe = الـ strips على كل الديسكات."
+ },
+ {
+  "topic": "Assignment 3",
+  "q": "………… improves I/O performance by spreading data across disks.",
+  "choices": [
+   "Mirroring",
+   "Striping",
+   "Parity",
+   "All of them"
+  ],
+  "answer": 1,
+  "explain": "Striping."
+ },
+ {
+  "topic": "Assignment 3",
+  "q": "………… is a technique whereby data is stored on two different HDDs, yielding two copies of data.",
+  "choices": [
+   "Mirroring",
+   "Striping",
+   "Parity",
+   "All of them"
+  ],
+  "answer": 0,
+  "explain": "Mirroring."
+ },
+ {
+  "topic": "Assignment 3",
+  "q": "………… is a redundancy check that ensures full protection of data without maintaining a full set of duplicate data.",
+  "choices": [
+   "Mirroring",
+   "Striping",
+   "Parity",
+   "All of them"
+  ],
+  "answer": 2,
+  "explain": "Parity."
+ },
+ {
+  "topic": "Assignment 3",
+  "q": "In …………, data is striped across all HDDs in the set.",
+  "choices": [
+   "RAID 0",
+   "RAID 4",
+   "RAID 1",
+   "RAID 5"
+  ],
+  "answer": 0,
+  "explain": "RAID 0 = striping بس."
+ },
+ {
+  "topic": "Assignment 3",
+  "q": "In …………, data is mirrored across at least two HDDs.",
+  "choices": [
+   "RAID 0",
+   "RAID 4",
+   "RAID 1",
+   "RAID 5"
+  ],
+  "answer": 2,
+  "explain": "RAID 1."
+ },
+ {
+  "topic": "Assignment 3",
+  "q": "………… distributes parity across all disks, eliminating the single-disk bottleneck.",
+  "choices": [
+   "RAID 0",
+   "RAID 4",
+   "RAID 1",
+   "RAID 5"
+  ],
+  "answer": 3,
+  "explain": "RAID 5 = distributed parity."
+ },
+ {
+  "topic": "Assignment 3",
+  "q": "………… uses two sets of distributed parity, allowing survival of two simultaneous disk failures.",
+  "choices": [
+   "RAID 0",
+   "RAID 4",
+   "RAID 1",
+   "RAID 6"
+  ],
+  "answer": 3,
+  "explain": "RAID 6."
+ },
+ {
+  "topic": "Assignment 3",
+  "q": "………… temporarily replaces the failed disk and helps maintain data availability.",
+  "choices": [
+   "RAID",
+   "Hot Spares",
+   "RAID Controller",
+   "Host"
+  ],
+  "answer": 1,
+  "explain": "Hot spare."
+ }
+]

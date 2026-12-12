@@ -1,0 +1,182 @@
+[
+ {
+  "topic": "Assignment 4",
+  "q": "………… is an advanced storage array that uses sophisticated software, cache management, and virtualization techniques.",
+  "choices": [
+   "RAID",
+   "Controller system",
+   "Intelligent Storage System",
+   "Server"
+  ],
+  "answer": 2,
+  "explain": "ISS."
+ },
+ {
+  "topic": "Assignment 4",
+  "q": "The Intelligent Storage System provides …………",
+  "choices": [
+   "High performance",
+   "Scalability and availability",
+   "Automated data management",
+   "All of them"
+  ],
+  "answer": 3,
+  "explain": "كلهم."
+ },
+ {
+  "topic": "Assignment 4",
+  "q": "………… connects the storage system to the host servers.",
+  "choices": [
+   "Front end",
+   "Cache",
+   "Back end",
+   "Hard disk"
+  ],
+  "answer": 0,
+  "explain": "Front end."
+ },
+ {
+  "topic": "Assignment 4",
+  "q": "………… execute appropriate transport protocols: SCSI, Fibre Channel, iSCSI.",
+  "choices": [
+   "Front-End Ports",
+   "Cache",
+   "Front-End Controllers",
+   "RAM"
+  ],
+  "answer": 0,
+  "explain": "الـ ports بتنفذ بروتوكولات النقل."
+ },
+ {
+  "topic": "Assignment 4",
+  "q": "………… determines the execution order of received commands and can reduce unnecessary drive head movements and improve disk performance.",
+  "choices": [
+   "Back-End",
+   "Front-End Command Queuing",
+   "ISS",
+   "All of them"
+  ],
+  "answer": 1,
+  "explain": "Command queuing."
+ },
+ {
+  "topic": "Assignment 4",
+  "q": "………… executes commands in received order.",
+  "choices": [
+   "Seek Time Optimization",
+   "Access Time Optimization",
+   "FIFO",
+   "Host"
+  ],
+  "answer": 2,
+  "explain": "FIFO."
+ },
+ {
+  "topic": "Assignment 4",
+  "q": "………… reorders commands to minimize head movement.",
+  "choices": [
+   "Seek Time Optimization",
+   "Access Time Optimization",
+   "FIFO",
+   "Host"
+  ],
+  "answer": 0,
+  "explain": "Seek time optimization."
+ },
+ {
+  "topic": "Assignment 4",
+  "q": "………… considers both seek time and rotational latency and provides the best performance.",
+  "choices": [
+   "Seek Time Optimization",
+   "Access Time Optimization",
+   "FIFO",
+   "Host"
+  ],
+  "answer": 1,
+  "explain": "Access time optimization."
+ },
+ {
+  "topic": "Assignment 4",
+  "q": "………… is semiconductor memory where data is placed temporarily to reduce the time required to service I/O requests.",
+  "choices": [
+   "Front end",
+   "Cache",
+   "Back end",
+   "Hard disk"
+  ],
+  "answer": 1,
+  "explain": "Cache."
+ },
+ {
+  "topic": "Assignment 4",
+  "q": "In …………, data is found in cache (via tag RAM).",
+  "choices": [
+   "Read Hit",
+   "Dirty bit flag",
+   "Read Miss",
+   "Tag RAM"
+  ],
+  "answer": 0,
+  "explain": "Read hit."
+ },
+ {
+  "topic": "Assignment 4",
+  "q": "In …………, data is not in cache and the back-end controller fetches data from disk.",
+  "choices": [
+   "Read Hit",
+   "Dirty bit flag",
+   "Read Miss",
+   "Tag RAM"
+  ],
+  "answer": 2,
+  "explain": "Read miss."
+ },
+ {
+  "topic": "Assignment 4",
+  "q": "………… provides an interface between cache and the physical disks.",
+  "choices": [
+   "Front end",
+   "Cache",
+   "Back end",
+   "Hard disk"
+  ],
+  "answer": 2,
+  "explain": "Back end."
+ },
+ {
+  "topic": "Assignment 4",
+  "q": "………… is a logical volume created from physical drives or RAID-protected drive groups, presented to the host as if it were a physical disk.",
+  "choices": [
+   "Front end",
+   "Cache",
+   "LUN",
+   "Hard disk"
+  ],
+  "answer": 2,
+  "explain": "LUN."
+ },
+ {
+  "topic": "Assignment 4",
+  "q": "………… allocates the entire requested storage capacity upfront.",
+  "choices": [
+   "Traditional (Thick) Provisioning",
+   "Virtual (Thin) Provisioning",
+   "A & B",
+   "None of them"
+  ],
+  "answer": 0,
+  "explain": "Thick."
+ },
+ {
+  "topic": "Assignment 4",
+  "q": "………… allocates storage on a just-in-time basis.",
+  "choices": [
+   "Traditional (Thick) Provisioning",
+   "Virtual (Thin) Provisioning",
+   "A & B",
+   "None of them"
+  ],
+  "answer": 1,
+  "explain": "Thin."
+ }
+]

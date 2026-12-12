@@ -1,0 +1,30 @@
+[
+ {
+  "front": "What is an Object-Based Storage Device (OSD)? What are its advantages and disadvantages?",
+  "back": "An OSD stores data as objects in a flat address space based on content and attributes, rather than by block location or file name. Each object holds data + metadata + a unique object ID, and objects are accessed through APIs (REST/HTTP, S3)."
+ },
+ {
+  "front": "Compare between the traditional storage model and the object-based storage model.",
+  "back": "| | Traditional | Object-based |"
+ },
+ {
+  "front": "Describe the key components of an object-based storage device.",
+  "back": "OSD nodes: the servers that actually store objects; each manages a set of disks, handles storage and retrieval, and is responsible for replication, recovery and data distribution. Each node runs a metadata service (stores metadata and object IDs) and a…"
+ },
+ {
+  "front": "What are the key features of cloud-based storage?",
+  "back": "Data is uploaded and stored as objects in a distributed object storage pool; each object gets a unique object ID in a flat address space; applications access objects with REST APIs (PUT, GET, DELETE) over HTTP/HTTPS; metadata-based policies manage data…"
+ },
+ {
+  "front": "What are the key features of Content Address Storage (CAS)?",
+  "back": "CAS stores fixed (unchanging) content such as medical images, legal documents, e-mails and backups, and addresses data by its content address (CA): a cryptographic hash (MD5, SHA-1) of the data. Features: content authenticity and integrity (any change…"
+ },
+ {
+  "front": "What is unified storage?",
+  "back": "Unified (multiprotocol) storage is one storage system that supports file-level and block-level (and object) access from the same platform, using multiple protocols and a single management interface. It consolidates SAN and NAS needs into one device,…"
+ },
+ {
+  "front": "Describe the key components of unified storage.",
+  "back": "Storage controller: the core control unit that manages all data operations and communication with the physical disks; handles block-level I/O and provides virtualization, caching and RAID. NAS head: handles file-level access for clients over CIFS (Windows)…"
+ }
+]

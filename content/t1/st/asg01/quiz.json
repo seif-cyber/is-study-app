@@ -1,0 +1,146 @@
+[
+ {
+  "topic": "Assignment 1",
+  "q": "Which of the following best defines information storage?",
+  "choices": [
+   "The method of transmitting data over the internet",
+   "The method of saving data for future access and management",
+   "The process of deleting unused data",
+   "The hardware only used for storing images"
+  ],
+  "answer": 1,
+  "explain": "تعريف الـ information storage."
+ },
+ {
+  "topic": "Assignment 1",
+  "q": "Which of the following is an example of structured data?",
+  "choices": [
+   "Customer contact details in a database",
+   "A collection of scanned handwritten letters",
+   "Social media images and videos",
+   "Recorded phone calls"
+  ],
+  "answer": 0,
+  "explain": "Structured = rows and columns in a DBMS."
+ },
+ {
+  "topic": "Assignment 1",
+  "q": "Which factor has NOT contributed to the growth of digital data?",
+  "choices": [
+   "Increase in data processing capabilities",
+   "Decrease in storage costs",
+   "Affordable and faster communication technology",
+   "Reduction in the number of users generating data"
+  ],
+  "answer": 3,
+  "explain": "عدد المستخدمين بيزيد مش بيقل."
+ },
+ {
+  "topic": "Assignment 1",
+  "q": "Which of the following is NOT a key challenge in managing information?",
+  "choices": [
+   "Explosive data growth",
+   "Accessibility and availability",
+   "High-quality and free internet access",
+   "Security, privacy, and compliance"
+  ],
+  "answer": 2,
+  "explain": "الإنترنت المجاني مش من التحديات."
+ },
+ {
+  "topic": "Assignment 1",
+  "q": "Which of the following is an example of unstructured data?",
+  "choices": [
+   "Employee records in a payroll database",
+   "Customer transaction logs in a DBMS",
+   "Email messages and video recordings",
+   "Inventory stored in relational tables"
+  ],
+  "answer": 2,
+  "explain": "e-mails و videos = unstructured."
+ },
+ {
+  "topic": "Assignment 1",
+  "q": "Which of the following is the main characteristic of Big Data?",
+  "choices": [
+   "Limited capacity and slow processing",
+   "Requires traditional software tools only",
+   "Large volume, real-time analysis, diverse sources",
+   "Can only be structured data"
+  ],
+  "answer": 2,
+  "explain": "حجم ضخم، تحليل لحظي، مصادر متنوعة."
+ },
+ {
+  "topic": "Assignment 1",
+  "q": "Which of the following is NOT a core element of a data center?",
+  "choices": [
+   "Application",
+   "Database (DBMS)",
+   "Storage Array",
+   "Web Browser"
+  ],
+  "answer": 3,
+  "explain": "العناصر الخمسة: Application, DBMS, Server/OS, Network, Storage."
+ },
+ {
+  "topic": "Assignment 1",
+  "q": "Which of the following is a key challenge in managing enterprise information?",
+  "choices": [
+   "Explosive data growth",
+   "Accessibility and recovery requirements",
+   "Security, privacy, and compliance",
+   "All of the above"
+  ],
+  "answer": 3,
+  "explain": "كلهم تحديات."
+ },
+ {
+  "topic": "Assignment 1",
+  "q": "Which of the following best explains virtualization?",
+  "choices": [
+   "A backup process to replicate files into the cloud",
+   "Technology that creates virtual versions of servers, storage, and networks",
+   "The process of deleting unused data from servers",
+   "A type of RAID configuration"
+  ],
+  "answer": 1,
+  "explain": "تعريف الـ virtualization."
+ },
+ {
+  "topic": "Assignment 1",
+  "q": "What is the main role of a Database Management System (DBMS) in data storage?",
+  "choices": [
+   "To manage hardware components of storage",
+   "To organize and manage structured data in tables",
+   "To monitor environmental conditions in a data center",
+   "To encrypt unstructured data"
+  ],
+  "answer": 1,
+  "explain": "الـ DBMS بينظّم البيانات في جداول."
+ },
+ {
+  "topic": "Assignment 1",
+  "q": "Which of the following is an example of a Big Data source?",
+  "choices": [
+   "Temperature readings from IoT devices",
+   "Business transaction logs",
+   "Social media posts and images",
+   "All of the above"
+  ],
+  "answer": 3,
+  "explain": "كلهم مصادر Big Data."
+ },
+ {
+  "topic": "Assignment 1",
+  "q": "Which of the following statements about cloud computing is TRUE?",
+  "choices": [
+   "It eliminates the need for virtualization",
+   "It provides on-demand IT resources over the internet with pay-as-you-go pricing",
+   "It requires organizations to buy and maintain physical servers only",
+   "It is limited to storage services only"
+  ],
+  "answer": 1,
+  "explain": "on-demand + pay-as-you-go."
+ }
+]

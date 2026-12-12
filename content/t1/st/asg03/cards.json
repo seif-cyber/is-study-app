@@ -1,0 +1,54 @@
+[
+ {
+  "front": "What is RAID?",
+  "back": "RAID (Redundant Array of Independent Disks) combines several physical disks into one logical unit to provide data protection (redundancy) and/or better performance. It can be implemented in software (OS level, uses host CPU, cheap) or hardware (a dedicated…"
+ },
+ {
+  "front": "How does RAID work?",
+  "back": "The RAID controller (or software) presents a group of disks (RAID set / RAID group) to the host as one or more logical volumes. Data is distributed across the disks using RAID techniques: striping (performance), mirroring (identical copies) and parity…"
+ },
+ {
+  "front": "Explain briefly striping in the RAID technique.",
+  "back": "Striping spreads data across all disks of the RAID set. A strip is a fixed number of contiguously addressable blocks on one disk; a stripe is the set of aligned strips across all disks. Because the controller accesses several disks in parallel, striping…"
+ },
+ {
+  "front": "Explain briefly mirroring in the RAID technique.",
+  "back": "Mirroring writes the same data to two different disks, giving two identical copies. If one disk fails, data is served from the surviving disk and copied to a replacement. It gives high protection and fast recovery and good read performance, but needs…"
+ },
+ {
+  "front": "Explain briefly parity in the RAID technique.",
+  "back": "Parity is a redundancy check computed (using XOR) from the data strips and stored on a disk. It protects data without keeping a full duplicate copy: if one disk fails, its contents are recalculated from the parity and the remaining disks. It uses less…"
+ },
+ {
+  "front": "Explain briefly RAID 0.",
+  "back": "Striping without redundancy: data is striped across all disks (minimum 2). It gives the best performance and 100% capacity utilization, but no fault tolerance: if any disk fails, all data is lost."
+ },
+ {
+  "front": "Explain briefly RAID 1.",
+  "back": "Mirroring: data is mirrored across at least two disks. It gives high availability and fast reads; any single disk can fail without data loss. Usable capacity is 50%, and writes go to both disks."
+ },
+ {
+  "front": "Explain briefly nested RAID (0+1 and 1+0).",
+  "back": "Nested RAID combines striping and mirroring (minimum 4 disks). RAID 1+0 (RAID 10, mirrored stripes): disks are first mirrored in pairs, then data is striped across the pairs. It tolerates failures in different pairs and rebuilds only one disk, so it is the…"
+ },
+ {
+  "front": "Explain briefly RAID 3.",
+  "back": "Byte-level striping with a dedicated parity disk. Data is striped at the byte level across the data disks and parity is stored on one dedicated disk. It suits large sequential transfers (video, imaging), but the parity disk is a bottleneck for random small…"
+ },
+ {
+  "front": "Explain briefly RAID 4.",
+  "back": "Block-level striping with a dedicated parity disk. Like RAID 3 but striping at the block level, so individual disks can be read independently. The dedicated parity disk is a write bottleneck."
+ },
+ {
+  "front": "Explain briefly RAID 5.",
+  "back": "Block-level striping with distributed parity. Parity is spread across all disks, removing the single parity-disk bottleneck. It tolerates one disk failure, offers good read performance and efficient capacity (n−1 disks usable), but has a write penalty.…"
+ },
+ {
+  "front": "Explain briefly RAID 6.",
+  "back": "Block-level striping with double distributed parity. Two sets of parity are distributed across all disks, so it survives two simultaneous disk failures. It has a higher write penalty than RAID 5 and needs at least 4 disks (n−2 usable)."
+ },
+ {
+  "front": "Explain briefly hot spares.",
+  "back": "A hot spare is an idle disk in the array that temporarily replaces a failed disk to keep data available. Its capacity must be equal to or larger than the failed disk. With parity RAID the data is rebuilt from the parity and surviving disks; with mirroring…"
+ }
+]
