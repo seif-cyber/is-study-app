@@ -1,0 +1,19 @@
+[
+ {"en":"Slack variable","ar":"متغير راكد","def":"بيتضاف لقيد ≤ ويمثل مورد مش مستخدم"},
+ {"en":"Surplus variable","ar":"متغير فائض","def":"بيتطرح من قيد ≥ ويقيس الزيادة فوق الحد الأدنى"},
+ {"en":"Artificial variable","ar":"متغير صناعي","def":"متغير مؤقت لتكوين initial basis ولازم يساوي صفر في الحل الـ feasible"},
+ {"en":"Big-M method","ar":"طريقة M الكبيرة","def":"بنعاقب الـ artificial variables بثابت كبير M في دالة الهدف"},
+ {"en":"Penalty M","ar":"العقوبة M","def":"ثابت رمزي موجب كبير جدًا مش decision variable"},
+ {"en":"Two-Phase method","ar":"طريقة المرحلتين","def":"Phase I تشيل الـ artificials و Phase II تحسّن الهدف الأصلي"},
+ {"en":"Phase I","ar":"المرحلة الأولى","def":"تقليل مجموع الـ artificial variables لحد ما يبقى صفر"},
+ {"en":"Phase II","ar":"المرحلة الثانية","def":"استرجاع دالة الهدف الأصلية والحل من الـ feasible basis"},
+ {"en":"Canonical form (Z-row)","ar":"الصيغة القانونية","def":"صف Z فيه صفر تحت كل basic variable"},
+ {"en":"Initial basis","ar":"الأساس الابتدائي","def":"المتغيرات الأساسية اللي السمبلكس بيبدأ بيها"},
+ {"en":"Infeasible LP","ar":"مسألة غير ممكنة","def":"مفيش أي نقطة بتحقق كل القيود"},
+ {"en":"Degenerate solution","ar":"حل منحل","def":"basic variable قيمته صفر"},
+ {"en":"Ratio test","ar":"اختبار النسبة","def":"RHS ÷ العنصر الموجب في عمود الـ pivot لتحديد المتغير الخارج"},
+ {"en":"Entering variable","ar":"المتغير الداخل","def":"في الـ max: صاحب أسلب معامل في صف Z"},
+ {"en":"Leaving variable","ar":"المتغير الخارج","def":"صاحب أقل ratio موجب"},
+ {"en":"Pivot element","ar":"العنصر المحوري","def":"تقاطع عمود الداخل وصف الخارج"},
+ {"en":"Optimality condition","ar":"شرط الأمثلية","def":"max: كل معاملات صف Z ≥ 0 · min: كلها ≤ 0"}
+]

@@ -1,0 +1,7 @@
+[
+ {"front":"خطوات Hungarian Method","back":"مربعة (dummy) · Row reduction · Column reduction · غطّي الأصفار بأقل خطوط · لو = n اختار أصفار مستقلة · لو < n عدّل"},
+ {"front":"التعديل لما الخطوط < n","back":"k = أقل قيمة مش مغطاة: −k من المش مغطى · +k عند تقاطع خطين · المغطى بخط واحد زي ما هو"},
+ {"front":"Unbalanced assignment","back":"نضيف dummy صف/عمود بأصفار · اللي بيتخصص للـ dummy = مش متخصص فعليًا"},
+ {"front":"Maximization assignment","back":"Opportunity loss = M − profit (M = أكبر ربح) ثم Hungarian عادي، والربح من المصفوفة الأصلية"},
+ {"front":"Sheet 5: الإجابات","back":"P1 = 9 · P2 = 32 · P3 = 18 (J1 من غير تخصيص) · P4 = 70 ألف"}
+]

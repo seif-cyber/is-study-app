@@ -1,0 +1,362 @@
+[
+ {
+  "topic": "Stages",
+  "q": "In a transportation problem, MODI is used in which stage?",
+  "choices": [
+   "Stage 1, to find the initial solution",
+   "Stage 2, to reach the optimal solution",
+   "Only to balance the problem",
+   "Only for maximization problems"
+  ],
+  "answer": 1,
+  "explain": "Stage 1 = NWC/LCM/VAM · Stage 2 = MODI."
+ },
+ {
+  "topic": "Stages",
+  "q": "Which statement is TRUE about an initial solution with a low cost?",
+  "choices": [
+   "A low initial cost is not proof of optimality",
+   "A low initial cost always means optimal",
+   "VAM always gives the optimal solution",
+   "LCM never needs MODI"
+  ],
+  "answer": 0,
+  "explain": "لازم اختبار optimality."
+ },
+ {
+  "topic": "Stages",
+  "q": "Which of these is NOT a method for the initial basic feasible solution?",
+  "choices": [
+   "North-West Corner",
+   "Least-Cost Method",
+   "Vogel Approximation Method",
+   "MODI"
+  ],
+  "answer": 3,
+  "explain": "MODI للتحسين مش للبداية."
+ },
+ {
+  "topic": "Before MODI",
+  "q": "A non-degenerate basis of a transportation problem with m sources and n destinations has:",
+  "choices": [
+   "m + n basic cells",
+   "m x n basic cells",
+   "m + n - 1 basic cells",
+   "m + n + 1 basic cells"
+  ],
+  "answer": 2,
+  "explain": "m + n − 1."
+ },
+ {
+  "topic": "Before MODI",
+  "q": "In the lecture example with 3 sources and 3 destinations, the basis size is:",
+  "choices": [
+   "6",
+   "5",
+   "9",
+   "3"
+  ],
+  "answer": 1,
+  "explain": "3 + 3 − 1 = 5."
+ },
+ {
+  "topic": "Potentials",
+  "q": "The potentials u and v are calculated from:",
+  "choices": [
+   "Occupied (basic) cells only, using ui + vj = cij",
+   "Empty cells only",
+   "All cells of the table",
+   "The supply and demand values"
+  ],
+  "answer": 0,
+  "explain": "الخلايا المشغولة بس."
+ },
+ {
+  "topic": "Potentials",
+  "q": "To start solving for the potentials, we usually:",
+  "choices": [
+   "Set all u values to zero",
+   "Set every v equal to the column minimum cost",
+   "Set u1 equal to the total cost",
+   "Set one potential, such as u1, equal to zero"
+  ],
+  "answer": 3,
+  "explain": "نفرض u₁ = 0."
+ },
+ {
+  "topic": "Potentials",
+  "q": "In the NWC solution of the example (u1 = 0), S2D2 has cost 2 and v2 = 6. What is u2?",
+  "choices": [
+   "4",
+   "8",
+   "-4",
+   "-2"
+  ],
+  "answer": 2,
+  "explain": "u₂ = 2 − 6 = −4."
+ },
+ {
+  "topic": "Opportunity cost",
+  "q": "The opportunity cost of an empty cell in MODI is:",
+  "choices": [
+   "Delta ij = ui + vj + cij",
+   "Delta ij = cij - (ui + vj)",
+   "Delta ij = ui - vj",
+   "Delta ij = cij / (ui + vj)"
+  ],
+  "answer": 1,
+  "explain": "Δ = c − (u + v)."
+ },
+ {
+  "topic": "Opportunity cost",
+  "q": "For a minimization problem, the solution is optimal when:",
+  "choices": [
+   "Every empty-cell Delta is >= 0",
+   "Every empty-cell Delta is <= 0",
+   "At least one Delta is negative",
+   "The total cost is below the initial cost"
+  ],
+  "answer": 0,
+  "explain": "Min: كل Δ ≥ 0."
+ },
+ {
+  "topic": "Opportunity cost",
+  "q": "A Delta of -4 for an empty cell means:",
+  "choices": [
+   "Shipping one unit increases total cost by 4",
+   "The route has a unit cost of -4",
+   "The solution is optimal",
+   "Shipping one unit on that route reduces total cost by 4"
+  ],
+  "answer": 3,
+  "explain": "Δ سالب = تحسين."
+ },
+ {
+  "topic": "Opportunity cost",
+  "q": "Which empty cell entered first in the lecture example?",
+  "choices": [
+   "S2 -> D1 with Delta = +5",
+   "S3 -> D1 with Delta = +3",
+   "S1 -> D3 with Delta = -4",
+   "S2 -> D3 with Delta = +4"
+  ],
+  "answer": 2,
+  "explain": "Δ(S1D3) = 1 − (0 + 5) = −4."
+ },
+ {
+  "topic": "Loop",
+  "q": "Which statement about the closed loop is correct?",
+  "choices": [
+   "It may move diagonally between cells",
+   "It uses only horizontal and vertical moves and turns at basic cells",
+   "It may end at a different cell from where it started",
+   "It turns only at empty cells"
+  ],
+  "answer": 1,
+  "explain": "Loop مقفول، أفقي/رأسي، والزوايا على خلايا basic."
+ },
+ {
+  "topic": "Loop",
+  "q": "The entering cell in the loop is marked:",
+  "choices": [
+   "With a + sign",
+   "With a - sign",
+   "With theta",
+   "With epsilon"
+  ],
+  "answer": 0,
+  "explain": "نبدأ بـ (+) ونبدّل."
+ },
+ {
+  "topic": "Loop",
+  "q": "Theta in the MODI loop is:",
+  "choices": [
+   "The largest allocation among the cells marked +",
+   "The most negative Delta",
+   "The sum of the allocations in the loop",
+   "The smallest allocation among the cells marked -"
+  ],
+  "answer": 3,
+  "explain": "θ = min(خلايا −)."
+ },
+ {
+  "topic": "Loop",
+  "q": "In the first loop of the example (S1D3+, S1D2-, S3D2+, S3D3-), theta equals:",
+  "choices": [
+   "43",
+   "7",
+   "5",
+   "65"
+  ],
+  "answer": 2,
+  "explain": "min(5, 43) = 5."
+ },
+ {
+  "topic": "Update",
+  "q": "After adjusting with theta, the change in total cost equals:",
+  "choices": [
+   "Theta squared",
+   "Delta of the entering cell times theta",
+   "The sum of all Deltas",
+   "The cost of the entering cell times theta"
+  ],
+  "answer": 1,
+  "explain": "ΔZ = Δ × θ: 622 + (−4 × 5) = 602."
+ },
+ {
+  "topic": "Update",
+  "q": "After the first improvement in the example, the total cost becomes:",
+  "choices": [
+   "602",
+   "622",
+   "564",
+   "580"
+  ],
+  "answer": 0,
+  "explain": "622 − 20 = 602."
+ },
+ {
+  "topic": "Update",
+  "q": "In a loop adjustment, a cell marked - whose allocation becomes zero:",
+  "choices": [
+   "Becomes the entering cell",
+   "Gets epsilon automatically",
+   "Is ignored and stays basic",
+   "Leaves the basis"
+  ],
+  "answer": 3,
+  "explain": "الخلية اللي بقت صفر بتخرج."
+ },
+ {
+  "topic": "Second iteration",
+  "q": "After the first improvement, the potentials are u = (0, 0, 3), v = (5, 2, 1). What is Delta for S3D1 (cost 7)?",
+  "choices": [
+   "+1",
+   "-4",
+   "-1",
+   "+3"
+  ],
+  "answer": 2,
+  "explain": "7 − (3 + 5) = −1."
+ },
+ {
+  "topic": "Second iteration",
+  "q": "In the second loop of the example, theta = 38. The new total cost is:",
+  "choices": [
+   "602",
+   "564",
+   "640",
+   "526"
+  ],
+  "answer": 1,
+  "explain": "602 − 38 = 564."
+ },
+ {
+  "topic": "Final",
+  "q": "Why is the final solution (cost 564) optimal?",
+  "choices": [
+   "All empty-cell Deltas (3, 2, 5, 1) are non-negative",
+   "Because it uses exactly 5 cells",
+   "Because the cost decreased twice",
+   "Because u1 = 0"
+  ],
+  "answer": 0,
+  "explain": "كل Δ ≥ 0."
+ },
+ {
+  "topic": "Final",
+  "q": "In the optimal solution of the example, how much is shipped from S3 to D1?",
+  "choices": [
+   "27",
+   "43",
+   "12",
+   "38"
+  ],
+  "answer": 3,
+  "explain": "S1D1 = 27 · S1D3 = 43 · S2D2 = 30 · S3D1 = 38 · S3D2 = 12."
+ },
+ {
+  "topic": "Final",
+  "q": "In the class practice, the LCM starting allocation for the same problem:",
+  "choices": [
+   "Costs 622 and needs two iterations",
+   "Is infeasible",
+   "Is already optimal with cost 564",
+   "Costs 602 and needs one iteration"
+  ],
+  "answer": 2,
+  "explain": "LCM بتدّي الأمثل على طول."
+ },
+ {
+  "topic": "NWC",
+  "q": "The initial NWC allocation of the example has total cost:",
+  "choices": [
+   "564",
+   "622",
+   "602",
+   "650"
+  ],
+  "answer": 1,
+  "explain": "325 + 30 + 60 + 35 + 172 = 622."
+ },
+ {
+  "topic": "Mistakes",
+  "q": "Which is a common MODI mistake?",
+  "choices": [
+   "Using empty cells to calculate u and v",
+   "Setting u1 = 0",
+   "Checking all empty-cell Deltas",
+   "Using horizontal and vertical moves in the loop"
+  ],
+  "answer": 0,
+  "explain": "الـ potentials من الخلايا المشغولة بس."
+ },
+ {
+  "topic": "Mistakes",
+  "q": "If the number of occupied cells is less than m + n - 1, we should:",
+  "choices": [
+   "Stop because the solution is optimal",
+   "Delete a row",
+   "Ignore it and compute Deltas anyway",
+   "Add an epsilon (zero) basic cell to fix degeneracy"
+  ],
+  "answer": 3,
+  "explain": "Degeneracy ← ε."
+ },
+ {
+  "topic": "Mistakes",
+  "q": "Which is NOT correct when finishing MODI?",
+  "choices": [
+   "Verifying all empty-cell Delta values",
+   "Repeating until every Delta >= 0",
+   "Stopping at any feasible allocation",
+   "Updating u and v after each loop"
+  ],
+  "answer": 2,
+  "explain": "لازم نتأكد من كل Δ."
+ },
+ {
+  "topic": "Balance",
+  "q": "In the lecture example, total supply and total demand are both:",
+  "choices": [
+   "140",
+   "150",
+   "70",
+   "135"
+  ],
+  "answer": 1,
+  "explain": "70 + 30 + 50 = 65 + 42 + 43 = 150."
+ },
+ {
+  "topic": "Potentials",
+  "q": "In the final optimal table, the potentials are:",
+  "choices": [
+   "u = (0, -1, 2), v = (5, 3, 1)",
+   "u = (0, -4, -1), v = (5, 6, 5)",
+   "u = (0, 0, 3), v = (5, 2, 1)",
+   "u = (0, 1, 2), v = (5, 3, 1)"
+  ],
+  "answer": 0,
+  "explain": "من الخلايا: S1D1، S1D3، S2D2، S3D1، S3D2."
+ }
+]

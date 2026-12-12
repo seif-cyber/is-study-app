@@ -1,0 +1,146 @@
+[
+ {
+  "topic": "Rules",
+  "q": "To solve Min Z with the maximization simplex rules, we:",
+  "choices": [
+   "Maximize Z directly",
+   "Maximize -Z and then reverse the sign of the result",
+   "Change all <= constraints to >=",
+   "Add artificial variables to every constraint"
+  ],
+  "answer": 1,
+  "explain": "Min Z = −Max(−Z)."
+ },
+ {
+  "topic": "Rules",
+  "q": "In the ratio test, the ratio is computed only for rows where the entering column entry is:",
+  "choices": [
+   "Positive",
+   "Negative",
+   "Zero",
+   "The largest in the tableau"
+  ],
+  "answer": 0,
+  "explain": "RHS ÷ العنصر الموجب بس."
+ },
+ {
+  "topic": "Problem 1",
+  "q": "Max Z = 3x1 + 5x2 with x1 + 2x2 <= 8 and 3x1 + 2x2 <= 12. The optimum is:",
+  "choices": [
+   "x1 = 4, x2 = 0, Z = 12",
+   "x1 = 0, x2 = 4, Z = 20",
+   "x1 = 3, x2 = 2, Z = 19",
+   "x1 = 2, x2 = 3, Z = 21"
+  ],
+  "answer": 3,
+  "explain": "Iteration 1: x2 دخل (Z = 20) ثم x1 (Z = 21)."
+ },
+ {
+  "topic": "Problem 1",
+  "q": "In the first iteration of Problem 1, which variable enters and which leaves?",
+  "choices": [
+   "x1 enters, s2 leaves",
+   "x2 enters, s2 leaves",
+   "x2 enters, s1 leaves",
+   "x1 enters, s1 leaves"
+  ],
+  "answer": 2,
+  "explain": "−5 أسلب، والـ ratios 4 و 6."
+ },
+ {
+  "topic": "Problem 2",
+  "q": "Max Z = 4x1 + 3x2 with 2x1 + x2 <= 10, x1 + 2x2 <= 8, x1 <= 4. The optimal value is:",
+  "choices": [
+   "Z = 20 at x1 = 5, x2 = 0",
+   "Z = 22 at x1 = 4, x2 = 2",
+   "Z = 16 at x1 = 4, x2 = 0",
+   "Z = 24 at x1 = 3, x2 = 4"
+  ],
+  "answer": 1,
+  "explain": "x1 = 4، x2 = 2."
+ },
+ {
+  "topic": "Problem 2",
+  "q": "A tie in the minimum ratio test (as in Problem 2) leads to:",
+  "choices": [
+   "Degeneracy, a basic variable equal to zero",
+   "An unbounded solution",
+   "An infeasible problem",
+   "Alternative optima always"
+  ],
+  "answer": 0,
+  "explain": "tie ← basic = 0."
+ },
+ {
+  "topic": "Problem 3",
+  "q": "Min Z = -4x1 - 3x2 with x1 + x2 <= 6, 2x1 + x2 <= 9, x1 + 3x2 <= 12. The minimum Z is:",
+  "choices": [
+   "-18 at x1 = 4.5, x2 = 0",
+   "-16 at x1 = 0, x2 = 4",
+   "21 at x1 = 3, x2 = 3",
+   "-21 at x1 = 3, x2 = 3"
+  ],
+  "answer": 3,
+  "explain": "Max(−Z) = 21 ← Min Z = −21."
+ },
+ {
+  "topic": "Problem 4",
+  "q": "Min Z = -5x1 - 2x2 with x1 + 2x2 <= 10 and 3x1 + x2 <= 12. The optimum is:",
+  "choices": [
+   "x1 = 4, x2 = 0, Z = -20",
+   "x1 = 0, x2 = 5, Z = -10",
+   "x1 = 2.8, x2 = 3.6, Z = -21.2",
+   "x1 = 3, x2 = 3, Z = -21"
+  ],
+  "answer": 2,
+  "explain": "x1 = 14/5، x2 = 18/5."
+ },
+ {
+  "topic": "Problem 6",
+  "q": "In Problem 6 (2x1 + x2 >= 6, x1 + x2 = 5, x1 + 2x2 <= 10), how many artificial variables are needed?",
+  "choices": [
+   "1",
+   "2",
+   "3",
+   "0"
+  ],
+  "answer": 1,
+  "explain": "واحد للـ ≥ وواحد للـ =."
+ },
+ {
+  "topic": "Problem 6",
+  "q": "The canonical Big-M Z-row coefficient of x1 in Problem 6 (Max Z = 4x1 + 3x2) is:",
+  "choices": [
+   "-3M - 4",
+   "-4",
+   "-2M - 4",
+   "3M - 4"
+  ],
+  "answer": 0,
+  "explain": "−4 − M(2 + 1)."
+ },
+ {
+  "topic": "Problem 6",
+  "q": "The optimal solution of Problem 6 is:",
+  "choices": [
+   "x1 = 3, x2 = 2, Z = 18",
+   "x1 = 0, x2 = 5, Z = 15",
+   "x1 = 1, x2 = 4, Z = 16",
+   "x1 = 5, x2 = 0, Z = 20"
+  ],
+  "answer": 3,
+  "explain": "على x1 + x2 = 5، Z = 15 + x1 ← x1 = 5."
+ },
+ {
+  "topic": "Problem 6",
+  "q": "When two Z-row entries have the same M coefficient (e.g. -M/2 - 1 and -M/2 - 2), the entering variable is chosen by:",
+  "choices": [
+   "Choosing the one with the smaller column index",
+   "Always choosing the decision variable",
+   "Comparing the constant parts and taking the more negative one",
+   "Choosing the artificial variable"
+  ],
+  "answer": 2,
+  "explain": "−M/2 − 2 أسلب ← u1 دخل."
+ }
+]

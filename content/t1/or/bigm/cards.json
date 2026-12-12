@@ -1,0 +1,14 @@
+[
+ {"front":"إمتى السمبلكس العادي مايبدأش؟","back":"لما يكون في قيود ≥ أو = (مفيش identity basis feasible من الـ slack)"},
+ {"front":"بنضيف إيه لكل نوع قيد؟","back":"≤ ← +slack · ≥ ← −surplus + artificial · = ← +artificial"},
+ {"front":"Surplus vs Artificial","back":"Surplus: الزيادة فوق الحد الأدنى · Artificial: مؤقت لتكوين الـ basis ولازم = 0"},
+ {"front":"دالة الهدف في Big-M","back":"Max: original − MΣa · Min: original + MΣa · M ثابت رمزي كبير"},
+ {"front":"ليه بنعمل صف Z canonical؟","back":"لأن الـ artificial basic في الأول، فلازم صفر تحته: Rz ← Rz − M·R"},
+ {"front":"Two-Phase: Phase I و Phase II","back":"Phase I: Min W = Σa (أو Max P = −Σa) لحد 0 · Phase II: نشيل أعمدة a ونرجّع الهدف الأصلي canonical"},
+ {"front":"حل المثال Max 3x₁+2x₂","back":"x₁ = 5، x₂ = 1.5، u₁ = 2.5، Z = 18 (بالطريقتين)"},
+ {"front":"اكتشاف الـ Infeasibility","back":"Big-M: artificial basic بقيمة > 0 · Two-Phase: Phase I optimum > 0"},
+ {"front":"artificial basic بقيمة صفر؟","back":"feasible لكن degenerate، مش infeasible"},
+ {"front":"Big-M vs Two-Phase (الميزة)","back":"Big-M: setup واحد · Two-Phase: مفيش M رقمية (أدق)"},
+ {"front":"Max vs Min في صف Z","back":"Max: ادخل بالأسلب، وقّف لما الكل ≥ 0 · Min: ادخل بالأكبر موجب، وقّف لما الكل ≤ 0"},
+ {"front":"أخطاء شائعة","back":"+slack لقيد ≥ · سيب معامل a في صف Z · leaving row بعنصر ≤ 0 · Phase II من غير canonical · الخلط بين a=0 و a>0"}
+]

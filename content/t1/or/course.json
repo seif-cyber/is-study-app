@@ -46,6 +46,14 @@
       "mid": true
     },
     {
+      "id": "bigm",
+      "kind": "lecture",
+      "n": 11,
+      "title": "Big-M & Two-Phase Methods",
+      "titleAr": "طريقتا Big-M والمرحلتين",
+      "pdf": "1EqCblUjTMiQr_0ClBqf2q975XlNvGOrT"
+    },
+    {
       "id": "lec05",
       "kind": "lecture",
       "n": 5,
@@ -61,6 +69,14 @@
       "title": "Lec 6: Vogel's Method (VAM)",
       "titleAr": "طريقة فوجل",
       "pdf": "17HF4UI8eizqHmh3DeCIriXv2Ux1U82rk"
+    },
+    {
+      "id": "modi",
+      "kind": "lecture",
+      "n": 12,
+      "title": "MODI Method (Transportation Optimality)",
+      "titleAr": "طريقة التوزيع المعدّل",
+      "pdf": "16koOX7torBNggqvz9w_3G07xVEPEpqon"
     },
     {
       "id": "lec07",
@@ -133,6 +149,30 @@
       "title": "Transportation Sheet (Answer)",
       "titleAr": "حل شيت النقل",
       "pdf": "1FWqCSKtMOziJ5jQxP4_qAn-CwzfIoEwr"
+    },
+    {
+      "id": "lp-practice",
+      "kind": "section",
+      "n": 6,
+      "title": "LP Practice Sheet (Dr. Aya)",
+      "titleAr": "شيت صياغة وحل بياني",
+      "pdf": "169cUzzmkAL8OSKKd75VNCL2Na79M20Tp"
+    },
+    {
+      "id": "simplex-practice",
+      "kind": "section",
+      "n": 7,
+      "title": "Simplex Practice Sheet (Dr. Aya)",
+      "titleAr": "شيت السمبلكس",
+      "pdf": "1hN9HTOLCp56r65VNfVavaVfi1Fhd_LQN"
+    },
+    {
+      "id": "assignment-sheet",
+      "kind": "section",
+      "n": 8,
+      "title": "Assignment Sheet (Hungarian)",
+      "titleAr": "شيت مسائل التخصيص",
+      "pdf": "1MijyGRblDrbOMZjbtdfDlJjNmt036bar"
     }
   ]
 }

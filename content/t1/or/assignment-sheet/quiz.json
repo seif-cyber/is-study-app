@@ -1,0 +1,170 @@
+[
+ {
+  "topic": "Hungarian",
+  "q": "The first step of the Hungarian method (after making the matrix square) is:",
+  "choices": [
+   "Subtract the largest value of each row",
+   "Subtract the smallest value of each row from that row",
+   "Cover all zeros with lines",
+   "Add a dummy row"
+  ],
+  "answer": 1,
+  "explain": "Row reduction الأول وبعدين column reduction."
+ },
+ {
+  "topic": "Hungarian",
+  "q": "The assignment is optimal when the minimum number of lines covering all zeros equals:",
+  "choices": [
+   "n, the order of the square matrix",
+   "n - 1",
+   "The number of zeros",
+   "The smallest uncovered value"
+  ],
+  "answer": 0,
+  "explain": "خطوط = n ← optimal."
+ },
+ {
+  "topic": "Hungarian",
+  "q": "If fewer than n lines cover the zeros, the smallest uncovered value is:",
+  "choices": [
+   "Added to all uncovered cells",
+   "Subtracted from every cell",
+   "Added to the cells covered by one line",
+   "Subtracted from uncovered cells and added at intersections of two lines"
+  ],
+  "answer": 3,
+  "explain": "الخلايا المغطاة بخط واحد مابتتغيرش."
+ },
+ {
+  "topic": "Problem 1",
+  "q": "In Problem 1 (W1: 9 2 7, W2: 6 4 3, W3: 5 8 1), the minimum total time is:",
+  "choices": [
+   "8 hours",
+   "10 hours",
+   "9 hours",
+   "12 hours"
+  ],
+  "answer": 2,
+  "explain": "W1→J2 (2) + W2→J1 (6) + W3→J3 (1) = 9."
+ },
+ {
+  "topic": "Problem 1",
+  "q": "In Problem 1, which job is assigned to W2?",
+  "choices": [
+   "J2",
+   "J1",
+   "J3",
+   "No job"
+  ],
+  "answer": 1,
+  "explain": "W2→J1 بتكلفة 6."
+ },
+ {
+  "topic": "Problem 2",
+  "q": "In Problem 2, after row and column reduction, how many lines cover all zeros?",
+  "choices": [
+   "3, so an adjustment is needed",
+   "4, so the solution is optimal",
+   "2",
+   "5"
+  ],
+  "answer": 0,
+  "explain": "3 خطوط < 4 ← تعديل بـ k = 1."
+ },
+ {
+  "topic": "Problem 2",
+  "q": "The minimum total cost in Problem 2 is:",
+  "choices": [
+   "30",
+   "34",
+   "36",
+   "32"
+  ],
+  "answer": 3,
+  "explain": "T1→J3 (12) + T2→J1 (5) + T3→J2 (8) + T4→J4 (7) = 32."
+ },
+ {
+  "topic": "Problem 3",
+  "q": "How do we balance Problem 3 with 3 analysts and 4 tasks?",
+  "choices": [
+   "Add a dummy task column with zero costs",
+   "Delete the most expensive task",
+   "Add a dummy analyst row with zero costs",
+   "Multiply all costs by 4"
+  ],
+  "answer": 2,
+  "explain": "عمال أقل ← dummy row بأصفار."
+ },
+ {
+  "topic": "Problem 3",
+  "q": "In Problem 3, which task remains unassigned?",
+  "choices": [
+   "J2",
+   "J1",
+   "J3",
+   "J4"
+  ],
+  "answer": 1,
+  "explain": "الـ Dummy خد J1 ← J1 من غير تخصيص."
+ },
+ {
+  "topic": "Problem 3",
+  "q": "The minimum cost of Problem 3 is:",
+  "choices": [
+   "18",
+   "20",
+   "15",
+   "22"
+  ],
+  "answer": 0,
+  "explain": "A1→J2 (6) + A2→J3 (7) + A3→J4 (5) = 18."
+ },
+ {
+  "topic": "Problem 4",
+  "q": "How is a maximization assignment problem converted?",
+  "choices": [
+   "Multiply profits by M",
+   "Use the profit matrix directly with the minimization rules",
+   "Add a dummy column",
+   "Opportunity loss = M - profit, where M is the largest profit"
+  ],
+  "answer": 3,
+  "explain": "نحول لـ loss بعد كده Hungarian عادي."
+ },
+ {
+  "topic": "Problem 4",
+  "q": "In Problem 4, the value of M used for the opportunity-loss matrix is:",
+  "choices": [
+   "18",
+   "12",
+   "19",
+   "70"
+  ],
+  "answer": 2,
+  "explain": "أكبر ربح في المصفوفة = 19."
+ },
+ {
+  "topic": "Problem 4",
+  "q": "The maximum total profit in Problem 4 is:",
+  "choices": [
+   "68 thousand dollars",
+   "70 thousand dollars",
+   "72 thousand dollars",
+   "6 thousand dollars"
+  ],
+  "answer": 1,
+  "explain": "17 + 18 + 17 + 18 = 70 (والـ 6 هو مجموع الـ loss)."
+ },
+ {
+  "topic": "Problem 4",
+  "q": "In the optimal solution of Problem 4, team S4 is assigned to:",
+  "choices": [
+   "R1",
+   "R2",
+   "R3",
+   "R4"
+  ],
+  "answer": 0,
+  "explain": "S1→R2 · S2→R4 · S3→R3 · S4→R1."
+ }
+]

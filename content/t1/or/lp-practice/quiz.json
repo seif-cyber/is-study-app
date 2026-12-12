@@ -1,0 +1,158 @@
+[
+ {
+  "topic": "Graphical method",
+  "q": "According to the corner point theorem, an optimal LP solution (if it exists) occurs at:",
+  "choices": [
+   "The center of the feasible region",
+   "A corner point of the feasible region",
+   "The origin always",
+   "Any point on the objective line"
+  ],
+  "answer": 1,
+  "explain": "الأمثل عند ركن."
+ },
+ {
+  "topic": "Problem 1",
+  "q": "Tables and chairs: Max Z = 80x1 + 50x2, 4x1 + 3x2 <= 120, 2x1 + x2 <= 50. The optimum is:",
+  "choices": [
+   "x1 = 15, x2 = 20, Z = 2200",
+   "x1 = 25, x2 = 0, Z = 2000",
+   "x1 = 0, x2 = 40, Z = 2000",
+   "x1 = 20, x2 = 15, Z = 2350"
+  ],
+  "answer": 0,
+  "explain": "تقاطع القيدين (15, 20)."
+ },
+ {
+  "topic": "Problem 2",
+  "q": "Bakery: Max Z = 30x1 + 20x2, 2x1 + x2 <= 40, x1 + 2x2 <= 50. The maximum profit is:",
+  "choices": [
+   "600",
+   "500",
+   "800",
+   "700"
+  ],
+  "answer": 3,
+  "explain": "(10, 20) ← 300 + 400 = 700."
+ },
+ {
+  "topic": "Problem 3",
+  "q": "Farmer: Max Z = 200x1 + 300x2 with 3x1 + 2x2 <= 120 and 2x1 + 4x2 <= 160. The optimal plan is:",
+  "choices": [
+   "40 acres wheat and 0 corn",
+   "0 wheat and 40 acres corn",
+   "20 acres wheat and 30 acres corn",
+   "30 acres wheat and 20 acres corn"
+  ],
+  "answer": 2,
+  "explain": "Z = 4000 + 9000 = 13000."
+ },
+ {
+  "topic": "Problem 4",
+  "q": "In the two-plant problem, the constraint 40A1 + 30B1 <= 14000 represents:",
+  "choices": [
+   "The capacity of Plant 1",
+   "The daily budget of Plant 1",
+   "The minimum demand of A",
+   "The budget of Plant 2"
+  ],
+  "answer": 1,
+  "explain": "تكلفة الإنتاج في Plant 1 ≤ ميزانيته."
+ },
+ {
+  "topic": "Problem 4",
+  "q": "Why can the two-plant problem not be solved graphically?",
+  "choices": [
+   "It has four decision variables",
+   "It has no feasible solution",
+   "It is a maximization problem",
+   "It has only equality constraints"
+  ],
+  "answer": 0,
+  "explain": "A1, A2, B1, B2 ← محتاج سمبلكس."
+ },
+ {
+  "topic": "Problem 5",
+  "q": "Diet problem: Min Z = 4x + 3y, 3x + 2y >= 30, x + 2y >= 20. The minimum cost is:",
+  "choices": [
+   "45 at x = 0, y = 15",
+   "80 at x = 20, y = 0",
+   "40 at x = 10, y = 0",
+   "42.5 at x = 5, y = 7.5"
+  ],
+  "answer": 3,
+  "explain": "(5, 7.5) ← 20 + 22.5 = 42.5."
+ },
+ {
+  "topic": "Problem 5",
+  "q": "The feasible region of a minimization problem with >= constraints, like the diet problem, is usually:",
+  "choices": [
+   "A closed region containing the origin",
+   "A single point",
+   "Unbounded (open) away from the origin",
+   "Empty"
+  ],
+  "answer": 2,
+  "explain": "المنطقة مفتوحة لفوق."
+ },
+ {
+  "topic": "Problem 6",
+  "q": "Devices: Max Z = 40x1 + 50x2, 2x1 + x2 <= 100, x1 + 3x2 <= 90. The maximum profit is:",
+  "choices": [
+   "2000",
+   "2480",
+   "1500",
+   "2600"
+  ],
+  "answer": 1,
+  "explain": "(42, 16) ← 1680 + 800 = 2480."
+ },
+ {
+  "topic": "Problem 7",
+  "q": "Trucks: Min Z = 200x1 + 350x2, 10x1 + 20x2 >= 100, x2 <= 8. The optimal solution is:",
+  "choices": [
+   "0 small trips and 5 large trips, cost 1750",
+   "10 small trips, cost 2000",
+   "0 small and 8 large trips, cost 2800",
+   "5 small and 3 large trips"
+  ],
+  "answer": 0,
+  "explain": "الكبيرة أرخص للطن (17.5 مقابل 20)."
+ },
+ {
+  "topic": "Problem 8",
+  "q": "In the advertising problem, x1 >= 2 represents:",
+  "choices": [
+   "The budget limit",
+   "The minimum reach",
+   "At most two social-media campaigns",
+   "At least two television advertisements must be used"
+  ],
+  "answer": 3,
+  "explain": "قيد TV."
+ },
+ {
+  "topic": "Problem 9",
+  "q": "Three products with profits 30, 40, 50 and machine hours 2, 3, 4 (240 hours, demand 60, 50, 40). The optimal plan is:",
+  "choices": [
+   "x1 = 0, x2 = 0, x3 = 40, Z = 2000",
+   "x1 = 60, x2 = 0, x3 = 30, Z = 3300",
+   "x1 = 60, x2 = 40, x3 = 0, Z = 3400",
+   "x1 = 45, x2 = 50, x3 = 0, Z = 3350"
+  ],
+  "answer": 2,
+  "explain": "الربح لكل ساعة: 15، 13.3، 12.5 ← P1 الأول."
+ },
+ {
+  "topic": "Problem 10",
+  "q": "For Problem 10, which is the correct Resource 2 constraint?",
+  "choices": [
+   "3x1 + 2x2 <= 160",
+   "2x1 + 4x2 <= 160",
+   "2x1 + 4x2 >= 160",
+   "4x1 + 2x2 <= 120"
+  ],
+  "answer": 1,
+  "explain": "A: 2 ساعات و B: 4 ساعات من Resource 2."
+ }
+]

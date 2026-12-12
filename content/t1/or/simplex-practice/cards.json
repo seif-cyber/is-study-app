@@ -1,0 +1,7 @@
+[
+ {"front":"Min Z بالسمبلكس","back":"Min Z = −Max(−Z): نضرب الهدف في −1، نحل Max، ونعكس الإشارة"},
+ {"front":"Tie في الـ ratio test","back":"Degeneracy: basic variable = 0، وممكن iteration ماتغيّرش Z"},
+ {"front":"Simplex sheet: P1 – P4","back":"P1 (2,3) 21 · P2 (4,2) 22 · P3 (3,3) Min −21 · P4 (2.8,3.6) Min −21.2"},
+ {"front":"Simplex sheet: P5 – P6 (Big-M)","back":"P5 (5, 1.5) 18 (مثال المحاضرة) · P6 (5, 0) 20 مع a₁ = a₂ = 0"},
+ {"front":"مقارنة معاملات فيها M","back":"قارن معامل M الأول، ولو متساوي قارن الثابت"}
+]
