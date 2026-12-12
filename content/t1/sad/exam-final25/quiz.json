@@ -1,0 +1,146 @@
+[
+ {
+  "topic": "Final 25",
+  "q": "The relationship between a superclass and one or more subclasses, where the superclass holds common attributes and operations, is:",
+  "choices": [
+   "Polymorphism",
+   "Generalization relationship",
+   "Multiplicity",
+   "Identity"
+  ],
+  "answer": 1,
+  "explain": "Generalization = inheritance."
+ },
+ {
+  "topic": "Final 25",
+  "q": "A library system limiting the number of books a member can take out, with a two-week loan period, is an example of:",
+  "choices": [
+   "Business rules",
+   "Business process",
+   "External requirements",
+   "Polymorphism"
+  ],
+  "answer": 0,
+  "explain": "قيد على إزاي الـ business بيتدار."
+ },
+ {
+  "topic": "Final 25",
+  "q": "...... separates the external aspects of an object, accessible to other objects, from the hidden internal implementation details.",
+  "choices": [
+   "Inheritance",
+   "Classification",
+   "Polymorphism",
+   "Encapsulation"
+  ],
+  "answer": 3,
+  "explain": "Encapsulation = information hiding."
+ },
+ {
+  "topic": "Final 25",
+  "q": "...... aims to isolate the aspects that are important for some purpose and suppress the unimportant aspects.",
+  "choices": [
+   "Inheritance",
+   "Encapsulation",
+   "Abstraction",
+   "Polymorphism"
+  ],
+  "answer": 2,
+  "explain": "Abstraction."
+ },
+ {
+  "topic": "Final 25",
+  "q": "Prototyping is helpful when:",
+  "choices": [
+   "Developers are clear about the user requirements",
+   "Developers are not clear about the user requirements",
+   "Developers have a lot of time to develop the system",
+   "The system has no users"
+  ],
+  "answer": 1,
+  "explain": "الـ prototype بيوضح المتطلبات."
+ },
+ {
+  "topic": "Final 25",
+  "q": "...... means that the same operation may behave differently for different classes.",
+  "choices": [
+   "Polymorphism",
+   "Inheritance",
+   "Extend",
+   "Encapsulation"
+  ],
+  "answer": 0,
+  "explain": "Polymorphism."
+ },
+ {
+  "topic": "Final 25",
+  "q": "The one who bridges the gap between the business users and computer techniques is the:",
+  "choices": [
+   "Programmer",
+   "System designer",
+   "Project manager",
+   "System analyst"
+  ],
+  "answer": 3,
+  "explain": "الـ system analyst."
+ },
+ {
+  "topic": "Final 25",
+  "q": "In the ATM withdraw activity diagram, which element shows that ejecting money and updating the balance happen in parallel?",
+  "choices": [
+   "Decision and merge",
+   "Swim lanes only",
+   "Fork and join",
+   "Final node"
+  ],
+  "answer": 2,
+  "explain": "Fork = توازي · Join = تجميع."
+ },
+ {
+  "topic": "Final 25",
+  "q": "In the class diagram where a person can work for many companies and receives a salary, the best place for the salary attribute is:",
+  "choices": [
+   "The Company class only",
+   "An association class on the Person-Company association",
+   "A subclass of Person",
+   "An abstract class"
+  ],
+  "answer": 1,
+  "explain": "المرتب بيعتمد على الشخص والشركة مع بعض."
+ },
+ {
+  "topic": "Final 25",
+  "q": "\"All transactions are made secure and the response time should be one second\" are:",
+  "choices": [
+   "Non-functional requirements",
+   "Functional requirements",
+   "Business processes",
+   "Actors"
+  ],
+  "answer": 0,
+  "explain": "Security و performance."
+ },
+ {
+  "topic": "Final 25",
+  "q": "In the ATM use case case, a Bank Customer who can do everything a Card Holder does plus deposit cheques is best modelled as:",
+  "choices": [
+   "An include relationship",
+   "An extend relationship",
+   "A separate system",
+   "An actor generalization (Bank Customer is a Card Holder)"
+  ],
+  "answer": 3,
+  "explain": "Actor generalization."
+ },
+ {
+  "topic": "Final 25",
+  "q": "\"Any subject may be a prerequisite for other subjects\" is modelled in an ERD as:",
+  "choices": [
+   "A binary one-to-one relationship",
+   "A ternary relationship",
+   "A unary (recursive) many-to-many relationship",
+   "A weak entity"
+  ],
+  "answer": 2,
+  "explain": "Subject مع نفسه، M:N."
+ }
+]

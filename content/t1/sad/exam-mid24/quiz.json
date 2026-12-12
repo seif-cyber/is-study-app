@@ -1,0 +1,158 @@
+[
+ {
+  "topic": "Mid 24",
+  "q": "...... is the process of understanding and specifying in detail what the information system should accomplish.",
+  "choices": [
+   "Agile methodology",
+   "System analysis",
+   "User categories",
+   "Incomplete requirements"
+  ],
+  "answer": 1,
+  "explain": "تعريف الـ system analysis."
+ },
+ {
+  "topic": "Mid 24",
+  "q": "Requirements which specify that the delivered product must behave in a particular way (e.g. execution speed and reliability) are:",
+  "choices": [
+   "Product requirements",
+   "Incomplete requirements",
+   "External requirements",
+   "Functional requirements"
+  ],
+  "answer": 0,
+  "explain": "Product requirements = نوع من الـ non-functional."
+ },
+ {
+  "topic": "Mid 24",
+  "q": "A statement that identifies a capability, characteristic or constraint of the system, which is unambiguous, testable or measurable, is a:",
+  "choices": [
+   "Agile methodology",
+   "Software engineering",
+   "System analyst",
+   "Requirement"
+  ],
+  "answer": 3,
+  "explain": "تعريف الـ requirement."
+ },
+ {
+  "topic": "Mid 24",
+  "q": "\"The system shall allow the students to add and drop courses\" is considered a:",
+  "choices": [
+   "Non-functional requirement",
+   "User category",
+   "Functional requirement",
+   "Incomplete requirement"
+  ],
+  "answer": 2,
+  "explain": "وظيفة النظام = functional."
+ },
+ {
+  "topic": "Mid 24",
+  "q": "The SDLC includes requirement analysis, design, development, implementation and maintenance.",
+  "choices": [
+   "False",
+   "True",
+   "Only for agile projects",
+   "Only for waterfall projects"
+  ],
+  "answer": 1,
+  "explain": "دي مراحل الـ SDLC."
+ },
+ {
+  "topic": "Mid 24",
+  "q": "Software programs that automate or support the drawing and analysis of system models and translate them into application programs are:",
+  "choices": [
+   "CASE tools",
+   "Standard methodologies",
+   "Non-functional requirements",
+   "Common techniques"
+  ],
+  "answer": 0,
+  "explain": "CASE = Computer-Aided Software Engineering."
+ },
+ {
+  "topic": "Mid 24",
+  "q": "...... ensures that there are no conflicts or contradictions in the system description and facilities.",
+  "choices": [
+   "Requirement completeness",
+   "Reuse concept",
+   "Redundancy",
+   "Requirement consistency"
+  ],
+  "answer": 3,
+  "explain": "Consistency = مفيش تعارض · Completeness = كل الخدمات موجودة."
+ },
+ {
+  "topic": "Mid 24",
+  "q": "\"The product shall ensure that only authorized users are able to gain access\" is a:",
+  "choices": [
+   "Functional requirement",
+   "User category",
+   "Non-functional requirement",
+   "Incomplete requirement"
+  ],
+  "answer": 2,
+  "explain": "Security = non-functional."
+ },
+ {
+  "topic": "Mid 24",
+  "q": "A plan-driven model with separate and distinct phases of specification and development is the:",
+  "choices": [
+   "Incremental model",
+   "Waterfall model",
+   "Agile model",
+   "Requirement analysis"
+  ],
+  "answer": 1,
+  "explain": "Waterfall = مراحل منفصلة متتابعة."
+ },
+ {
+  "topic": "Mid 24",
+  "q": "An initial version of a system used to demonstrate concepts and try out design options is a:",
+  "choices": [
+   "Prototype",
+   "Spiral model",
+   "Methodology",
+   "Incremental planning"
+  ],
+  "answer": 0,
+  "explain": "Prototype بيساعد في requirements elicitation و validation."
+ },
+ {
+  "topic": "Mid 24 ERD",
+  "q": "In the sales-office case, the relationship between Owner and Property with the attribute \"percent owned\" is:",
+  "choices": [
+   "One-to-many from Owner to Property",
+   "One-to-one",
+   "A weak entity of Owner",
+   "Many-to-many with an attribute on the relationship (associative entity)"
+  ],
+  "answer": 3,
+  "explain": "property ليها owners كتير والـ owner بيملك properties كتير."
+ },
+ {
+  "topic": "Mid 24 ERD",
+  "q": "In the sales-office case, the Location attribute of Property (address, city, state, zip) is a:",
+  "choices": [
+   "Multivalued attribute",
+   "Derived attribute",
+   "Composite attribute",
+   "Key attribute"
+  ],
+  "answer": 2,
+  "explain": "مكوّن من أجزاء."
+ },
+ {
+  "topic": "Mid 24 DFD",
+  "q": "In the exam DFD, a data flow goes directly from the data store \"Subject/Class\" to the data store \"Student schedule\". Why is it an error?",
+  "choices": [
+   "Data stores must be connected to external entities",
+   "Data cannot move directly from one data store to another",
+   "A data store can have only one flow",
+   "Data stores must be drawn as circles"
+  ],
+  "answer": 1,
+  "explain": "لازم process في النص."
+ }
+]

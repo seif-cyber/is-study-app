@@ -1,0 +1,6 @@
+[
+ {"front":"Mid 24 MCQ: الإجابات","back":"System analysis · Product req · Requirements · Functional · True · CASE tools · Consistency · Non-functional · Waterfall · Prototype"},
+ {"front":"Security requirement (only authorized users)","back":"Non-functional حتى لو مكتوبة بـ The product shall"},
+ {"front":"Sales office ERD: العلاقات","back":"Assigned 1:M · Manages 1:1 · Lists 1:M (optional) · Owns M:N + Percent_Owned"},
+ {"front":"أخطاء DFD المتكررة في الامتحانات","back":"store↔store · entity↔store · flow بدون اسم · store بدون رقم · processes مكررة · black hole · miracle"}
+]

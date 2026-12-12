@@ -1,0 +1,7 @@
+[
+ {"front":"Final 26 MCQ: الإجابات","back":"Aggregation · not clear · Abstract class · Business rules · Encapsulation · Abstraction · Sequence · Waterfall · Polymorphism · Communication (topology) · Functional · External · Lifeline · Reply"},
+ {"front":"Sequence vs Communication diagram","back":"Sequence: ترتيب وتوقيت الرسايل · Communication: مين بيكلّم مين (topology)"},
+ {"front":"رموز الـ sequence diagram","back":"Lifeline = خط رأسي منقّط · Activation box = مستطيل رفيع · Reply = سهم منقّط"},
+ {"front":"User–Workstation class diagram","back":"User *..* Workstation + Authorization (priority، privileges) + Authorization * → 1 Directory"},
+ {"front":"ATM use case 2026","back":"Customer + Operator + Bank (secondary) · include Validate PIN · extend Retain card"}
+]

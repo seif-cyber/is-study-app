@@ -1,0 +1,6 @@
+[
+ {"front":"Final 25 MCQ: الإجابات","back":"Generalization · Requirements · Business rules · Encapsulation · Abstraction · not clear · CASE · Waterfall · Polymorphism · System analyst"},
+ {"front":"ATM withdraw activity: الـ swim lanes","back":"Customer · ATM · Bank + decision [accepted]/[rejected] + fork/join"},
+ {"front":"Person–Company class diagram","back":"*..* association + association class (salary) + reflexive evaluates (performanceRate)"},
+ {"front":"Prerequisite ERD","back":"Unary (recursive) · M:N · optional في الناحيتين"}
+]

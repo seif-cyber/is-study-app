@@ -1,0 +1,146 @@
+[
+ {
+  "topic": "Final 26",
+  "q": "A special kind of association where an aggregate object contains constituent parts (\"has-a\" relationship) is called:",
+  "choices": [
+   "Composition",
+   "Aggregation",
+   "Generalization",
+   "Specialization"
+  ],
+  "answer": 1,
+  "explain": "Aggregation = has-a (catalog part-whole)."
+ },
+ {
+  "topic": "Final 26",
+  "q": "A class that cannot be instantiated and is used as a base class for other classes is a(n):",
+  "choices": [
+   "Abstract class",
+   "Association class",
+   "Child class",
+   "Base class"
+  ],
+  "answer": 0,
+  "explain": "Abstract class."
+ },
+ {
+  "topic": "Final 26",
+  "q": "Modelling a complex negotiation protocol where the precise timing and sequence of messages is vital, the best diagram is the:",
+  "choices": [
+   "State diagram",
+   "Activity diagram",
+   "Communication diagram",
+   "Sequence diagram"
+  ],
+  "answer": 3,
+  "explain": "Sequence = الترتيب الزمني للرسايل."
+ },
+ {
+  "topic": "Final 26",
+  "q": "When is a communication diagram more suitable than a sequence diagram?",
+  "choices": [
+   "When the exact timing and duration of actions is critical",
+   "When modelling complex conditional logic with alt/opt fragments",
+   "When a high-level overview of which objects communicate with whom is needed",
+   "When the actual sequence of messages is difficult"
+  ],
+  "answer": 2,
+  "explain": "Communication = topology (مين بيكلّم مين)."
+ },
+ {
+  "topic": "Final 26",
+  "q": "\"The system shall be available in English, German and French\" is classified (among the exam choices) as a(n):",
+  "choices": [
+   "Business rule",
+   "External requirement",
+   "Business process",
+   "Behavioral requirement"
+  ],
+  "answer": 1,
+  "explain": "مش وظيفة؛ non-functional والأقرب External."
+ },
+ {
+  "topic": "Final 26",
+  "q": "The vertical dashed line extending below an object's rectangle in a sequence diagram is:",
+  "choices": [
+   "The object's lifeline, showing its existence over time",
+   "A return message path",
+   "The object's communication link",
+   "An activation box"
+  ],
+  "answer": 0,
+  "explain": "Lifeline."
+ },
+ {
+  "topic": "Final 26",
+  "q": "In sequence diagrams, a dashed line with an arrowhead on a message indicates a:",
+  "choices": [
+   "Initial message",
+   "Synchronous message",
+   "Creation message",
+   "Reply message"
+  ],
+  "answer": 3,
+  "explain": "المنقّط = reply/return."
+ },
+ {
+  "topic": "Final 26",
+  "q": "In the shopping activity diagram, how many swim lanes are needed?",
+  "choices": [
+   "2: Customer and System",
+   "3: Customer, Accounting and Shipping",
+   "4: Customer, Order Clerk, Accounting and Shipping",
+   "1 swim lane for the whole process"
+  ],
+  "answer": 2,
+  "explain": "لكل participant swim lane."
+ },
+ {
+  "topic": "Final 26",
+  "q": "In the user-workstation class diagram, priority and access privileges belong to:",
+  "choices": [
+   "The User class",
+   "An Authorization association class between User and Workstation",
+   "The Directory class",
+   "The Workstation class"
+  ],
+  "answer": 1,
+  "explain": "خاصة بكل (user, workstation)."
+ },
+ {
+  "topic": "Final 26",
+  "q": "In the ATM use case diagram, every transaction requires PIN validation. This is modelled with:",
+  "choices": [
+   "An include relationship to Validate PIN",
+   "An extend relationship to Validate PIN",
+   "Actor generalization",
+   "A separate actor"
+  ],
+  "answer": 0,
+  "explain": "include = إجباري."
+ },
+ {
+  "topic": "Final 26",
+  "q": "Retaining the card after multiple wrong PINs is modelled as:",
+  "choices": [
+   "An include relationship",
+   "A separate actor",
+   "A generalization",
+   "An extend relationship (conditional alternative flow)"
+  ],
+  "answer": 3,
+  "explain": "extend = بشرط."
+ },
+ {
+  "topic": "Final 26",
+  "q": "In the ATM case, the bank's system that the ATM connects to is best modelled as:",
+  "choices": [
+   "A use case",
+   "The system boundary",
+   "A secondary actor",
+   "An include relationship"
+  ],
+  "answer": 2,
+  "explain": "نظام خارجي = secondary actor."
+ }
+]
