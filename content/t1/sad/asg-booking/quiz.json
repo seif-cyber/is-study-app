@@ -1,0 +1,86 @@
+[
+ {
+  "topic": "Booking Use Case",
+  "q": "In the appointment booking system, which actor books appointments on behalf of patients?",
+  "choices": [
+   "System Administrator",
+   "Receptionist",
+   "Doctor",
+   "Email service"
+  ],
+  "answer": 1,
+  "explain": "الـ receptionist بيحجز ويعدّل ويلغي نيابة عن المرضى."
+ },
+ {
+  "topic": "Booking Use Case",
+  "q": "\"Book appointment\" must ALWAYS check that the slot is free. This relationship is:",
+  "choices": [
+   "«include» Check slot availability",
+   "«extend» Check slot availability",
+   "Generalization",
+   "Association with the Doctor actor"
+  ],
+  "answer": 0,
+  "explain": "خطوة إجبارية = include."
+ },
+ {
+  "topic": "Booking Use Case",
+  "q": "Viewing available slots is optional while browsing doctors. The best relationship is:",
+  "choices": [
+   "«include»",
+   "Aggregation",
+   "Composition",
+   "«extend»"
+  ],
+  "answer": 3,
+  "explain": "سلوك اختياري = extend."
+ },
+ {
+  "topic": "Booking ERD",
+  "q": "The relationship between PATIENT and DOCTOR is M:N. How is it resolved?",
+  "choices": [
+   "By adding DoctorID to PATIENT",
+   "By merging the two entities",
+   "With the associative entity APPOINTMENT",
+   "With a unary relationship on DOCTOR"
+  ],
+  "answer": 2,
+  "explain": "الـ M:N بيتفك بـ associative entity."
+ },
+ {
+  "topic": "Booking ERD",
+  "q": "Which cardinality enforces \"no two patients can book the same slot with the same doctor\"?",
+  "choices": [
+   "TIME_SLOT M : N APPOINTMENT",
+   "TIME_SLOT 1 : 0..1 APPOINTMENT (active)",
+   "PATIENT 1 : 1 DOCTOR",
+   "DOCTOR 0 : M PATIENT"
+  ],
+  "answer": 1,
+  "explain": "كل slot عليه ميعاد active واحد بالكتير."
+ },
+ {
+  "topic": "Booking ERD",
+  "q": "The cardinality between PATIENT and APPOINTMENT is:",
+  "choices": [
+   "One-to-many",
+   "One-to-one",
+   "Many-to-many",
+   "Zero-to-zero"
+  ],
+  "answer": 0,
+  "explain": "مريض واحد ← مواعيد كتير."
+ },
+ {
+  "topic": "Booking ERD",
+  "q": "When an appointment is cancelled, the system should:",
+  "choices": [
+   "Delete the doctor record",
+   "Delete the patient account",
+   "Keep the slot Booked permanently",
+   "Mark the appointment Cancelled and make the time slot Available again"
+  ],
+  "answer": 3,
+  "explain": "الـ slot يرجع متاح لمرضى تانيين."
+ }
+]

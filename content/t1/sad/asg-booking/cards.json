@@ -1,0 +1,7 @@
+[
+ {"front":"Booking system: Actors","back":"Patient · Doctor · Receptionist · System Administrator (وممكن Email service كـ secondary)"},
+ {"front":"Booking system: include vs extend","back":"Book ⟶ include: Check availability + Confirmation · Cancel ⟶ include: Cancellation policy · View slots ⟶ extend: Browse doctors"},
+ {"front":"Booking system: Entities","back":"Patient · Doctor · Specialization · Time Slot · Appointment · Receptionist · Administrator"},
+ {"front":"Booking system: Cardinality","back":"Patient 1:M Appointment · Doctor 1:M Slot · Slot 1:0..1 Appointment · Specialization 1:M Doctor"},
+ {"front":"ليه Appointment entity؟","back":"علاقة Patient–Doctor هي M:N، فبتتفك بـ associative entity (Appointment)"}
+]

@@ -138,6 +138,22 @@
       "title": "Sec6: Task Scheduling",
       "titleAr": "جدولة المهام",
       "pdf": "1V8p0XGMxX_WJsQNgpTYH_G0izNW_et8Q"
+    },
+    {
+      "id": "midbank",
+      "kind": "section",
+      "n": 9,
+      "title": "Mid Test Bank: Ch1-Ch2 (70 Q)",
+      "titleAr": "بنك أسئلة الميدترم (70 سؤال)",
+      "pdf": "1vlT7LpzZ6DSzRuk9GrZNhaTglC18FN_x"
+    },
+    {
+      "id": "asg-git",
+      "kind": "section",
+      "n": 10,
+      "title": "Assignment 1: Git Pull, Fetch & PR (Solved)",
+      "titleAr": "أسايمنت Git بالحل",
+      "pdf": "1eVrQnrbKTu80AnD3u0CMUmiPFbBDKeGN"
     }
   ]
 }

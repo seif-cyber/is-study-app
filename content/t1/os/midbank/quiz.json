@@ -1,0 +1,794 @@
+[
+ {
+  "topic": "Ch1: Introduction",
+  "q": "Bootstrap program is stored in:",
+  "choices": [
+   "Hard disk",
+   "Cache memory",
+   "ROM or EEPROM",
+   "RAM"
+  ],
+  "answer": 2,
+  "explain": "الإجابة الصح: ROM or EEPROM."
+ },
+ {
+  "topic": "Ch1: Introduction",
+  "q": "In multiprogramming, the CPU switches to another job when:",
+  "choices": [
+   "Timer expires",
+   "User requests it",
+   "Current job finishes",
+   "Current job waits for I/O"
+  ],
+  "answer": 3,
+  "explain": "الإجابة الصح: Current job waits for I/O."
+ },
+ {
+  "topic": "Ch1: Introduction",
+  "q": "The degree of multiprogramming refers to:",
+  "choices": [
+   "Number of users",
+   "Number of CPUs",
+   "Number of processes in memory",
+   "Number of I/O devices"
+  ],
+  "answer": 2,
+  "explain": "الإجابة الصح: Number of processes in memory."
+ },
+ {
+  "topic": "Ch1: Introduction",
+  "q": "Time-sharing systems primarily focus on:",
+  "choices": [
+   "Real-time processing",
+   "Network services",
+   "Batch processing",
+   "Interactive computer system"
+  ],
+  "answer": 3,
+  "explain": "الإجابة الصح: Interactive computer system."
+ },
+ {
+  "topic": "Ch1: Introduction",
+  "q": "DMA (Direct Memory Access) is used for:",
+  "choices": [
+   "Process synchronization",
+   "Memory allocation",
+   "High-speed I/O devices",
+   "CPU scheduling"
+  ],
+  "answer": 2,
+  "explain": "الإجابة الصح: High-speed I/O devices."
+ },
+ {
+  "topic": "Ch1: Introduction",
+  "q": "Which of the following is a batch processing system?",
+  "choices": [
+   "Embedded systems",
+   "Personal computers",
+   "Handheld computers",
+   "Mainframe computers"
+  ],
+  "answer": 3,
+  "explain": "الإجابة الصح: Mainframe computers."
+ },
+ {
+  "topic": "Ch1: Introduction",
+  "q": "Dual-mode operation provides:",
+  "choices": [
+   "Multiple user support",
+   "Faster execution",
+   "Protection for the operating system",
+   "Network communication"
+  ],
+  "answer": 2,
+  "explain": "الإجابة الصح: Protection for the operating system."
+ },
+ {
+  "topic": "Ch1: Introduction",
+  "q": "System calls provide:",
+  "choices": [
+   "Compiler functions",
+   "Database operations",
+   "Direct hardware access",
+   "Interface to OS services"
+  ],
+  "answer": 3,
+  "explain": "الإجابة الصح: Interface to OS services."
+ },
+ {
+  "topic": "Ch1: Introduction",
+  "q": "A mode bit is used to:",
+  "choices": [
+   "Manage memory",
+   "Control I/O operations",
+   "Distinguish between user and kernel mode",
+   "Schedule processes"
+  ],
+  "answer": 2,
+  "explain": "الإجابة الصح: Distinguish between user and kernel mode."
+ },
+ {
+  "topic": "Ch1: Introduction",
+  "q": "Privileged instructions can only be executed in:",
+  "choices": [
+   "User mode",
+   "Protected mode only",
+   "Both modes",
+   "Kernel mode"
+  ],
+  "answer": 3,
+  "explain": "الإجابة الصح: Kernel mode."
+ },
+ {
+  "topic": "Ch1: Introduction",
+  "q": "The main purpose of an interrupt is to:",
+  "choices": [
+   "Transfer control to user program",
+   "Stop program execution permanently",
+   "Signal CPU of an event requiring attention",
+   "Allocate memory"
+  ],
+  "answer": 2,
+  "explain": "الإجابة الصح: Signal CPU of an event requiring attention."
+ },
+ {
+  "topic": "Ch1: Introduction",
+  "q": "Asymmetric multiprocessing involves:",
+  "choices": [
+   "No coordination needed",
+   "Single processor only",
+   "All processors equal",
+   "Master-slave relationship"
+  ],
+  "answer": 3,
+  "explain": "الإجابة الصح: Master-slave relationship."
+ },
+ {
+  "topic": "Ch1: Introduction",
+  "q": "Real-time systems are characterized by:",
+  "choices": [
+   "High throughput",
+   "Maximum CPU utilization",
+   "Strict time constraints",
+   "Multiple users"
+  ],
+  "answer": 2,
+  "explain": "الإجابة الصح: Strict time constraints."
+ },
+ {
+  "topic": "Ch1: Introduction",
+  "q": "Virtual memory allows:",
+  "choices": [
+   "Faster program execution",
+   "Better GUI display",
+   "Network communication",
+   "Execution of programs larger than physical memory"
+  ],
+  "answer": 3,
+  "explain": "الإجابة الصح: Execution of programs larger than physical memory."
+ },
+ {
+  "topic": "Ch1: Introduction",
+  "q": "Spooling stands for:",
+  "choices": [
+   "Serial Processing Of Output Listings",
+   "System Programming Of Operating Loops",
+   "Simultaneous Peripheral Operations On-Line",
+   "Standard Procedure Of Operation Loading"
+  ],
+  "answer": 2,
+  "explain": "الإجابة الصح: Simultaneous Peripheral Operations On-Line."
+ },
+ {
+  "topic": "Ch1: Introduction",
+  "q": "The interrupt vector contains:",
+  "choices": [
+   "Device identifiers",
+   "Process states",
+   "Interrupt priorities",
+   "Addresses of interrupt service routines"
+  ],
+  "answer": 3,
+  "explain": "الإجابة الصح: Addresses of interrupt service routines."
+ },
+ {
+  "topic": "Ch1: Introduction",
+  "q": "A trap is caused by:",
+  "choices": [
+   "I/O completion",
+   "Hardware failure",
+   "Error or user request",
+   "Timer"
+  ],
+  "answer": 2,
+  "explain": "Trap (exception) = interrupt من السوفتوير سببه error أو user request (system call)."
+ },
+ {
+  "topic": "Ch1: Introduction",
+  "q": "Context switch involves:",
+  "choices": [
+   "Saving state of current process",
+   "Switching users",
+   "Loading state of new process",
+   "Switching between processes"
+  ],
+  "answer": 3,
+  "explain": "الـ context switch = حفظ state العملية الحالية وتحميل state الجديدة، يعني التبديل بين العمليات."
+ },
+ {
+  "topic": "Ch1: Introduction",
+  "q": "The operating system kernel is:",
+  "choices": [
+   "Part of application software",
+   "Stored in secondary storage",
+   "Always in memory",
+   "Loaded on demand"
+  ],
+  "answer": 2,
+  "explain": "الإجابة الصح: Always in memory."
+ },
+ {
+  "topic": "Ch1: Introduction",
+  "q": "An I/O bound process:",
+  "choices": [
+   "Never uses CPU",
+   "Only uses disk",
+   "Requires more CPU time",
+   "Spends more time doing I/O"
+  ],
+  "answer": 3,
+  "explain": "الإجابة الصح: Spends more time doing I/O."
+ },
+ {
+  "topic": "Ch1: Introduction",
+  "q": "A CPU bound process:",
+  "choices": [
+   "Uses only memory",
+   "Requires more computation",
+   "Spends more time in I/O",
+   "Never performs I/O"
+  ],
+  "answer": 1,
+  "explain": "الإجابة الصح: Requires more computation."
+ },
+ {
+  "topic": "Ch1: Introduction",
+  "q": "Turnaround time is:",
+  "choices": [
+   "Time in execution",
+   "Time in ready queue",
+   "Time from submission to completion",
+   "Time in waiting"
+  ],
+  "answer": 2,
+  "explain": "الإجابة الصح: Time from submission to completion."
+ },
+ {
+  "topic": "Ch1: Introduction",
+  "q": "Response time in interactive systems is:",
+  "choices": [
+   "Time to complete process",
+   "Total execution time",
+   "Time in ready queue",
+   "Time from request to first response"
+  ],
+  "answer": 3,
+  "explain": "الإجابة الصح: Time from request to first response."
+ },
+ {
+  "topic": "Ch1: Introduction",
+  "q": "CPU utilization should ideally be:",
+  "choices": [
+   "As low as possible",
+   "As high as possible",
+   "Around 50%",
+   "Zero"
+  ],
+  "answer": 1,
+  "explain": "الإجابة الصح: As high as possible."
+ },
+ {
+  "topic": "Ch1: Introduction",
+  "q": "Multicore systems have:",
+  "choices": [
+   "Single core with hyperthreading",
+   "Multiple separate processors",
+   "Multiple computing cores on single chip",
+   "Multiple motherboards"
+  ],
+  "answer": 2,
+  "explain": "الإجابة الصح: Multiple computing cores on single chip."
+ },
+ {
+  "topic": "Ch2: OS Structures",
+  "q": "Operating system services are provided for:",
+  "choices": [
+   "User convenience only",
+   "System efficiency only",
+   "Hardware management only",
+   "User convenience and system efficiency"
+  ],
+  "answer": 3,
+  "explain": "الإجابة الصح: User convenience and system efficiency."
+ },
+ {
+  "topic": "Ch2: OS Structures",
+  "q": "A user interface can be:",
+  "choices": [
+   "Command-line interface (CLI)",
+   "Graphical user interface (GUI)",
+   "Batch interface",
+   "Any of these types"
+  ],
+  "answer": 3,
+  "explain": "الإجابة الصح: Any of these types."
+ },
+ {
+  "topic": "Ch2: OS Structures",
+  "q": "An API (Application Programming Interface) is:",
+  "choices": [
+   "Operating system kernel",
+   "Set of functions available to programmers",
+   "Hardware specification",
+   "System call itself"
+  ],
+  "answer": 1,
+  "explain": "الإجابة الصح: Set of functions available to programmers."
+ },
+ {
+  "topic": "Ch2: OS Structures",
+  "q": "System call parameters can be passed by:",
+  "choices": [
+   "Registers",
+   "Block or table in memory",
+   "Stack",
+   "Any of these methods"
+  ],
+  "answer": 3,
+  "explain": "الإجابة الصح: Any of these methods."
+ },
+ {
+  "topic": "Ch2: OS Structures",
+  "q": "Which is a process control system call?",
+  "choices": [
+   "chmod()",
+   "open()",
+   "fork()",
+   "read()"
+  ],
+  "answer": 2,
+  "explain": "الإجابة الصح: fork()."
+ },
+ {
+  "topic": "Ch2: OS Structures",
+  "q": "Which is a file management system call?",
+  "choices": [
+   "signal()",
+   "create()",
+   "malloc()",
+   "wait()"
+  ],
+  "answer": 1,
+  "explain": "الإجابة الصح: create()."
+ },
+ {
+  "topic": "Ch2: OS Structures",
+  "q": "Communication between processes can be achieved through:",
+  "choices": [
+   "Shared memory",
+   "Message passing",
+   "Either shared memory or message passing",
+   "Files only"
+  ],
+  "answer": 2,
+  "explain": "الإجابة الصح: Either shared memory or message passing."
+ },
+ {
+  "topic": "Ch2: OS Structures",
+  "q": "The MS-DOS operating system uses:",
+  "choices": [
+   "Single-tasking",
+   "Distributed processing",
+   "Multi-tasking",
+   "Time-sharing"
+  ],
+  "answer": 0,
+  "explain": "الإجابة الصح: Single-tasking."
+ },
+ {
+  "topic": "Ch2: OS Structures",
+  "q": "Layered approach in OS design means:",
+  "choices": [
+   "OS as single unit",
+   "OS divided into layers",
+   "OS distributed across network",
+   "OS divided into modules"
+  ],
+  "answer": 1,
+  "explain": "الإجابة الصح: OS divided into layers."
+ },
+ {
+  "topic": "Ch2: OS Structures",
+  "q": "The main advantage of layered approach is:",
+  "choices": [
+   "Less memory usage",
+   "Faster execution",
+   "Simplicity of construction",
+   "High performance"
+  ],
+  "answer": 2,
+  "explain": "الإجابة الصح: Simplicity of construction."
+ },
+ {
+  "topic": "Ch2: OS Structures",
+  "q": "The main disadvantage of layered approach is:",
+  "choices": [
+   "Easy to implement",
+   "Highly portable",
+   "Very modular",
+   "Careful planning required"
+  ],
+  "answer": 3,
+  "explain": "العيب: صعوبة تحديد الطبقات (careful planning) وضعف الأداء."
+ },
+ {
+  "topic": "Ch2: OS Structures",
+  "q": "A microkernel provides:",
+  "choices": [
+   "Minimal process and memory management",
+   "No process management",
+   "All OS services in kernel",
+   "Only file management"
+  ],
+  "answer": 0,
+  "explain": "الإجابة الصح: Minimal process and memory management."
+ },
+ {
+  "topic": "Ch2: OS Structures",
+  "q": "Loadable kernel modules:",
+  "choices": [
+   "Are not used in modern OS",
+   "Can be loaded at boot or runtime",
+   "Cannot be unloaded",
+   "Must be loaded at boot only"
+  ],
+  "answer": 1,
+  "explain": "الإجابة الصح: Can be loaded at boot or runtime."
+ },
+ {
+  "topic": "Ch2: OS Structures",
+  "q": "Virtual machines provide:",
+  "choices": [
+   "Direct hardware access",
+   "Less memory usage",
+   "Illusion of multiple machines",
+   "Faster execution"
+  ],
+  "answer": 2,
+  "explain": "الإجابة الصح: Illusion of multiple machines."
+ },
+ {
+  "topic": "Ch2: OS Structures",
+  "q": "The Java Virtual Machine (JVM):",
+  "choices": [
+   "Executes machine code",
+   "Executes Python code",
+   "Executes assembly code",
+   "Executes Java bytecode"
+  ],
+  "answer": 3,
+  "explain": "الإجابة الصح: Executes Java bytecode."
+ },
+ {
+  "topic": "Ch2: OS Structures",
+  "q": "System boot process starts with:",
+  "choices": [
+   "Bootstrap program loading OS",
+   "Application loading",
+   "User login",
+   "Network initialization"
+  ],
+  "answer": 0,
+  "explain": "الإجابة الصح: Bootstrap program loading OS."
+ },
+ {
+  "topic": "Ch2: OS Structures",
+  "q": "GRUB is an example of:",
+  "choices": [
+   "Shell",
+   "Boot loader",
+   "System call",
+   "File system"
+  ],
+  "answer": 1,
+  "explain": "الإجابة الصح: Boot loader."
+ },
+ {
+  "topic": "Ch2: OS Structures",
+  "q": "A shell is:",
+  "choices": [
+   "Device driver",
+   "Hardware component",
+   "Command interpreter",
+   "Part of kernel"
+  ],
+  "answer": 2,
+  "explain": "الإجابة الصح: Command interpreter."
+ },
+ {
+  "topic": "Ch2: OS Structures",
+  "q": "Debugging a system involves:",
+  "choices": [
+   "Compiling programs",
+   "Managing users",
+   "Installing software",
+   "Finding and fixing errors"
+  ],
+  "answer": 3,
+  "explain": "الإجابة الصح: Finding and fixing errors."
+ },
+ {
+  "topic": "Ch2: OS Structures",
+  "q": "System calls for communication include:",
+  "choices": [
+   "send() and receive()",
+   "open() and close()",
+   "malloc() and free()",
+   "fork() and exec()"
+  ],
+  "answer": 0,
+  "explain": "الإجابة الصح: send() and receive()."
+ },
+ {
+  "topic": "Ch2: OS Structures",
+  "q": "Protection mechanisms in OS:",
+  "choices": [
+   "Manage network traffic",
+   "Control access to resources",
+   "Compile programs",
+   "Increase CPU speed"
+  ],
+  "answer": 1,
+  "explain": "الإجابة الصح: Control access to resources."
+ },
+ {
+  "topic": "Ch1: Introduction",
+  "q": "An operating system is a resource allocator and control program.",
+  "choices": [
+   "True",
+   "False"
+  ],
+  "answer": 0,
+  "explain": "الإجابة الصح: True."
+ },
+ {
+  "topic": "Ch1: Introduction",
+  "q": "The bootstrap program is the first program to run when a computer is powered on.",
+  "choices": [
+   "True",
+   "False"
+  ],
+  "answer": 0,
+  "explain": "الإجابة الصح: True."
+ },
+ {
+  "topic": "Ch1: Introduction",
+  "q": "Interrupts can only be generated by hardware devices.",
+  "choices": [
+   "True",
+   "False"
+  ],
+  "answer": 1,
+  "explain": "الإجابة الصح: False."
+ },
+ {
+  "topic": "Ch1: Introduction",
+  "q": "In multiprogramming, multiple programs are kept in memory simultaneously.",
+  "choices": [
+   "True",
+   "False"
+  ],
+  "answer": 0,
+  "explain": "الإجابة الصح: True."
+ },
+ {
+  "topic": "Ch1: Introduction",
+  "q": "Time-sharing and multitasking are the same concept.",
+  "choices": [
+   "True",
+   "False"
+  ],
+  "answer": 0,
+  "explain": "في الكتاب: Time sharing (multitasking) هما نفس الفكرة: الـ CPU بيبدّل بسرعة بين الجوبس."
+ },
+ {
+  "topic": "Ch1: Introduction",
+  "q": "DMA transfers data directly between I/O device and CPU registers.",
+  "choices": [
+   "True",
+   "False"
+  ],
+  "answer": 1,
+  "explain": "الـ DMA بينقل blocks بين الجهاز والـ main memory مباشرة من غير تدخل الـ CPU."
+ },
+ {
+  "topic": "Ch1: Introduction",
+  "q": "Cache memory is larger but slower than main memory.",
+  "choices": [
+   "True",
+   "False"
+  ],
+  "answer": 1,
+  "explain": "الـ cache أصغر وأسرع من الـ main memory."
+ },
+ {
+  "topic": "Ch1: Introduction",
+  "q": "A system call changes the mode from user mode to kernel mode.",
+  "choices": [
+   "True",
+   "False"
+  ],
+  "answer": 0,
+  "explain": "الإجابة الصح: True."
+ },
+ {
+  "topic": "Ch1: Introduction",
+  "q": "Privileged instructions can be executed in user mode.",
+  "choices": [
+   "True",
+   "False"
+  ],
+  "answer": 1,
+  "explain": "الإجابة الصح: False."
+ },
+ {
+  "topic": "Ch1: Introduction",
+  "q": "Symmetric multiprocessing requires special master processor.",
+  "choices": [
+   "True",
+   "False"
+  ],
+  "answer": 1,
+  "explain": "الإجابة الصح: False."
+ },
+ {
+  "topic": "Ch1: Introduction",
+  "q": "In asymmetric multiprocessing, all processors are treated equally.",
+  "choices": [
+   "True",
+   "False"
+  ],
+  "answer": 1,
+  "explain": "الإجابة الصح: False."
+ },
+ {
+  "topic": "Ch1: Introduction",
+  "q": "Hard real-time systems can tolerate occasional deadline misses.",
+  "choices": [
+   "True",
+   "False"
+  ],
+  "answer": 1,
+  "explain": "الإجابة الصح: False."
+ },
+ {
+  "topic": "Ch1: Introduction",
+  "q": "Spooling allows overlap of I/O of one job with computation of another.",
+  "choices": [
+   "True",
+   "False"
+  ],
+  "answer": 0,
+  "explain": "الإجابة الصح: True."
+ },
+ {
+  "topic": "Ch1: Introduction",
+  "q": "A trap is a software-generated interrupt.",
+  "choices": [
+   "True",
+   "False"
+  ],
+  "answer": 0,
+  "explain": "الإجابة الصح: True."
+ },
+ {
+  "topic": "Ch1: Introduction",
+  "q": "The kernel is the part of OS that runs in user mode.",
+  "choices": [
+   "True",
+   "False"
+  ],
+  "answer": 1,
+  "explain": "الإجابة الصح: False."
+ },
+ {
+  "topic": "Ch1: Introduction",
+  "q": "Context switching is overhead and does no useful work.",
+  "choices": [
+   "True",
+   "False"
+  ],
+  "answer": 0,
+  "explain": "الإجابة الصح: True."
+ },
+ {
+  "topic": "Ch1: Introduction",
+  "q": "Multicore systems have multiple processors on separate chips.",
+  "choices": [
+   "True",
+   "False"
+  ],
+  "answer": 1,
+  "explain": "الإجابة الصح: False."
+ },
+ {
+  "topic": "Ch2: OS Structures",
+  "q": "System calls provide a means for user programs to request OS services.",
+  "choices": [
+   "True",
+   "False"
+  ],
+  "answer": 0,
+  "explain": "الإجابة الصح: True."
+ },
+ {
+  "topic": "Ch2: OS Structures",
+  "q": "APIs hide the details of system calls from programmers.",
+  "choices": [
+   "True",
+   "False"
+  ],
+  "answer": 0,
+  "explain": "الإجابة الصح: True."
+ },
+ {
+  "topic": "Ch2: OS Structures",
+  "q": "Microkernel architecture moves services to user space.",
+  "choices": [
+   "True",
+   "False"
+  ],
+  "answer": 0,
+  "explain": "الإجابة الصح: True."
+ },
+ {
+  "topic": "Ch2: OS Structures",
+  "q": "Layered approach makes OS easier to debug and verify.",
+  "choices": [
+   "True",
+   "False"
+  ],
+  "answer": 0,
+  "explain": "الإجابة الصح: True."
+ },
+ {
+  "topic": "Ch2: OS Structures",
+  "q": "Loadable kernel modules are more flexible than layered approach.",
+  "choices": [
+   "True",
+   "False"
+  ],
+  "answer": 0,
+  "explain": "الإجابة الصح: True."
+ },
+ {
+  "topic": "Ch2: OS Structures",
+  "q": "The shell is part of the operating system kernel.",
+  "choices": [
+   "True",
+   "False"
+  ],
+  "answer": 1,
+  "explain": "الإجابة الصح: False."
+ },
+ {
+  "topic": "Ch2: OS Structures",
+  "q": "System programs provide a convenient environment for program development and execution.",
+  "choices": [
+   "True",
+   "False"
+  ],
+  "answer": 0,
+  "explain": "الإجابة الصح: True."
+ }
+]

@@ -1,0 +1,7 @@
+[
+ {"front":"git fetch vs git pull","back":"fetch: يجيب التغييرات من غير ما يلمس ملفاتك · pull = fetch + merge"},
+ {"front":"git pull vs Pull Request","back":"git pull: أمر محلي بيجيب من الـ remote · PR: طلب دمج برانش + review على GitHub"},
+ {"front":"منين نعمل PR؟","back":"من GitHub: Compare & pull request / New pull request، أو من التيرمنال: gh pr create"},
+ {"front":"إمتى نحتاج PR؟","back":"شغل فريق + code review · main محمي · open source (fork) · تشغيل CI قبل الدمج"},
+ {"front":"ترجيع آخر commit","back":"reset --soft HEAD~1 (staged) · reset HEAD~1 (unstaged) · reset --hard HEAD~1 (مسح) · revert HEAD لو اتعمله push"}
+]

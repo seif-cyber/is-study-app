@@ -1,0 +1,42 @@
+[
+ {
+  "front": "Narrative vs Physical vs Schematic model",
+  "back": "Narrative: كلام (logical) · Physical: ملموس · Schematic: رسومات و charts"
+ },
+ {
+  "front": "CBIS components",
+  "back": "Hardware · Software · Databases · Telecommunications · People · Procedures"
+ },
+ {
+  "front": "MIS output types",
+  "back": "Scheduled · Demand · Exception (+ key-indicator, drill-down)"
+ },
+ {
+  "front": "Technology diffusion vs infusion",
+  "back": "Diffusion: قد إيه التكنولوجيا منتشرة · Infusion: قد إيه متغلغلة جوه القسم"
+ },
+ {
+  "front": "TAM",
+  "back": "Technology Acceptance Model: العوامل اللي بتزود استخدام التكنولوجيا (perceived usefulness & ease of use)"
+ },
+ {
+  "front": "Shareware vs Public domain",
+  "back": "Shareware: جرّب وادفع لو عجبك · Public domain: مش copyrighted ومجاني بلا قيود"
+ },
+ {
+  "front": "Data modeling questions",
+  "back": "Content: إيه الداتا؟ · Access: لمين؟ · Logical structure: تتنظم إزاي؟ · Physical organization: فين فعليًا؟"
+ },
+ {
+  "front": "OSI 7 layers",
+  "back": "Application · Presentation · Session · Transport · Network · Data Link · Physical"
+ },
+ {
+  "front": "Transport vs Network vs Presentation",
+  "back": "Transport: error-free + repackaging · Network: addressing + routing · Presentation: data format"
+ },
+ {
+  "front": "Repeater vs Router",
+  "back": "Repeater: يقوّي الإشارة (physical) · Router: يوجّه بين شبكات (network)"
+ }
+]

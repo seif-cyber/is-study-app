@@ -1,0 +1,874 @@
+[
+ {
+  "topic": "Lecture 1",
+  "q": "A…………………. is based on words and is a logical, not physical model.",
+  "choices": [
+   "physical model",
+   "schematic model",
+   "mathematical model",
+   "narrative model",
+   "none of the above"
+  ],
+  "answer": 3,
+  "explain": "Narrative model = كلام (logical)."
+ },
+ {
+  "topic": "Lecture 1",
+  "q": "A…………………. is a tangible representation of reality.",
+  "choices": [
+   "physical model",
+   "schematic model",
+   "mathematical model",
+   "narrative model",
+   "none of the above"
+  ],
+  "answer": 0,
+  "explain": "Physical model = حاجة ملموسة."
+ },
+ {
+  "topic": "Lecture 1",
+  "q": "How is systems development defined in the context of the SDLC?",
+  "choices": [
+   "The process of modifying existing business systems",
+   "The creation of proprietary software only",
+   "The activity of creating or modifying existing business systems",
+   "The deployment of logical controls in business operations"
+  ],
+  "answer": 2,
+  "explain": "الإجابة: The activity of creating or modifying existing business systems."
+ },
+ {
+  "topic": "Lecture 1",
+  "q": "What is emphasized in the focus of DSS?",
+  "choices": [
+   "Reengineering business operations",
+   "Creating virtual reality simulations",
+   "Doing the right thing",
+   "Doing things right"
+  ],
+  "answer": 2,
+  "explain": "DSS بيركز على effectiveness: doing the right thing."
+ },
+ {
+  "topic": "Lecture 1",
+  "q": "Which one is not a component of a system?",
+  "choices": [
+   "Feedback",
+   "Output",
+   "Processing",
+   "Random elements"
+  ],
+  "answer": 3,
+  "explain": "الإجابة: Random elements."
+ },
+ {
+  "topic": "Lecture 1",
+  "q": "Which of the following is NOT an output type of MIS?",
+  "choices": [
+   "Scheduled reports",
+   "Demand reports",
+   "Learning reports",
+   "Exception reports"
+  ],
+  "answer": 2,
+  "explain": "الإجابة: Learning reports."
+ },
+ {
+  "topic": "Lecture 1",
+  "q": "Which one is not a characteristic of Transaction Processing Systems (TPS)?",
+  "choices": [
+   "Recording completed business transactions",
+   "Performing complex calculations",
+   "Handling routine, yet critical, tasks",
+   "Enhancing virtual reality experiences"
+  ],
+  "answer": 3,
+  "explain": "الإجابة: Enhancing virtual reality experiences."
+ },
+ {
+  "topic": "Lecture 1",
+  "q": "Which one is not a focus of Enterprise Resource Planning (ERP)?",
+  "choices": [
+   "Coordinating planning and production",
+   "Reengineering business operations",
+   "Virtual reality development",
+   "Improving efficiency, agility, and profitability"
+  ],
+  "answer": 2,
+  "explain": "الإجابة: Virtual reality development."
+ },
+ {
+  "topic": "Lecture 1",
+  "q": "True or False: ERP stands for Efficient Resource Planning.",
+  "choices": [
+   "True",
+   "False"
+  ],
+  "answer": 1,
+  "explain": "غلط."
+ },
+ {
+  "topic": "Lecture 1",
+  "q": "True or False: According to the definition provided, an Information System includes components that collect, manipulate, and disseminate data, but it doesn't provide feedback.",
+  "choices": [
+   "True",
+   "False"
+  ],
+  "answer": 1,
+  "explain": "غلط."
+ },
+ {
+  "topic": "Lecture 1",
+  "q": "True or False: Efficiency is measured by dividing output by input, representing what is produced relative to what is consumed.",
+  "choices": [
+   "True",
+   "False"
+  ],
+  "answer": 0,
+  "explain": "صح."
+ },
+ {
+  "topic": "Lecture 1",
+  "q": "True or False: Airline reservation systems and course reservation systems are examples of raw data",
+  "choices": [
+   "True",
+   "False"
+  ],
+  "answer": 1,
+  "explain": "غلط."
+ },
+ {
+  "topic": "Lecture 1",
+  "q": "True or False: Timely information is delivered whenever it's convenient for the decision maker.",
+  "choices": [
+   "True",
+   "False"
+  ],
+  "answer": 1,
+  "explain": "غلط."
+ },
+ {
+  "topic": "Lecture 1",
+  "q": "True or False: Artificial Intelligence (AI) Systems involve reasoning, inference, learning, and problem-solving.",
+  "choices": [
+   "True",
+   "False"
+  ],
+  "answer": 0,
+  "explain": "صح."
+ },
+ {
+  "topic": "Lecture 1",
+  "q": "True or False: Information Systems are not commonly used in the Finance and Accounting sector.",
+  "choices": [
+   "True",
+   "False"
+  ],
+  "answer": 1,
+  "explain": "غلط."
+ },
+ {
+  "topic": "Lecture 2",
+  "q": "What does TQM stand for?",
+  "choices": [
+   "Total Quantity Management",
+   "Total Quality Maintenance",
+   "Total Quality Measurement",
+   "Total Quality Management"
+  ],
+  "answer": 3,
+  "explain": "الإجابة: Total Quality Management."
+ },
+ {
+  "topic": "Lecture 2",
+  "q": "Who is responsible for setting up and managing the network hardware, software, and security processes in an organization?",
+  "choices": [
+   "Human Resources Manager",
+   "Chief Information Officer (CIO)",
+   "LAN administrators",
+   "Chief Financial Officer (CFO)"
+  ],
+  "answer": 2,
+  "explain": "LAN administrators هما اللي بيظبطوا الشبكة."
+ },
+ {
+  "topic": "Lecture 2",
+  "q": "What is the purpose of the Technology Acceptance Model (TAM)?",
+  "choices": [
+   "Measuring technology diffusion",
+   "Assessing the acceptance level of technology",
+   "Evaluating technology infusion",
+   "Specifying factors that can lead to higher usage of technology"
+  ],
+  "answer": 3,
+  "explain": "الإجابة: Specifying factors that can lead to higher usage of technology."
+ },
+ {
+  "topic": "Lecture 2",
+  "q": "Which one is not a strategy for achieving competitive advantage?",
+  "choices": [
+   "Use information systems for strategic planning",
+   "Change the structure of the industry",
+   "Maintain the existing industry structure",
+   "Create new products or services"
+  ],
+  "answer": 2,
+  "explain": "الإجابة: Maintain the existing industry structure."
+ },
+ {
+  "topic": "Lecture 2",
+  "q": "How is productivity typically measured?",
+  "choices": [
+   "The number of employees",
+   "The quality of output",
+   "The cost of input",
+   "A measure of output achieved divided by input required"
+  ],
+  "answer": 3,
+  "explain": "الإجابة: A measure of output achieved divided by input required."
+ },
+ {
+  "topic": "Lecture 2",
+  "q": "Which one is not a responsibility of a Chief Information Officer (CIO)",
+  "choices": [
+   "Setting up and managing the network hardware",
+   "Helping the organization attain its goals",
+   "Managing financial operations",
+   "Employing IS department equipment and personnel"
+  ],
+  "answer": 2,
+  "explain": "الإجابة: Managing financial operations."
+ },
+ {
+  "topic": "Lecture 2",
+  "q": "Which one is not a component of Organizational Culture?",
+  "choices": [
+   "Assumptions",
+   "Shared understandings",
+   "Values",
+   "Individual goals"
+  ],
+  "answer": 3,
+  "explain": "الإجابة: Individual goals."
+ },
+ {
+  "topic": "Lecture 2",
+  "q": "In the context of justifying information systems, which one is not a valid approach.",
+  "choices": [
+   "Ensuring that the system supports business needs",
+   "Identifying benefits",
+   "Ignoring costs",
+   "Assessing risks"
+  ],
+  "answer": 2,
+  "explain": "الإجابة: Ignoring costs."
+ },
+ {
+  "topic": "Lecture 2",
+  "q": "True or False: Information systems can help organizations gain a competitive advantage.",
+  "choices": [
+   "True",
+   "False"
+  ],
+  "answer": 0,
+  "explain": "صح."
+ },
+ {
+  "topic": "Lecture 2",
+  "q": "True or False: Information systems work in isolation from organizational processes.",
+  "choices": [
+   "True",
+   "False"
+  ],
+  "answer": 1,
+  "explain": "غلط."
+ },
+ {
+  "topic": "Lecture 2",
+  "q": "True or False: Organizational Culture encompasses shared understandings, values, and assumptions within an organization.",
+  "choices": [
+   "True",
+   "False"
+  ],
+  "answer": 0,
+  "explain": "صح."
+ },
+ {
+  "topic": "Lecture 2",
+  "q": "True or False: Outsourcing involves cutting the number of employees within an organization",
+  "choices": [
+   "True",
+   "False"
+  ],
+  "answer": 1,
+  "explain": "غلط."
+ },
+ {
+  "topic": "Lecture 2",
+  "q": "True or False: Strategic planning for competitive advantage may involve creating new products or services and changing the industry's structure.",
+  "choices": [
+   "True",
+   "False"
+  ],
+  "answer": 0,
+  "explain": "صح."
+ },
+ {
+  "topic": "Lecture 2",
+  "q": "True or False: Performance-based information systems focus on achieving efficiency in information processing within an organization.",
+  "choices": [
+   "True",
+   "False"
+  ],
+  "answer": 0,
+  "explain": "(الإجابة حسب البنك)"
+ },
+ {
+  "topic": "Lecture 2",
+  "q": "True or False: In a virtual organizational structure, individuals working within the business units are always required to meet face to face.",
+  "choices": [
+   "True",
+   "False"
+  ],
+  "answer": 1,
+  "explain": "غلط."
+ },
+ {
+  "topic": "Lecture 2",
+  "q": "True or False: Technology diffusion measures the extent to which technology is localized and restricted in its use.",
+  "choices": [
+   "True",
+   "False"
+  ],
+  "answer": 1,
+  "explain": "غلط."
+ },
+ {
+  "topic": "Lecture 3",
+  "q": "Which of the following statements best describes the significance of software in business?",
+  "choices": [
+   "Software has minimal impact on organizations and individuals.",
+   "Software only affects computer hardware, not the financial aspects of a business.",
+   "Software is irrelevant in determining a company's profitability.",
+   "Software significantly influences both individuals and organizations, impacting financial outcomes."
+  ],
+  "answer": 3,
+  "explain": "الإجابة: Software significantly influences both individuals and organizations, impacting financial outcomes.."
+ },
+ {
+  "topic": "Lecture 3",
+  "q": "What is the common expectation when using shareware?",
+  "choices": [
+   "Users must pay a fee before trying the software.",
+   "Users are required to purchase the software immediately.",
+   "Users are encouraged to pay a fee if they regularly use and like the software.",
+   "Users can copy and distribute the software freely without any restrictions."
+  ],
+  "answer": 2,
+  "explain": "الإجابة: Users are encouraged to pay a fee if they regularly use and like the software.."
+ },
+ {
+  "topic": "Lecture 3",
+  "q": "What is a distinguishing feature of public-domain software?",
+  "choices": [
+   "It is always created by multiple programmers.",
+   "It is only accessible through paid subscriptions.",
+   "It is free but comes with usage restrictions.",
+   "It is not copyrighted and can be freely used by anyone."
+  ],
+  "answer": 3,
+  "explain": "الإجابة: It is not copyrighted and can be freely used by anyone.."
+ },
+ {
+  "topic": "Lecture 3",
+  "q": "What is the primary purpose of virtual memory?",
+  "choices": [
+   "Enhances the processor's speed",
+   "Increases the speed of RAM",
+   "Expands the storage capacity of RAM",
+   "Replaces the need for RAM"
+  ],
+  "answer": 2,
+  "explain": "Virtual memory بتكبّر الـ RAM ظاهريًا باستخدام الـ disk."
+ },
+ {
+  "topic": "Lecture 3",
+  "q": "Which software concept aids in protecting files from unauthorized usage?",
+  "choices": [
+   "Access to system resources",
+   "Network capability",
+   "File accessibility",
+   "File management"
+  ],
+  "answer": 3,
+  "explain": "File management بيحمي الملفات من الاستخدام غير المصرّح."
+ },
+ {
+  "topic": "Lecture 3",
+  "q": "Which type of application software is expected to require minimal modifications before use?",
+  "choices": [
+   "Proprietary",
+   "In-house",
+   "Off-the-shelf",
+   "Contract"
+  ],
+  "answer": 2,
+  "explain": "الإجابة: Off-the-shelf."
+ },
+ {
+  "topic": "Lecture 3",
+  "q": "Which type of application software is not developed for a particular company?",
+  "choices": [
+   "In-house",
+   "Proprietary",
+   "Contract",
+   "Off-the-shelf"
+  ],
+  "answer": 3,
+  "explain": "الإجابة: Off-the-shelf."
+ },
+ {
+  "topic": "Lecture 3",
+  "q": "Which term describes software aimed at improving the efficiency of group efforts?",
+  "choices": [
+   "Individual productivity software",
+   "Groupthink software",
+   "Collaborative computing software",
+   "Singular task software"
+  ],
+  "answer": 2,
+  "explain": "الإجابة: Collaborative computing software."
+ },
+ {
+  "topic": "Lecture 3",
+  "q": "True or False: Machine language involves the use of binary symbols '1' and '0' and is considered a low- level language.",
+  "choices": [
+   "True",
+   "False"
+  ],
+  "answer": 0,
+  "explain": "صح."
+ },
+ {
+  "topic": "Lecture 3",
+  "q": "True or False: Polymorphism enables a programmer to create one routine that can operate on multiple objects.",
+  "choices": [
+   "True",
+   "False"
+  ],
+  "answer": 0,
+  "explain": "صح."
+ },
+ {
+  "topic": "Lecture 3",
+  "q": "True or False: Reusable code within an object is limited to specific programs and cannot be applied in multiple applications.",
+  "choices": [
+   "True",
+   "False"
+  ],
+  "answer": 1,
+  "explain": "غلط."
+ },
+ {
+  "topic": "Lecture 3",
+  "q": "True or False: Inheritance involves objects inheriting traits from different classes within the same group.",
+  "choices": [
+   "True",
+   "False"
+  ],
+  "answer": 1,
+  "explain": "غلط."
+ },
+ {
+  "topic": "Lecture 3",
+  "q": "True or False: Examples of visual programming languages include Visual Basic, Visual C++, and PC COBOL.",
+  "choices": [
+   "True",
+   "False"
+  ],
+  "answer": 0,
+  "explain": "صح."
+ },
+ {
+  "topic": "Lecture 3",
+  "q": "True or False: Knowledge-based management in programming involves directing the computer on how to execute a task rather than specifying the desired outcome.",
+  "choices": [
+   "True",
+   "False"
+  ],
+  "answer": 1,
+  "explain": "غلط."
+ },
+ {
+  "topic": "Lecture 3",
+  "q": "True or False: Fifth-generation languages utilize rule-based code generation, component management, visual programming techniques, and reuse management.",
+  "choices": [
+   "True",
+   "False"
+  ],
+  "answer": 0,
+  "explain": "صح."
+ },
+ {
+  "topic": "Lecture 3",
+  "q": "True or False: Software - consists of programs that control the workings of the computer hardware.",
+  "choices": [
+   "True",
+   "False"
+  ],
+  "answer": 0,
+  "explain": "صح."
+ },
+ {
+  "topic": "Lecture 4",
+  "q": "Which of the following are advantages of a Data Dictionary?",
+  "choices": [
+   "Reduced data redundancy.",
+   "Faster program development",
+   "Easier data & information modification",
+   "All of the Above"
+  ],
+  "answer": 3,
+  "explain": "(السؤال ده نصه غلط في البنك، والاختيارات كلها مزايا الـ data dictionary) ← All of the above."
+ },
+ {
+  "topic": "Lecture 4",
+  "q": "Which one is not Advantages of the Database Approach",
+  "choices": [
+   "Easier modification and updating.",
+   "Data and Program Independence.",
+   "Increased vulnerability.",
+   "Reduced Data redundancy."
+  ],
+  "answer": 2,
+  "explain": "الإجابة: Increased vulnerability.."
+ },
+ {
+  "topic": "Lecture 4",
+  "q": "Which one Advantages of the Database Approach",
+  "choices": [
+   "Reduced Data redundancy.",
+   "Easier modification and updating.",
+   "Data and Program Independence.",
+   "All of the Above"
+  ],
+  "answer": 3,
+  "explain": "الإجابة: All of the Above."
+ },
+ {
+  "topic": "Lecture 4",
+  "q": "Which of the following functionalities are typically associated with Database Management Systems (DBMSs)?",
+  "choices": [
+   "Handling network connections",
+   "Generating code for applications",
+   "Manipulating data and producing reports",
+   "Managing hardware resources"
+  ],
+  "answer": 2,
+  "explain": "الإجابة: Manipulating data and producing reports."
+ },
+ {
+  "topic": "Lecture 4",
+  "q": "What question do we ask when we mention Content",
+  "choices": [
+   "How will the data be organized to make sense to a particular user?",
+   "What data should be given to what users?",
+   "Where will the data actually be located?",
+   "What data should be collected?"
+  ],
+  "answer": 3,
+  "explain": "الإجابة: What data should be collected?."
+ },
+ {
+  "topic": "Lecture 4",
+  "q": "What question do we ask when we mention Access",
+  "choices": [
+   "How will the data be organized to make sense to a particular user?",
+   "Where will the data actually be located?",
+   "What data should be given to what users?",
+   "What data should be collected?"
+  ],
+  "answer": 2,
+  "explain": "الإجابة: What data should be given to what users?."
+ },
+ {
+  "topic": "Lecture 4",
+  "q": "What question do we ask when we mention Logical structure",
+  "choices": [
+   "Where will the data actually be located?",
+   "What data should be collected?",
+   "What data should be given to what users?",
+   "How will the data be organized to make sense to a particular user?"
+  ],
+  "answer": 3,
+  "explain": "الإجابة: How will the data be organized to make sense to a particular user?."
+ },
+ {
+  "topic": "Lecture 4",
+  "q": "What question do we ask when we mention Physical organization",
+  "choices": [
+   "How will the data be organized to make sense to a particular user?",
+   "What data should be given to what users?",
+   "Where will the data actually be located?",
+   "What data should be collected?"
+  ],
+  "answer": 2,
+  "explain": "الإجابة: Where will the data actually be located?."
+ },
+ {
+  "topic": "Lecture 4",
+  "q": "True or False: Database Management Systems (DBMSs) are incapable of storing and retrieving data.",
+  "choices": [
+   "True",
+   "False"
+  ],
+  "answer": 1,
+  "explain": "غلط."
+ },
+ {
+  "topic": "Lecture 4",
+  "q": "True or False: Producing reports is not a function typically associated with Database Management Systems (DBMSs)",
+  "choices": [
+   "True",
+   "False"
+  ],
+  "answer": 1,
+  "explain": "غلط."
+ },
+ {
+  "topic": "Lecture 4",
+  "q": "True or False: A Data Dictionary can lead to faster program development",
+  "choices": [
+   "True",
+   "False"
+  ],
+  "answer": 0,
+  "explain": "صح."
+ },
+ {
+  "topic": "Lecture 4",
+  "q": "True or False: Increased data reliability is one of the advantages of using a Data Dictionary.",
+  "choices": [
+   "True",
+   "False"
+  ],
+  "answer": 0,
+  "explain": "صح."
+ },
+ {
+  "topic": "Lecture 4",
+  "q": "True or False: Object-Relational Database Management Systems do not store objects.",
+  "choices": [
+   "True",
+   "False"
+  ],
+  "answer": 1,
+  "explain": "غلط."
+ },
+ {
+  "topic": "Lecture 4",
+  "q": "True or False: Spatial data technology is a feature associated with Object-Relational Database Management Systems.",
+  "choices": [
+   "True",
+   "False"
+  ],
+  "answer": 0,
+  "explain": "صح."
+ },
+ {
+  "topic": "Lecture 4",
+  "q": "True or False: Entity is one of the most valuable resources a firm possesses",
+  "choices": [
+   "True",
+   "False"
+  ],
+  "answer": 1,
+  "explain": "غلط."
+ },
+ {
+  "topic": "Lecture 4",
+  "q": "True or False: Traditional on-line transaction processing (OLTP) – do not support the types of data analysis needed today",
+  "choices": [
+   "True",
+   "False"
+  ],
+  "answer": 0,
+  "explain": "صح."
+ },
+ {
+  "topic": "Lecture 5",
+  "q": "Benefits of Telecommunications",
+  "choices": [
+   "Better Communication",
+   "Greater Efficiency",
+   "Better Access to Data",
+   "All of the Above"
+  ],
+  "answer": 3,
+  "explain": "الإجابة: All of the Above."
+ },
+ {
+  "topic": "Lecture 5",
+  "q": "Which of the following uniquely identifies a device on a network?",
+  "choices": [
+   "IP address",
+   "Server name",
+   "MAC address",
+   "Hostname"
+  ],
+  "answer": 2,
+  "explain": "الـ MAC address = عنوان hardware فريد لكل كارت شبكة."
+ },
+ {
+  "topic": "Lecture 5",
+  "q": "Which of the following is not Network Topology",
+  "choices": [
+   "bus",
+   "star",
+   "ring",
+   "circle"
+  ],
+  "answer": 3,
+  "explain": "الإجابة: circle."
+ },
+ {
+  "topic": "Lecture 5",
+  "q": "Which OSI layer primarily focuses on ensuring the error-free transmission of data and repackaging long messages",
+  "choices": [
+   "Presentation layer",
+   "Network layer",
+   "Transport layer",
+   "Data Link layer"
+  ],
+  "answer": 2,
+  "explain": "الإجابة: Transport layer."
+ },
+ {
+  "topic": "Lecture 5",
+  "q": "which one determines the format used to exchange data among networked computers",
+  "choices": [
+   "Transport layer",
+   "Data Link layer",
+   "Network layer",
+   "Presentation layer"
+  ],
+  "answer": 3,
+  "explain": "الإجابة: Presentation layer."
+ },
+ {
+  "topic": "Lecture 5",
+  "q": "Which layer in the OSI model is responsible for addressing messages, translating logical addresses into physical addresses, and determining the path for data?",
+  "choices": [
+   "Transport layer",
+   "Presentation layer",
+   "Network layer",
+   "Data Link layer"
+  ],
+  "answer": 2,
+  "explain": "الإجابة: Network layer."
+ },
+ {
+  "topic": "Lecture 5",
+  "q": "Which section of a network packet typically contains source and destination addresses, clock information, and an alert signal",
+  "choices": [
+   "Data",
+   "Trailer",
+   "Footer",
+   "Header"
+  ],
+  "answer": 3,
+  "explain": "الإجابة: Header."
+ },
+ {
+  "topic": "Lecture 5",
+  "q": "What is the basic units of network communications",
+  "choices": [
+   "Bytes",
+   "Packets",
+   "Bits",
+   "Signals"
+  ],
+  "answer": 1,
+  "explain": "الإجابة: Packets."
+ },
+ {
+  "topic": "Lecture 5",
+  "q": "True or False: Protocols exist at several OSI levels in a telecommunication connection.",
+  "choices": [
+   "True",
+   "False"
+  ],
+  "answer": 0,
+  "explain": "صح."
+ },
+ {
+  "topic": "Lecture 5",
+  "q": "True or False: For two computers to communicate, they mustn’t be using the same set of protocols (rules)",
+  "choices": [
+   "True",
+   "False"
+  ],
+  "answer": 1,
+  "explain": "غلط."
+ },
+ {
+  "topic": "Lecture 5",
+  "q": "True or False: If two computers put data onto the cable at the same time, the packets will collide and be destroyed",
+  "choices": [
+   "True",
+   "False"
+  ],
+  "answer": 0,
+  "explain": "صح."
+ },
+ {
+  "topic": "Lecture 5",
+  "q": "True or False: Modulation Converts digital signals into analog signals",
+  "choices": [
+   "True",
+   "False"
+  ],
+  "answer": 0,
+  "explain": "صح."
+ },
+ {
+  "topic": "Lecture 5",
+  "q": "True or False: In Automatic Repeat Request (ARQ) Sender sends a block.",
+  "choices": [
+   "True",
+   "False"
+  ],
+  "answer": 0,
+  "explain": "صح."
+ },
+ {
+  "topic": "Lecture 5",
+  "q": "True or False: Network Analyzers Keep track of network traffic, number of packets, packet size, collisions, re-transmissions, etc.",
+  "choices": [
+   "True",
+   "False"
+  ],
+  "answer": 1,
+  "explain": "(الإجابة حسب البنك؛ في الكتاب الـ network analyzers فعلًا بتراقب الـ traffic، فلو جه في الامتحان اكتب T أو اتبع الدكتور)"
+ },
+ {
+  "topic": "Lecture 5",
+  "q": "True or False: Redundancy Send everything twice",
+  "choices": [
+   "True",
+   "False"
+  ],
+  "answer": 0,
+  "explain": "صح."
+ },
+ {
+  "topic": "Lecture 5",
+  "q": "True or False: Checksum Checks the last 5 digits of the sum of a block",
+  "choices": [
+   "True",
+   "False"
+  ],
+  "answer": 1,
+  "explain": "غلط."
+ }
+]

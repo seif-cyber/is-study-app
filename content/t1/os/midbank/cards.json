@@ -1,0 +1,50 @@
+[
+ {
+  "front": "Bootstrap program بيتخزن فين؟",
+  "back": "ROM أو EEPROM (firmware) وهو أول برنامج بيشتغل"
+ },
+ {
+  "front": "Multiprogramming vs Time-sharing",
+  "back": "Multiprogramming: الـ CPU يبدّل لما الجوب تستنى I/O · Time-sharing: تبديل سريع عشان التفاعل (interactive)"
+ },
+ {
+  "front": "Dual-mode و mode bit",
+  "back": "mode bit بيفرّق user (1) و kernel (0) · privileged instructions في kernel mode بس · system call بيحوّل لـ kernel mode"
+ },
+ {
+  "front": "Trap",
+  "back": "Software-generated interrupt سببه error أو user request (system call)"
+ },
+ {
+  "front": "Asymmetric vs Symmetric multiprocessing",
+  "back": "Asymmetric = master/slave · SMP = كل البروسيسورز متساوية"
+ },
+ {
+  "front": "DMA",
+  "back": "للأجهزة السريعة: نقل blocks بين الجهاز والـ memory من غير الـ CPU؛ interrupt واحد لكل block"
+ },
+ {
+  "front": "طرق تمرير parameters الـ system call",
+  "back": "Registers · Block/table في الـ memory · Stack"
+ },
+ {
+  "front": "أنواع system calls (أمثلة)",
+  "back": "Process control: fork, exit, wait · File: create, open, read · Communication: send, receive"
+ },
+ {
+  "front": "Layered approach",
+  "back": "✅ بسيط في البناء والـ debugging · ❌ محتاج تخطيط دقيق للطبقات وأبطأ"
+ },
+ {
+  "front": "Microkernel",
+  "back": "Kernel صغير (minimal process/memory management + IPC) والباقي في user space ← أأمن وأسهل للتوسع"
+ },
+ {
+  "front": "Loadable kernel modules",
+  "back": "تتحمّل وقت الـ boot أو الـ runtime، أمرن من الـ layered (زي Linux و Solaris)"
+ },
+ {
+  "front": "Spooling",
+  "back": "Simultaneous Peripheral Operations On-Line: I/O جوب مع حساب جوب تانية في نفس الوقت"
+ }
+]

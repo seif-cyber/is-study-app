@@ -1,0 +1,110 @@
+[
+ {
+  "topic": "Git",
+  "q": "Which command downloads new commits from the remote WITHOUT changing your working files?",
+  "choices": [
+   "git pull",
+   "git fetch",
+   "git merge",
+   "git push"
+  ],
+  "answer": 1,
+  "explain": "fetch تنزيل بس، و pull بيعمل merge كمان."
+ },
+ {
+  "topic": "Git",
+  "q": "git pull is equivalent to:",
+  "choices": [
+   "git fetch followed by git merge",
+   "git push followed by git fetch",
+   "git clone followed by git commit",
+   "git add followed by git commit"
+  ],
+  "answer": 0,
+  "explain": "pull = fetch + merge."
+ },
+ {
+  "topic": "Git",
+  "q": "A Pull Request is:",
+  "choices": [
+   "A Git command that downloads changes",
+   "A command that deletes a remote branch",
+   "A way to undo the last commit",
+   "A request on GitHub to review and merge one branch into another"
+  ],
+  "answer": 3,
+  "explain": "الـ PR ميزة في GitHub للمراجعة والدمج."
+ },
+ {
+  "topic": "Git",
+  "q": "Which tool lets you create a pull request from the terminal?",
+  "choices": [
+   "git pull --request",
+   "git push --pr",
+   "gh pr create",
+   "git merge --request"
+  ],
+  "answer": 2,
+  "explain": "GitHub CLI."
+ },
+ {
+  "topic": "Git",
+  "q": "Undo the last commit but keep its changes staged:",
+  "choices": [
+   "git reset --hard HEAD~1",
+   "git reset --soft HEAD~1",
+   "git revert --staged",
+   "git restore HEAD~1"
+  ],
+  "answer": 1,
+  "explain": "soft بيحتفظ بالتغييرات في الـ staging."
+ },
+ {
+  "topic": "Git",
+  "q": "The last commit was already pushed and shared. The safest way to undo it is:",
+  "choices": [
+   "git revert HEAD",
+   "git reset --hard HEAD~1",
+   "git commit --amend",
+   "git checkout HEAD~1"
+  ],
+  "answer": 0,
+  "explain": "revert بيعمل commit جديد عكسه من غير ما يغيّر التاريخ."
+ },
+ {
+  "topic": "Git",
+  "q": "Which command discards ALL changes of the last commit permanently?",
+  "choices": [
+   "git reset --soft HEAD~1",
+   "git revert HEAD",
+   "git fetch",
+   "git reset --hard HEAD~1"
+  ],
+  "answer": 3,
+  "explain": "hard بيمسح التغييرات، فخلي بالك."
+ },
+ {
+  "topic": "Git",
+  "q": "When do we typically need a Pull Request?",
+  "choices": [
+   "Every time we want to download the latest changes",
+   "To initialize a new repository",
+   "To have teammates review a feature branch before merging into main",
+   "To configure our user name"
+  ],
+  "answer": 2,
+  "explain": "PR = code review قبل الدمج."
+ },
+ {
+  "topic": "Git",
+  "q": "Which command shows a history of where HEAD has been, useful to recover a lost commit?",
+  "choices": [
+   "git status",
+   "git reflog",
+   "git remote -v",
+   "git diff"
+  ],
+  "answer": 1,
+  "explain": "reflog بيسجّل كل حركات HEAD."
+ }
+]
