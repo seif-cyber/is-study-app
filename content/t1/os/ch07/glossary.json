@@ -1,0 +1,21 @@
+[
+ {"en": "Deadlock", "ar": "الجمود / الاختناق", "def": "processes blocked مستنية بعض للأبد"},
+ {"en": "Reusable Resource", "ar": "مورد قابل لإعادة الاستخدام", "def": "process واحدة في المرة ومابيخلصش"},
+ {"en": "Consumable Resource", "ar": "مورد مستهلَك", "def": "بيتعمل وبيتستهلك (messages, signals)"},
+ {"en": "Resource Allocation Graph", "ar": "رسم تخصيص الموارد", "def": "directed graph للـ processes والموارد"},
+ {"en": "Mutual Exclusion", "ar": "الاستبعاد المتبادل", "def": "process واحدة تستخدم المورد في المرة"},
+ {"en": "Hold and Wait", "ar": "الاحتفاظ والانتظار", "def": "تمسك موارد وهي مستنية غيرها"},
+ {"en": "No Preemption", "ar": "عدم الانتزاع", "def": "المورد مايتاخدش بالعافية"},
+ {"en": "Circular Wait", "ar": "الانتظار الدائري", "def": "سلسلة مقفولة من الانتظار"},
+ {"en": "Deadlock Prevention", "ar": "منع الجمود", "def": "تصميم يلغي احتمال الـ deadlock"},
+ {"en": "Deadlock Avoidance", "ar": "تجنّب الجمود", "def": "قرار ديناميكي لكل طلب"},
+ {"en": "Deadlock Detection", "ar": "اكتشاف الجمود", "def": "وافق وشيّك دوريًا"},
+ {"en": "Linear Ordering", "ar": "ترتيب خطي", "def": "ترتيب أنواع الموارد لمنع circular wait"},
+ {"en": "Banker's Algorithm", "ar": "خوارزمية المصرفي", "def": "resource allocation denial"},
+ {"en": "Safe State", "ar": "حالة آمنة", "def": "فيه sequence مابتوصلش لـ deadlock"},
+ {"en": "Unsafe State", "ar": "حالة غير آمنة", "def": "مش safe، والـ deadlock ممكن يحصل"},
+ {"en": "Claim Matrix", "ar": "مصفوفة المطالبة", "def": "أقصى احتياج لكل process"},
+ {"en": "Allocation Matrix", "ar": "مصفوفة التخصيص", "def": "المخصص حاليًا لكل process"},
+ {"en": "Available Vector", "ar": "متجه المتاح", "def": "الموارد المتاحة بعد التخصيص"},
+ {"en": "Checkpoint", "ar": "نقطة استرجاع", "def": "حالة محفوظة نرجع لها في الـ recovery"}
+]

@@ -1,0 +1,362 @@
+[
+ {
+  "topic": "Deadlock",
+  "q": "A set of processes is deadlocked when:",
+  "choices": [
+   "All processes are waiting for I/O",
+   "Each process is blocked awaiting an event that can only be triggered by another blocked process in the set",
+   "The CPU is idle for a long time",
+   "A process has the lowest priority"
+  ],
+  "answer": 1,
+  "explain": "ده تعريف الـ **deadlock**: كل واحدة مستنية event من واحدة تانية **blocked**."
+ },
+ {
+  "topic": "Resources",
+  "q": "A resource that can be safely used by only one process at a time and is not depleted by that use is:",
+  "choices": [
+   "Reusable",
+   "Consumable",
+   "Volatile",
+   "Virtual"
+  ],
+  "answer": 0,
+  "explain": "**Reusable** = واحدة في المرة ومابيخلصش."
+ },
+ {
+  "topic": "Resources",
+  "q": "Which is an example of a consumable resource?",
+  "choices": [
+   "Main memory",
+   "I/O channels",
+   "Files",
+   "Messages"
+  ],
+  "answer": 3,
+  "explain": "**Consumable**: interrupts · signals · **messages** · info in I/O buffers."
+ },
+ {
+  "topic": "Resources",
+  "q": "In the memory request example (200 KB available; P1 requests 80 then 60, P2 requests 70 then 80), deadlock occurs when:",
+  "choices": [
+   "P1 makes its first request",
+   "P2 finishes first",
+   "Both processes progress to their second request",
+   "The total requested is less than 200 KB"
+  ],
+  "answer": 2,
+  "explain": "بعد 80 + 70 يفضل **50 KB**، والطلبين التانيين (60 و 80) أكبر ← **deadlock**."
+ },
+ {
+  "topic": "Resources",
+  "q": "Deadlock with consumable resources may occur if:",
+  "choices": [
+   "Messages are sent asynchronously and never block",
+   "A Receive message operation is blocking",
+   "The processes share no resources",
+   "The CPU has multiple cores"
+  ],
+  "answer": 1,
+  "explain": "الـ deadlock ممكن يحصل لو **Receive blocking**."
+ },
+ {
+  "topic": "Resource Allocation Graph",
+  "q": "A resource allocation graph is:",
+  "choices": [
+   "A directed graph that depicts the state of the system of resources and processes",
+   "A table of process priorities",
+   "A Gantt chart",
+   "An undirected graph of CPU bursts"
+  ],
+  "answer": 0,
+  "explain": "**Directed graph** للحالة."
+ },
+ {
+  "topic": "Resource Allocation Graph",
+  "q": "In a resource allocation graph where each resource has a single instance, a cycle means:",
+  "choices": [
+   "No deadlock can exist",
+   "The system is in a safe state",
+   "A process has terminated",
+   "Deadlock exists"
+  ],
+  "answer": 3,
+  "explain": "cycle + **instance واحد** ← **deadlock أكيد**."
+ },
+ {
+  "topic": "Resource Allocation Graph",
+  "q": "In figure (d) \"No deadlock\", the cycle exists but there is no deadlock because:",
+  "choices": [
+   "There are no request edges",
+   "The processes are independent",
+   "The resources have multiple instances",
+   "Preemption is allowed"
+  ],
+  "answer": 2,
+  "explain": "Ra فيه 3 instances و Rb فيه 2، فالطلبات ممكن تتلبى."
+ },
+ {
+  "topic": "Conditions",
+  "q": "\"Only one process may use a resource at a time\" is the condition of:",
+  "choices": [
+   "Hold-and-wait",
+   "Mutual exclusion",
+   "No preemption",
+   "Circular wait"
+  ],
+  "answer": 1,
+  "explain": "**Mutual exclusion**."
+ },
+ {
+  "topic": "Conditions",
+  "q": "\"A process may hold allocated resources while awaiting assignment of other resources\" is:",
+  "choices": [
+   "Hold-and-wait",
+   "Mutual exclusion",
+   "No preemption",
+   "Circular wait"
+  ],
+  "answer": 0,
+  "explain": "**Hold-and-wait**."
+ },
+ {
+  "topic": "Conditions",
+  "q": "\"No resource can be forcibly removed from a process holding it\" is:",
+  "choices": [
+   "Circular wait",
+   "Mutual exclusion",
+   "Hold-and-wait",
+   "No preemption"
+  ],
+  "answer": 3,
+  "explain": "**No preemption**."
+ },
+ {
+  "topic": "Conditions",
+  "q": "An actual deadlock requires the three conditions plus:",
+  "choices": [
+   "Starvation",
+   "Busy waiting",
+   "Circular wait",
+   "Aging"
+  ],
+  "answer": 2,
+  "explain": "**Circular wait**: سلسلة مقفولة كل process ماسكة مورد محتاجاه اللي بعدها."
+ },
+ {
+  "topic": "Dealing with Deadlock",
+  "q": "The three general approaches for dealing with deadlock are:",
+  "choices": [
+   "Ignore, restart, shut down",
+   "Prevent, avoid, detect",
+   "Schedule, dispatch, preempt",
+   "Lock, unlock, signal"
+  ],
+  "answer": 1,
+  "explain": "**Prevent · Avoid · Detect**."
+ },
+ {
+  "topic": "Prevention",
+  "q": "The direct method of deadlock prevention is to:",
+  "choices": [
+   "Prevent circular waits",
+   "Prevent all three necessary conditions at once",
+   "Detect deadlock periodically",
+   "Use the banker's algorithm"
+  ],
+  "answer": 0,
+  "explain": "**Direct** ← منع الـ circular wait · **Indirect** ← منع الشروط التلاتة."
+ },
+ {
+  "topic": "Prevention",
+  "q": "Hold-and-wait can be prevented by:",
+  "choices": [
+   "Defining a linear ordering of resource types",
+   "Preempting resources from lower-priority processes",
+   "Allowing multiple readers",
+   "Requiring a process to request all its required resources at one time"
+  ],
+  "answer": 3,
+  "explain": "اطلب **كل الموارد مرة واحدة** واعمل block لحد ما تتلبى مع بعض."
+ },
+ {
+  "topic": "Prevention",
+  "q": "Circular wait can be prevented by:",
+  "choices": [
+   "Requesting all resources at once",
+   "Disabling interrupts",
+   "Defining a linear ordering of resource types",
+   "Using a checkpoint"
+  ],
+  "answer": 2,
+  "explain": "**Linear ordering** لأنواع الموارد."
+ },
+ {
+  "topic": "Prevention",
+  "q": "The scheme where the OS preempts a process to release its resources prevents deadlock only if:",
+  "choices": [
+   "All processes have the same priority",
+   "No two processes possess the same priority",
+   "There is only one resource type",
+   "Mutual exclusion is disabled"
+  ],
+  "answer": 1,
+  "explain": "بيمنع الـ deadlock **بس لو مفيش process اتنين بنفس الـ priority**."
+ },
+ {
+  "topic": "Prevention",
+  "q": "Regarding mutual exclusion in deadlock prevention:",
+  "choices": [
+   "It must be supported by the OS",
+   "It can always be removed safely",
+   "It only applies to consumable resources",
+   "It is the same as circular wait"
+  ],
+  "answer": 0,
+  "explain": "**Mutual exclusion لازم الـ OS يدعمه**؛ حتى الـ files ممكن يحصل فيها deadlock لو أكتر من واحد عايز write."
+ },
+ {
+  "topic": "Avoidance",
+  "q": "Deadlock avoidance requires:",
+  "choices": [
+   "Disabling all interrupts",
+   "Aborting all processes periodically",
+   "A linear ordering of resources only",
+   "Knowledge of future process requests"
+  ],
+  "answer": 3,
+  "explain": "**Avoidance** محتاج معرفة **الطلبات المستقبلية**."
+ },
+ {
+  "topic": "Avoidance",
+  "q": "\"Do not start a process if its demands might lead to deadlock\" describes:",
+  "choices": [
+   "Resource allocation denial",
+   "Deadlock detection",
+   "Process initiation denial",
+   "Circular wait prevention"
+  ],
+  "answer": 2,
+  "explain": "**Process Initiation Denial**."
+ },
+ {
+  "topic": "Avoidance",
+  "q": "Process initiation denial is not optimal because:",
+  "choices": [
+   "It never starts any process",
+   "It assumes all processes will make their maximum claims together",
+   "It requires a checkpoint",
+   "It allows circular wait"
+  ],
+  "answer": 1,
+  "explain": "بيفترض **الأسوأ**: الكل هيطلب الـ maximum مع بعض."
+ },
+ {
+  "topic": "Avoidance",
+  "q": "The banker's algorithm is a strategy of:",
+  "choices": [
+   "Resource allocation denial",
+   "Process initiation denial",
+   "Deadlock detection",
+   "Deadlock prevention"
+  ],
+  "answer": 0,
+  "explain": "**Banker's algorithm** = **Resource allocation denial**."
+ },
+ {
+  "topic": "Banker's Algorithm",
+  "q": "A safe state is one where:",
+  "choices": [
+   "All resources are free",
+   "No process holds any resource",
+   "Every process is blocked",
+   "There is at least one sequence that does not result in deadlock"
+  ],
+  "answer": 3,
+  "explain": "**Safe state** = فيه sequence واحدة على الأقل مابتوصلش لـ deadlock."
+ },
+ {
+  "topic": "Banker's Algorithm",
+  "q": "In the banker's algorithm, process i can run to completion if:",
+  "choices": [
+   "Aij ≥ Cij for all j",
+   "Vj = 0 for all j",
+   "Cij − Aij ≤ Vj for all resources j",
+   "Cij + Aij ≤ Rj for all j"
+  ],
+  "answer": 2,
+  "explain": "الشرط **Cᵢⱼ − Aᵢⱼ ≤ Vⱼ**."
+ },
+ {
+  "topic": "Banker's Algorithm",
+  "q": "In the safe-state example with V = (0, 1, 1), which process can run to completion first?",
+  "choices": [
+   "P1, needing (2, 2, 2)",
+   "P2, needing (0, 0, 1)",
+   "P3, needing (1, 0, 3)",
+   "P4, needing (4, 2, 0)"
+  ],
+  "answer": 1,
+  "explain": "P2 محتاجة **(0,0,1) ≤ (0,1,1)** بس."
+ },
+ {
+  "topic": "Banker's Algorithm",
+  "q": "After P2 completes in the safe-state example, the available vector becomes:",
+  "choices": [
+   "(6, 2, 3)",
+   "(0, 1, 1)",
+   "(7, 2, 3)",
+   "(9, 3, 6)"
+  ],
+  "answer": 0,
+  "explain": "(0,1,1) + (6,1,2) = **(6,2,3)**."
+ },
+ {
+  "topic": "Avoidance",
+  "q": "Which is NOT a restriction of deadlock avoidance?",
+  "choices": [
+   "Maximum resource requirement must be stated in advance",
+   "There must be a fixed number of resources",
+   "No process may exit while holding resources",
+   "Resources must be requested in a linear order"
+  ],
+  "answer": 3,
+  "explain": "الـ linear ordering ده **prevention** مش avoidance."
+ },
+ {
+  "topic": "Detection",
+  "q": "Deadlock detection strategies:",
+  "choices": [
+   "Limit access to resources very conservatively",
+   "Never grant a request that leads to an unsafe state",
+   "Grant resource requests whenever possible and regularly check for deadlock",
+   "Require all resources to be requested at once"
+  ],
+  "answer": 2,
+  "explain": "**Detection**: وافق كل ما تقدر وشيّك **دوريًا**."
+ },
+ {
+  "topic": "Recovery",
+  "q": "Backing up each deadlocked process to a previously defined checkpoint and restarting them has the risk of:",
+  "choices": [
+   "Losing all data permanently",
+   "Deadlock recurring",
+   "Starvation of the OS kernel",
+   "Increasing the number of resources"
+  ],
+  "answer": 1,
+  "explain": "الـ rollback لـ checkpoint فيه **risk of deadlock recurring**."
+ },
+ {
+  "topic": "Recovery",
+  "q": "Which is a recovery strategy once deadlock is detected?",
+  "choices": [
+   "Successively preempt resources until deadlock no longer exists",
+   "Define a linear ordering of resources",
+   "Request all resources at one time",
+   "Deny process initiation"
+  ],
+  "answer": 0,
+  "explain": "Recovery: abort الكل · rollback لـ checkpoint · abort واحدة واحدة · **preempt resources واحد واحد**."
+ }
+]

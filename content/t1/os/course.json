@@ -44,6 +44,38 @@
       "pdf": "1Hcg_wPPXvuuWo6k3ayF2yEcN-J9p8xuF"
     },
     {
+      "id": "ch05",
+      "kind": "lecture",
+      "n": 5,
+      "title": "Ch5: CPU Scheduling",
+      "titleAr": "جدولة المعالج",
+      "pdf": "1JO3ANgZwA7dbqBNoivtNwPPVK2T8T4nE"
+    },
+    {
+      "id": "ch06",
+      "kind": "lecture",
+      "n": 6,
+      "title": "Ch6: Process Synchronization",
+      "titleAr": "تزامن العمليات",
+      "pdf": "1aN71lyN7tQhKfH3oD_j3qShduO8ecZcp"
+    },
+    {
+      "id": "ch07",
+      "kind": "lecture",
+      "n": 7,
+      "title": "Ch7: Deadlock",
+      "titleAr": "الجمود (Deadlock)",
+      "pdf": "1UiRZ5PBYLu9hjSA3nHC9H9L9vRL4qO-N"
+    },
+    {
+      "id": "ch08",
+      "kind": "lecture",
+      "n": 8,
+      "title": "Ch8: Memory Management",
+      "titleAr": "إدارة الذاكرة",
+      "pdf": "1vTCr7FjdhG7FIhKwpTuOEmt9MaV6kjd5"
+    },
+    {
       "id": "sec01",
       "kind": "section",
       "n": 1,

@@ -1,0 +1,362 @@
+[
+ {
+  "topic": "Background",
+  "q": "Concurrent access to shared data may result in:",
+  "choices": [
+   "Faster execution only",
+   "Data inconsistency",
+   "Deadlock always",
+   "Memory leaks"
+  ],
+  "answer": 1,
+  "explain": "**Concurrent access to shared data** ← **data inconsistency**."
+ },
+ {
+  "topic": "Race Condition",
+  "q": "In the producer-consumer example with count = 5, after interleaving count++ and count--, count may end up as:",
+  "choices": [
+   "4 or 6 instead of 5",
+   "Always 5",
+   "0",
+   "10"
+  ],
+  "answer": 0,
+  "explain": "التداخل بيدّي **4 أو 6** بدل **5** ← **race condition**."
+ },
+ {
+  "topic": "Race Condition",
+  "q": "A race condition occurs when:",
+  "choices": [
+   "Two processes have the same priority",
+   "A process waits for I/O",
+   "The CPU runs faster than memory",
+   "The outcome depends on the order in which processes access shared data concurrently"
+  ],
+  "answer": 3,
+  "explain": "النتيجة بتعتمد على **ترتيب التنفيذ** للـ processes اللي بتعدّل نفس المتغير."
+ },
+ {
+  "topic": "Critical Section",
+  "q": "\"If process Pi is executing in its critical section, no other process can be executing in its critical section\" describes:",
+  "choices": [
+   "Progress",
+   "Bounded waiting",
+   "Mutual exclusion",
+   "Aging"
+  ],
+  "answer": 2,
+  "explain": "ده شرط **Mutual Exclusion**."
+ },
+ {
+  "topic": "Critical Section",
+  "q": "\"If no process is in its critical section and some processes want to enter, the selection cannot be postponed indefinitely\" describes:",
+  "choices": [
+   "Mutual exclusion",
+   "Progress",
+   "Bounded waiting",
+   "Starvation"
+  ],
+  "answer": 1,
+  "explain": "ده شرط **Progress**."
+ },
+ {
+  "topic": "Critical Section",
+  "q": "The requirement that limits the number of times other processes may enter their critical sections after a process has requested entry is:",
+  "choices": [
+   "Bounded waiting",
+   "Mutual exclusion",
+   "Progress",
+   "Atomicity"
+  ],
+  "answer": 0,
+  "explain": "**Bounded waiting** = حد أقصى للمرات قبل ما الطلب يتنفذ."
+ },
+ {
+  "topic": "Peterson's Solution",
+  "q": "Peterson's solution is designed for:",
+  "choices": [
+   "Any number of processes",
+   "Only kernel threads",
+   "Multiprocessor hardware only",
+   "Two processes"
+  ],
+  "answer": 3,
+  "explain": "Peterson = **two-process solution**."
+ },
+ {
+  "topic": "Peterson's Solution",
+  "q": "In Peterson's solution, the variable turn indicates:",
+  "choices": [
+   "Whether a process is ready to enter",
+   "The number of processes waiting",
+   "Whose turn it is to enter the critical section",
+   "The semaphore value"
+  ],
+  "answer": 2,
+  "explain": "**turn** = دور مين، و **flag[i]** = Pᵢ جاهزة."
+ },
+ {
+  "topic": "Peterson's Solution",
+  "q": "Peterson's solution assumes that:",
+  "choices": [
+   "Interrupts are disabled",
+   "LOAD and STORE instructions are atomic",
+   "TestAndSet is available",
+   "There is only one CPU"
+  ],
+  "answer": 1,
+  "explain": "بيفترض إن **LOAD و STORE atomic**."
+ },
+ {
+  "topic": "Synchronization Hardware",
+  "q": "Disabling interrupts to solve the critical-section problem is:",
+  "choices": [
+   "Possible on uniprocessors but too inefficient on multiprocessors",
+   "The best solution for multiprocessors",
+   "Impossible on any system",
+   "Required by Peterson's solution"
+  ],
+  "answer": 0,
+  "explain": "Uniprocessors ← قفل الـ interrupts، لكن على الـ **multiprocessor غير كفء ومش scalable**."
+ },
+ {
+  "topic": "Synchronization Hardware",
+  "q": "TestAndSet(&target) does what?",
+  "choices": [
+   "Sets target to FALSE and returns TRUE",
+   "Swaps two memory words",
+   "Increments target by one",
+   "Returns the old value of target and sets target to TRUE atomically"
+  ],
+  "answer": 3,
+  "explain": "`rv = *target; *target = TRUE; return rv;` بشكل **atomic**."
+ },
+ {
+  "topic": "Semaphores",
+  "q": "A counting semaphore's integer value:",
+  "choices": [
+   "Can only be 0 or 1",
+   "Must always be negative",
+   "Can range over an unrestricted domain",
+   "Cannot be changed after initialization"
+  ],
+  "answer": 2,
+  "explain": "**Counting** = unrestricted domain، **binary** = 0 أو 1."
+ },
+ {
+  "topic": "Semaphores",
+  "q": "To provide mutual exclusion with a semaphore S, S should be initialized to:",
+  "choices": [
+   "0",
+   "1",
+   "N",
+   "−1"
+  ],
+  "answer": 1,
+  "explain": "`Semaphore S = 1; wait(S); CS; signal(S);`"
+ },
+ {
+  "topic": "Semaphore Implementation",
+  "q": "In the semaphore implementation with no busy waiting, the \"block\" operation:",
+  "choices": [
+   "Places the invoking process on the semaphore's waiting queue",
+   "Removes a process from the waiting queue to the ready queue",
+   "Increments the semaphore value",
+   "Terminates the process"
+  ],
+  "answer": 0,
+  "explain": "**block** ← waiting queue، و **wakeup** ← ready queue."
+ },
+ {
+  "topic": "Deadlock and Starvation",
+  "q": "Deadlock is defined as:",
+  "choices": [
+   "A process never removed from a semaphore queue",
+   "A low-priority process never executing",
+   "Two processes accessing shared data at the same time",
+   "Two or more processes waiting indefinitely for an event that can be caused only by one of the waiting processes"
+  ],
+  "answer": 3,
+  "explain": "ده تعريف **deadlock**، أما **starvation** = indefinite blocking."
+ },
+ {
+  "topic": "Deadlock and Starvation",
+  "q": "Starvation (indefinite blocking) means:",
+  "choices": [
+   "Two processes wait for each other",
+   "The CPU is idle",
+   "A process may never be removed from the semaphore queue in which it is suspended",
+   "A transaction is rolled back"
+  ],
+  "answer": 2,
+  "explain": "**Starvation** = process ممكن ماتخرجش أبدًا من الـ queue."
+ },
+ {
+  "topic": "Bounded-Buffer",
+  "q": "In the bounded-buffer problem, the semaphores mutex, full, and empty are initialized to:",
+  "choices": [
+   "0, 1, N",
+   "1, 0, N",
+   "1, N, 0",
+   "N, 0, 1"
+  ],
+  "answer": 1,
+  "explain": "**mutex = 1، full = 0، empty = N**."
+ },
+ {
+  "topic": "Readers-Writers",
+  "q": "The readers-writers problem allows:",
+  "choices": [
+   "Multiple readers at the same time, but only one writer at a time",
+   "Only one reader at a time",
+   "Multiple writers at the same time",
+   "Readers and writers simultaneously"
+  ],
+  "answer": 0,
+  "explain": "كذا **reader** مع بعض، و **writer واحد بس**."
+ },
+ {
+  "topic": "Readers-Writers",
+  "q": "In the reader process, wait(wrt) is executed when:",
+  "choices": [
+   "readcount becomes 0",
+   "Every reader enters",
+   "A writer finishes",
+   "readcount becomes 1 (the first reader)"
+  ],
+  "answer": 3,
+  "explain": "**أول reader** (readcount == 1) يقفل الـ wrt، و**آخر reader** (readcount == 0) يفتحه."
+ },
+ {
+  "topic": "Dining Philosophers",
+  "q": "In the semaphore solution of dining philosophers, chopstick[5] is initialized to:",
+  "choices": [
+   "0",
+   "5",
+   "1",
+   "2"
+  ],
+  "answer": 2,
+  "explain": "`semaphore chopstick[5]` كلهم = **1**."
+ },
+ {
+  "topic": "Dining Philosophers",
+  "q": "The simple semaphore solution to dining philosophers can lead to deadlock when:",
+  "choices": [
+   "One philosopher eats twice",
+   "All philosophers become hungry and pick up their left chopstick at the same time",
+   "A philosopher thinks for too long",
+   "The bowl of rice is empty"
+  ],
+  "answer": 1,
+  "explain": "لو الخمسة مسكوا الشمال مع بعض، **محدش يلاقي اليمين**."
+ },
+ {
+  "topic": "Monitors",
+  "q": "A monitor guarantees that:",
+  "choices": [
+   "Only one process may be active within the monitor at a time",
+   "All processes run in parallel inside it",
+   "Busy waiting is always used",
+   "Deadlock is impossible in any program"
+  ],
+  "answer": 0,
+  "explain": "**Process واحدة بس active جوه الـ monitor**."
+ },
+ {
+  "topic": "Monitors",
+  "q": "The operation x.signal() on a condition variable:",
+  "choices": [
+   "Suspends the invoking process",
+   "Increments a counter even if nobody waits",
+   "Terminates the monitor",
+   "Resumes one of the processes (if any) that invoked x.wait()"
+  ],
+  "answer": 3,
+  "explain": "**x.wait()** ← تعلّق، **x.signal()** ← تكمّل واحدة من المستنيين."
+ },
+ {
+  "topic": "OS Examples",
+  "q": "Solaris uses adaptive mutexes for:",
+  "choices": [
+   "Long sections of code",
+   "Uniprocessor interrupt masking",
+   "Protecting data from short code segments",
+   "Disk I/O scheduling"
+  ],
+  "answer": 2,
+  "explain": "**Adaptive mutexes** للأكواد **القصيرة**، و condition variables و RW locks للطويلة."
+ },
+ {
+  "topic": "Atomic Transactions",
+  "q": "An aborted transaction must be:",
+  "choices": [
+   "Committed anyway",
+   "Rolled back to undo any changes it performed",
+   "Redone",
+   "Checkpointed"
+  ],
+  "answer": 1,
+  "explain": "**Aborted** ← **rollback**."
+ },
+ {
+  "topic": "Log-Based Recovery",
+  "q": "If the log contains <Ti starts> but not <Ti commits>, recovery performs:",
+  "choices": [
+   "undo(Ti)",
+   "redo(Ti)",
+   "Nothing",
+   "checkpoint(Ti)"
+  ],
+  "answer": 0,
+  "explain": "starts من غير commits ← **undo**، starts و commits ← **redo**."
+ },
+ {
+  "topic": "Log-Based Recovery",
+  "q": "undo(Ti) and redo(Ti) must be idempotent, which means:",
+  "choices": [
+   "They can be executed only once",
+   "They must run in parallel",
+   "They never write to disk",
+   "Multiple executions have the same result as one execution"
+  ],
+  "answer": 3,
+  "explain": "**Idempotent** = التكرار زي مرة واحدة."
+ },
+ {
+  "topic": "Serializability",
+  "q": "For N transactions, the number of valid serial schedules is:",
+  "choices": [
+   "N",
+   "2^N",
+   "N!",
+   "N²"
+  ],
+  "answer": 2,
+  "explain": "فيه **N!** serial schedules."
+ },
+ {
+  "topic": "Locking",
+  "q": "The two-phase locking protocol:",
+  "choices": [
+   "Prevents deadlock but not serializability",
+   "Ensures conflict serializability but does not prevent deadlock",
+   "Uses timestamps",
+   "Has only a shrinking phase"
+  ],
+  "answer": 1,
+  "explain": "2PL (**growing + shrinking**) ← conflict serializability، و**مش بيمنع deadlock**."
+ },
+ {
+  "topic": "Timestamp Protocol",
+  "q": "Under the timestamp-ordering protocol, if Ti executes read(Q) and TS(Ti) < W-timestamp(Q):",
+  "choices": [
+   "The read is rejected and Ti is rolled back",
+   "The read is executed normally",
+   "W-timestamp(Q) is updated",
+   "Ti waits for a lock"
+  ],
+  "answer": 0,
+  "explain": "Tᵢ عايزة تقرا قيمة **اتكتب فوقها** ← rejected و **rollback**."
+ }
+]

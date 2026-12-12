@@ -1,0 +1,22 @@
+[
+ {"en": "Memory Management", "ar": "إدارة الذاكرة", "def": "تخصيص الذاكرة للـ processes بكفاءة"},
+ {"en": "Swapping", "ar": "التبديل", "def": "نقل بيانات بين الذاكرة والـ secondary storage"},
+ {"en": "Linking", "ar": "الربط", "def": "دمج الـ modules في executable واحد"},
+ {"en": "Loading", "ar": "التحميل", "def": "وضع البرنامج في الذاكرة وحل العناوين"},
+ {"en": "Relocation", "ar": "إعادة التوطين", "def": "تشغيل البرنامج في أي مكان في الذاكرة"},
+ {"en": "Protection", "ar": "الحماية", "def": "منع الوصول لذاكرة process تانية"},
+ {"en": "Sharing", "ar": "المشاركة", "def": "كذا process على نفس جزء الذاكرة"},
+ {"en": "Segmentation", "ar": "التقسيم لمقاطع", "def": "تقسيم البرنامج لـ segments منطقية"},
+ {"en": "Overlaying", "ar": "التراكب", "def": "modules على نفس منطقة الذاكرة"},
+ {"en": "Partitioning", "ar": "التقسيم", "def": "تقسيم الذاكرة لـ partitions"},
+ {"en": "Fixed Partitioning", "ar": "التقسيم الثابت", "def": "partitions بعدد وحجم ثابت"},
+ {"en": "Dynamic Partitioning", "ar": "التقسيم الديناميكي", "def": "partitions بالحجم المطلوب بالظبط"},
+ {"en": "Internal Fragmentation", "ar": "التجزئة الداخلية", "def": "مساحة مهدرة جوه الـ partition"},
+ {"en": "External Fragmentation", "ar": "التجزئة الخارجية", "def": "مساحات فاضية متقطعة بين الـ processes"},
+ {"en": "Compaction", "ar": "الضغط / التجميع", "def": "تحريك الـ processes لتجميع المساحة الفاضية"},
+ {"en": "Best-fit", "ar": "الأنسب", "def": "الـ block الأقرب في الحجم"},
+ {"en": "First-fit", "ar": "الأول المناسب", "def": "أول block كفاية"},
+ {"en": "Next-fit", "ar": "التالي المناسب", "def": "من بعد آخر placement"},
+ {"en": "Worst-fit", "ar": "الأسوأ", "def": "أكبر block"},
+ {"en": "Buddy System", "ar": "نظام الرفيق", "def": "تقسيم بلوكات بأحجام 2ᵁ لنصين"}
+]

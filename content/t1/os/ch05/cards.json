@@ -1,0 +1,23 @@
+[
+ {"front": "CPU–I/O Burst Cycle", "back": "تنفيذ الـ process دورة: **CPU burst** ← **I/O burst** ← CPU burst ..."},
+ {"front": "حالات الـ nonpreemptive scheduling", "back": "**running → waiting** و **terminates** (الحالات 1 و 4)"},
+ {"front": "وظايف الـ Dispatcher", "back": "**Switching context · Switching to user mode · Jumping** للمكان الصح في البرنامج"},
+ {"front": "Dispatch latency", "back": "الوقت اللي الـ dispatcher بياخده عشان **يوقف process ويشغّل تانية**"},
+ {"front": "Throughput", "back": "عدد الـ processes اللي **بتخلص في وحدة الزمن** (Max)"},
+ {"front": "Turnaround vs Waiting", "back": "**Turnaround = Completion − Arrival** · **Waiting = Turnaround − Burst**"},
+ {"front": "Response time", "back": "من إرسال الطلب لحد **أول response** (مش الـ output) — للـ time-sharing"},
+ {"front": "Convoy effect", "back": "processes **قصيرة** مستنية ورا process **طويلة** في **FCFS**"},
+ {"front": "SRTF", "back": "**Shortest-Remaining-Time-First** = الـ **preemptive SJF**"},
+ {"front": "ليه SJF optimal؟", "back": "بيدّي **أقل average waiting time** لأي مجموعة processes"},
+ {"front": "Exponential averaging", "back": "**τₙ₊₁ = α·tₙ + (1−α)·τₙ** · α=0: التاريخ القريب مش بيتحسب · α=1: آخر burst بس"},
+ {"front": "Starvation و حلها", "back": "process priority قليلة **ماتتنفذش أبدًا** ← الحل **Aging**"},
+ {"front": "RR: أقصى انتظار", "back": "**(n − 1)·q** · q كبير ← **FIFO** · q صغير ← **overhead** عالي"},
+ {"front": "Multilevel Queue", "back": "queues منفصلة: foreground **RR** · background **FCFS** · بينهم fixed priority أو time slice (80%/20%)"},
+ {"front": "Multilevel Feedback Queue", "back": "الـ process **تتنقل** بين الـ queues (aging) · Q0 = RR 8ms ← Q1 = RR 16ms ← Q2 = FCFS"},
+ {"front": "Asymmetric multiprocessing", "back": "**processor واحد بس** يوصل للـ system data structures ← مفيش data sharing"},
+ {"front": "Hard vs Soft real-time", "back": "**Hard**: لازم يخلص في **وقت مضمون** · **Soft**: الحرج ياخد **priority أعلى**"},
+ {"front": "Local vs Global thread scheduling", "back": "**Local**: المكتبة تختار thread ← **LWP** · **Global**: الـ **kernel** يختار kernel thread"},
+ {"front": "Linux time-sharing", "back": "**Credit-based**: الأكتر credits يشتغل · الـ credit يقل مع timer interrupt · الكل = 0 ← **recrediting**"},
+ {"front": "Java thread scheduling", "back": "**Preemptive, priority-based** · نفس الـ priority ← **FIFO** · `Thread.yield()`"},
+ {"front": "طرق تقييم الخوارزميات", "back": "**Deterministic modeling · Queueing models · Implementation**"}
+]

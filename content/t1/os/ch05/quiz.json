@@ -1,0 +1,362 @@
+[
+ {
+  "topic": "Basic Concepts",
+  "q": "Maximum CPU utilization is obtained with:",
+  "choices": [
+   "Single-tasking",
+   "Multiprogramming",
+   "Spooling only",
+   "Batch processing without I/O"
+  ],
+  "answer": 1,
+  "explain": "الـ **multiprogramming** بيخلي الـ CPU يشتغل على process تانية لما واحدة تستنى I/O."
+ },
+ {
+  "topic": "Basic Concepts",
+  "q": "Process execution consists of a cycle of:",
+  "choices": [
+   "CPU execution and I/O wait",
+   "Compilation and linking",
+   "Paging and swapping",
+   "Forking and joining"
+  ],
+  "answer": 0,
+  "explain": "**CPU–I/O burst cycle**: CPU burst ← I/O burst ← CPU burst ..."
+ },
+ {
+  "topic": "Basic Concepts",
+  "q": "The histogram of CPU-burst times shows that:",
+  "choices": [
+   "Most CPU bursts are long",
+   "All CPU bursts have equal length",
+   "CPU bursts are always longer than I/O bursts",
+   "Most CPU bursts are short and few are long"
+  ],
+  "answer": 3,
+  "explain": "الـ distribution: **عدد كبير من الـ bursts القصيرة** وعدد قليل من الطويلة."
+ },
+ {
+  "topic": "CPU Scheduler",
+  "q": "The CPU scheduler selects a process from:",
+  "choices": [
+   "The processes on disk waiting to be loaded",
+   "The terminated processes",
+   "The processes in memory that are ready to execute",
+   "The processes waiting for I/O"
+  ],
+  "answer": 2,
+  "explain": "الـ short-term scheduler بيختار من الـ **ready queue** (في الميموري وجاهزة)."
+ },
+ {
+  "topic": "CPU Scheduler",
+  "q": "Scheduling that takes place only when a process switches from running to waiting or terminates is:",
+  "choices": [
+   "Preemptive",
+   "Nonpreemptive",
+   "Round robin",
+   "Real-time"
+  ],
+  "answer": 1,
+  "explain": "الحالتين **1 و 4** بس = **nonpreemptive**."
+ },
+ {
+  "topic": "CPU Scheduler",
+  "q": "Scheduling when a process switches from running to ready state is:",
+  "choices": [
+   "Preemptive",
+   "Nonpreemptive",
+   "Never allowed",
+   "Only in batch systems"
+  ],
+  "answer": 0,
+  "explain": "أي حالة غير 1 و 4 = **preemptive**."
+ },
+ {
+  "topic": "Dispatcher",
+  "q": "Which of the following is NOT a job of the dispatcher?",
+  "choices": [
+   "Switching context",
+   "Switching to user mode",
+   "Jumping to the proper location in the user program",
+   "Choosing which process runs next from the ready queue"
+  ],
+  "answer": 3,
+  "explain": "الاختيار شغل الـ **scheduler**، أما الـ dispatcher فبيدّي التحكم: context switch + user mode + jump."
+ },
+ {
+  "topic": "Dispatcher",
+  "q": "Dispatch latency is:",
+  "choices": [
+   "The time a process waits in the ready queue",
+   "The time from submission to first response",
+   "The time for the dispatcher to stop one process and start another",
+   "The length of the time quantum"
+  ],
+  "answer": 2,
+  "explain": "**Dispatch latency** = وقت إيقاف process وتشغيل التانية."
+ },
+ {
+  "topic": "Scheduling Criteria",
+  "q": "Throughput is defined as:",
+  "choices": [
+   "The time a process waits in the ready queue",
+   "The number of processes that complete their execution per time unit",
+   "The amount of time to execute a particular process",
+   "The percentage of time the CPU is busy"
+  ],
+  "answer": 1,
+  "explain": "**Throughput** = عدد الـ processes اللي بتخلص في وحدة الزمن."
+ },
+ {
+  "topic": "Scheduling Criteria",
+  "q": "Waiting time is the amount of time a process has been waiting:",
+  "choices": [
+   "In the ready queue",
+   "For I/O devices",
+   "In the job queue on disk",
+   "For the dispatcher only"
+  ],
+  "answer": 0,
+  "explain": "**Waiting time** = الوقت في الـ **ready queue**."
+ },
+ {
+  "topic": "Scheduling Criteria",
+  "q": "Response time (for time-sharing) is measured from submission of a request until:",
+  "choices": [
+   "The whole output is produced",
+   "The process terminates",
+   "The process enters the ready queue",
+   "The first response is produced"
+  ],
+  "answer": 3,
+  "explain": "الـ response time لحد **أول response** مش الـ output كله."
+ },
+ {
+  "topic": "Scheduling Criteria",
+  "q": "Which criterion should be MINIMIZED?",
+  "choices": [
+   "CPU utilization",
+   "Throughput",
+   "Turnaround time",
+   "Number of completed processes"
+  ],
+  "answer": 2,
+  "explain": "Max: CPU utilization و throughput · **Min**: turnaround و waiting و response."
+ },
+ {
+  "topic": "FCFS",
+  "q": "Processes P1=24, P2=3, P3=3 arrive in the order P1, P2, P3 under FCFS. The average waiting time is:",
+  "choices": [
+   "3",
+   "17",
+   "10",
+   "27"
+  ],
+  "answer": 1,
+  "explain": "(0 + 24 + 27) / 3 = **17**."
+ },
+ {
+  "topic": "FCFS",
+  "q": "With the same bursts (P1=24, P2=3, P3=3) arriving in the order P2, P3, P1 under FCFS, the average waiting time is:",
+  "choices": [
+   "3",
+   "17",
+   "9",
+   "6"
+  ],
+  "answer": 0,
+  "explain": "P1 = 6، P2 = 0، P3 = 3 ← (6+0+3)/3 = **3**."
+ },
+ {
+  "topic": "FCFS",
+  "q": "The convoy effect occurs when:",
+  "choices": [
+   "A low-priority process never executes",
+   "The time quantum is too small",
+   "Two processes wait for each other forever",
+   "Short processes wait behind a long process"
+  ],
+  "answer": 3,
+  "explain": "**Convoy effect** = process قصيرة ورا process طويلة في FCFS."
+ },
+ {
+  "topic": "SJF",
+  "q": "Preemptive SJF is also known as:",
+  "choices": [
+   "Round Robin",
+   "Highest Response Ratio Next",
+   "Shortest-Remaining-Time-First (SRTF)",
+   "Multilevel Feedback Queue"
+  ],
+  "answer": 2,
+  "explain": "الـ preemptive SJF اسمها **SRTF**."
+ },
+ {
+  "topic": "SJF",
+  "q": "Which algorithm gives the minimum average waiting time for a given set of processes?",
+  "choices": [
+   "FCFS",
+   "SJF",
+   "Round Robin",
+   "Priority with aging"
+  ],
+  "answer": 1,
+  "explain": "**SJF is optimal**."
+ },
+ {
+  "topic": "SJF",
+  "q": "For P1(0,7), P2(2,4), P3(4,1), P4(5,4) [arrival, burst], non-preemptive SJF gives an average waiting time of:",
+  "choices": [
+   "4",
+   "3",
+   "7",
+   "5"
+  ],
+  "answer": 0,
+  "explain": "P1 0-7، P3 7-8، P2 8-12، P4 12-16 ← (0+6+3+7)/4 = **4**."
+ },
+ {
+  "topic": "SJF",
+  "q": "For P1(0,7), P2(2,4), P3(4,1), P4(5,4) [arrival, burst], preemptive SJF (SRTF) gives an average waiting time of:",
+  "choices": [
+   "4",
+   "2",
+   "6",
+   "3"
+  ],
+  "answer": 3,
+  "explain": "P1 = 9، P2 = 1، P3 = 0، P4 = 2 ← 12/4 = **3**."
+ },
+ {
+  "topic": "Exponential Averaging",
+  "q": "In exponential averaging τ(n+1) = α·t(n) + (1−α)·τ(n), t(n) represents:",
+  "choices": [
+   "The predicted value of the next burst",
+   "The time quantum",
+   "The actual length of the nth CPU burst",
+   "The arrival time"
+  ],
+  "answer": 2,
+  "explain": "**tₙ** = الطول **الفعلي**، و **τₙ₊₁** = المتوقع."
+ },
+ {
+  "topic": "Exponential Averaging",
+  "q": "In exponential averaging, if α = 0 then:",
+  "choices": [
+   "Only the actual last CPU burst counts",
+   "Recent history does not count",
+   "The prediction is always zero",
+   "All past bursts have equal weight"
+  ],
+  "answer": 1,
+  "explain": "α = 0 ← τₙ₊₁ = τₙ، يعني **التاريخ القريب مالوش تأثير**."
+ },
+ {
+  "topic": "Exponential Averaging",
+  "q": "In exponential averaging, if α = 1 then:",
+  "choices": [
+   "Only the actual last CPU burst counts",
+   "Recent history does not count",
+   "The predictions never change",
+   "The oldest burst has the highest weight"
+  ],
+  "answer": 0,
+  "explain": "α = 1 ← τₙ₊₁ = tₙ."
+ },
+ {
+  "topic": "Priority",
+  "q": "The main problem of priority scheduling and its solution are:",
+  "choices": [
+   "Convoy effect, solved by FCFS",
+   "Deadlock, solved by semaphores",
+   "Thrashing, solved by paging",
+   "Starvation, solved by aging"
+  ],
+  "answer": 3,
+  "explain": "**Starvation** ← الحل **Aging** (نزوّد الـ priority مع الوقت)."
+ },
+ {
+  "topic": "Priority",
+  "q": "SJF can be considered a priority scheduling algorithm where the priority is:",
+  "choices": [
+   "The arrival time",
+   "The process ID",
+   "The predicted next CPU burst time",
+   "The memory size of the process"
+  ],
+  "answer": 2,
+  "explain": "SJF = priority scheduling والـ priority = **طول الـ burst المتوقع**."
+ },
+ {
+  "topic": "Round Robin",
+  "q": "In RR with n processes and time quantum q, no process waits more than:",
+  "choices": [
+   "nq time units",
+   "(n − 1)q time units",
+   "q time units",
+   "(n + 1)q time units"
+  ],
+  "answer": 1,
+  "explain": "كل process بتستنى على الأكثر **(n−1)·q**."
+ },
+ {
+  "topic": "Round Robin",
+  "q": "In Round Robin, if the time quantum is very large, the algorithm behaves like:",
+  "choices": [
+   "FIFO (FCFS)",
+   "SJF",
+   "Priority scheduling",
+   "Multilevel queue"
+  ],
+  "answer": 0,
+  "explain": "**q large ⇒ FIFO**."
+ },
+ {
+  "topic": "Round Robin",
+  "q": "In RR, if the time quantum is too small compared to context-switch time:",
+  "choices": [
+   "RR becomes FCFS",
+   "Starvation occurs",
+   "Throughput increases a lot",
+   "The overhead becomes too high"
+  ],
+  "answer": 3,
+  "explain": "q لازم يكون **كبير بالنسبة للـ context switch** وإلا الـ overhead يعلى."
+ },
+ {
+  "topic": "Round Robin",
+  "q": "Compared to SJF, Round Robin typically has:",
+  "choices": [
+   "Lower average turnaround and worse response",
+   "The same turnaround and response",
+   "Higher average turnaround but better response",
+   "No context switches"
+  ],
+  "answer": 2,
+  "explain": "RR: **turnaround أعلى من SJF لكن response أحسن**."
+ },
+ {
+  "topic": "Multilevel Queue",
+  "q": "In the multilevel queue example, the foreground and background queues typically use:",
+  "choices": [
+   "FCFS for foreground and RR for background",
+   "RR for foreground and FCFS for background",
+   "SJF for both",
+   "Priority for both"
+  ],
+  "answer": 1,
+  "explain": "foreground (interactive) ← **RR**، background (batch) ← **FCFS**."
+ },
+ {
+  "topic": "Multilevel Feedback Queue",
+  "q": "In the multilevel feedback queue example (Q0 = RR 8 ms, Q1 = RR 16 ms, Q2 = FCFS), a job that doesn't finish in 8 ms in Q0:",
+  "choices": [
+   "Is moved to Q1",
+   "Is terminated",
+   "Stays in Q0 forever",
+   "Is moved directly to Q2"
+  ],
+  "answer": 0,
+  "explain": "ماخلصتش في 8 ms ← تنزل **Q1**، ولو ماخلصتش في 16 ms ← **Q2**."
+ }
+]

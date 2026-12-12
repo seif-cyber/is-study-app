@@ -1,0 +1,362 @@
+[
+ {
+  "topic": "Need for Memory Management",
+  "q": "Memory needs to be allocated to ensure:",
+  "choices": [
+   "That every process gets the whole memory",
+   "A reasonable supply of ready processes to consume available processor time",
+   "That no swapping ever occurs",
+   "That the CPU stays idle"
+  ],
+  "answer": 1,
+  "explain": "الهدف إن يبقى فيه **ready processes كفاية** للمعالج."
+ },
+ {
+  "topic": "Need for Memory Management",
+  "q": "Why must the OS cleverly decrease swapping?",
+  "choices": [
+   "Memory I/O is slow compared to the CPU",
+   "Memory is expensive",
+   "Swapping deletes data",
+   "The CPU cannot access the disk"
+  ],
+  "answer": 0,
+  "explain": "**Memory I/O بطيء** مقارنةً بالـ CPU."
+ },
+ {
+  "topic": "Source to Executable",
+  "q": "The process of integrating the various modules referenced by a program into a single executable unit is:",
+  "choices": [
+   "Compiling",
+   "Loading",
+   "Swapping",
+   "Linking"
+  ],
+  "answer": 3,
+  "explain": "**Linking** = دمج الـ modules في وحدة executable واحدة."
+ },
+ {
+  "topic": "Source to Executable",
+  "q": "Placing the executable unit into main memory and resolving addresses is called:",
+  "choices": [
+   "Linking",
+   "Compiling",
+   "Loading",
+   "Overlaying"
+  ],
+  "answer": 2,
+  "explain": "**Loading** = للـ main memory + resolving addresses."
+ },
+ {
+  "topic": "Requirements",
+  "q": "Which is NOT one of the memory management requirements?",
+  "choices": [
+   "Relocation",
+   "Scheduling",
+   "Protection",
+   "Sharing"
+  ],
+  "answer": 1,
+  "explain": "المتطلبات: **Relocation · Protection · Sharing · Logical · Physical organization**."
+ },
+ {
+  "topic": "Relocation",
+  "q": "The relocation requirement exists because:",
+  "choices": [
+   "The programmer does not know where the program will be placed in memory and it may be swapped back to a different location",
+   "Processes must not access each other's memory",
+   "Several processes need the same code",
+   "Programs are written in modules"
+  ],
+  "answer": 0,
+  "explain": "البرنامج ممكن يرجع من الـ swap في **مكان مختلف** فلازم الـ references تتترجم."
+ },
+ {
+  "topic": "Protection",
+  "q": "Memory protection must be checked at run time because:",
+  "choices": [
+   "The compiler is too slow",
+   "The linker removes addresses",
+   "Run time checks are free",
+   "It is impossible to check absolute addresses at compile time"
+  ],
+  "answer": 3,
+  "explain": "**مستحيل نشيّك العناوين المطلقة وقت الـ compile**."
+ },
+ {
+  "topic": "Sharing",
+  "q": "The sharing requirement says it is better to:",
+  "choices": [
+   "Give each process its own separate copy",
+   "Prevent all memory sharing",
+   "Allow each process access to the same copy of the program rather than separate copies",
+   "Store programs only on disk"
+  ],
+  "answer": 2,
+  "explain": "**نفس النسخة** أحسن من نسخ منفصلة."
+ },
+ {
+  "topic": "Logical Organization",
+  "q": "Which technique helps with the logical organization requirement?",
+  "choices": [
+   "Overlaying",
+   "Segmentation",
+   "Compaction",
+   "Buddy system"
+  ],
+  "answer": 1,
+  "explain": "الـ **Segmentation** بتساعد في الـ logical organization (modules)."
+ },
+ {
+  "topic": "Logical Organization",
+  "q": "Under logical organization, modules can be given different degrees of protection such as:",
+  "choices": [
+   "Read-only and execute-only",
+   "Best-fit and first-fit",
+   "Internal and external",
+   "Equal and unequal"
+  ],
+  "answer": 0,
+  "explain": "درجات حماية: **read-only، execute-only**."
+ },
+ {
+  "topic": "Physical Organization",
+  "q": "Overlaying allows:",
+  "choices": [
+   "Processes to share one copy of code",
+   "The OS to compact memory automatically",
+   "Unlimited memory for every program",
+   "Various modules to be assigned the same region of memory, but is time consuming to program"
+  ],
+  "answer": 3,
+  "explain": "**Overlaying**: modules مختلفة على نفس المنطقة، لكن برمجته **بتاخد وقت**."
+ },
+ {
+  "topic": "Partitioning",
+  "q": "Partitioning as a memory management method is:",
+  "choices": [
+   "The newest method replacing virtual memory",
+   "Used only in mobile phones",
+   "An early, pre-virtual-memory method not used much now",
+   "The same as paging"
+  ],
+  "answer": 2,
+  "explain": "Partitioning: قديمة، **قبل الـ virtual memory**، والـ VM اتطورت منها."
+ },
+ {
+  "topic": "Fixed Partitioning",
+  "q": "In equal-size fixed partitioning, a process can be loaded into an available partition if:",
+  "choices": [
+   "Its size is larger than the partition size",
+   "Its size is less than or equal to the partition size",
+   "It is in the running state only",
+   "It has the highest priority"
+  ],
+  "answer": 1,
+  "explain": "الـ process حجمها **≤ حجم الـ partition**."
+ },
+ {
+  "topic": "Fixed Partitioning",
+  "q": "In fixed partitioning, any program no matter how small occupies an entire partition. This results in:",
+  "choices": [
+   "Internal fragmentation",
+   "External fragmentation",
+   "Compaction",
+   "Thrashing"
+  ],
+  "answer": 0,
+  "explain": "مساحة مهدرة **جوه** الـ partition = **internal fragmentation**."
+ },
+ {
+  "topic": "Fixed Partitioning",
+  "q": "If a program does not fit in a fixed partition, the programmer must:",
+  "choices": [
+   "Use compaction",
+   "Use the buddy system",
+   "Increase the partition count",
+   "Design the program with overlay modules"
+  ],
+  "answer": 3,
+  "explain": "لازم **overlay modules**."
+ },
+ {
+  "topic": "Fixed Partitioning",
+  "q": "Unequal-size fixed partitions:",
+  "choices": [
+   "Completely eliminate internal fragmentation",
+   "Cause external fragmentation only",
+   "Lessen both problems of fixed partitioning but don't solve them completely",
+   "Remove the need for a placement algorithm"
+  ],
+  "answer": 2,
+  "explain": "بتقلل المشكلتين **لكن مابتحلّهمش بالكامل** (برامج لحد 16M من غير overlay)."
+ },
+ {
+  "topic": "Placement",
+  "q": "With equal-size partitions, placement is:",
+  "choices": [
+   "Best-fit",
+   "Trivial (no options)",
+   "Next-fit",
+   "Done by the buddy system"
+  ],
+  "answer": 1,
+  "explain": "Equal-size ← **trivial**."
+ },
+ {
+  "topic": "Placement",
+  "q": "With unequal-size partitions, each process can be assigned to:",
+  "choices": [
+   "The smallest partition within which it will fit",
+   "The largest partition",
+   "A random partition",
+   "The first partition in memory only"
+  ],
+  "answer": 0,
+  "explain": "**أصغر partition تكفيها** (queue لكل partition)."
+ },
+ {
+  "topic": "Fixed Partitioning",
+  "q": "A remaining problem with fixed partitions is that:",
+  "choices": [
+   "Processes can grow without limit",
+   "External fragmentation is very high",
+   "Compaction is required constantly",
+   "The number of active processes is limited by the number of partitions"
+  ],
+  "answer": 3,
+  "explain": "**عدد الـ processes النشطة محدود** بعدد الـ partitions."
+ },
+ {
+  "topic": "Dynamic Partitioning",
+  "q": "In dynamic partitioning:",
+  "choices": [
+   "All partitions have the same size",
+   "The number of partitions is fixed at boot",
+   "Partitions are of variable length and number, and each process gets exactly as much memory as required",
+   "Each process gets a power-of-two block"
+  ],
+  "answer": 2,
+  "explain": "**Variable length and number**، والـ process تاخد **بالظبط** اللي محتاجاه."
+ },
+ {
+  "topic": "Dynamic Partitioning",
+  "q": "When memory external to all processes becomes fragmented, this is called:",
+  "choices": [
+   "Internal fragmentation",
+   "External fragmentation",
+   "Relocation",
+   "Overlaying"
+  ],
+  "answer": 1,
+  "explain": "**External fragmentation** (بين الـ processes)."
+ },
+ {
+  "topic": "Dynamic Partitioning",
+  "q": "External fragmentation can be resolved using:",
+  "choices": [
+   "Compaction",
+   "Overlays",
+   "Equal-size partitions",
+   "Linking"
+  ],
+  "answer": 0,
+  "explain": "**Compaction**: الـ OS يحرك الـ processes تبقى contiguous (بياخد وقت CPU)."
+ },
+ {
+  "topic": "Placement Algorithms",
+  "q": "Which algorithm chooses the block that is closest in size to the request?",
+  "choices": [
+   "First-fit",
+   "Next-fit",
+   "Worst-fit",
+   "Best-fit"
+  ],
+  "answer": 3,
+  "explain": "**Best-fit** = الأقرب في الحجم."
+ },
+ {
+  "topic": "Placement Algorithms",
+  "q": "Which placement algorithm is the fastest?",
+  "choices": [
+   "Best-fit",
+   "Worst-fit",
+   "First-fit",
+   "Next-fit"
+  ],
+  "answer": 2,
+  "explain": "**First-fit** الأسرع."
+ },
+ {
+  "topic": "Placement Algorithms",
+  "q": "Which algorithm is the worst performer overall and requires compaction more often?",
+  "choices": [
+   "First-fit",
+   "Best-fit",
+   "Next-fit",
+   "Buddy system"
+  ],
+  "answer": 1,
+  "explain": "**Best-fit**: بيسيب fragments صغيرة جدًا ← compaction أكتر."
+ },
+ {
+  "topic": "Placement Algorithms",
+  "q": "Next-fit scans memory:",
+  "choices": [
+   "From the location of the last placement",
+   "From the beginning of memory",
+   "From the end of memory backwards",
+   "Only in the largest block"
+  ],
+  "answer": 0,
+  "explain": "**Next-fit** يبدأ من **آخر placement**."
+ },
+ {
+  "topic": "Placement Algorithms",
+  "q": "A 16M request with free blocks 8M, 12M, 22M, 18M, 8M, 6M, 14M, 36M (top to bottom). First-fit chooses:",
+  "choices": [
+   "The 18M block",
+   "The 36M block",
+   "The 14M block",
+   "The 22M block"
+  ],
+  "answer": 3,
+  "explain": "أول block ≥ 16 من فوق = **22M** (يفضل 6M)، والـ best-fit = 18M."
+ },
+ {
+  "topic": "Buddy System",
+  "q": "In the buddy system, if a request of size s satisfies 2^(U−1) < s ≤ 2^U:",
+  "choices": [
+   "The block is split into two buddies",
+   "The request is rejected",
+   "The entire block of size 2^U is allocated",
+   "Compaction is performed"
+  ],
+  "answer": 2,
+  "explain": "لو 2ᵁ⁻¹ < s ≤ 2ᵁ ← **الـ block كله يتخصص**، غير كده يتقسم."
+ },
+ {
+  "topic": "Buddy System",
+  "q": "In the buddy system example (1M block), a request for 100K is allocated a block of:",
+  "choices": [
+   "100K",
+   "128K",
+   "64K",
+   "256K"
+  ],
+  "answer": 1,
+  "explain": "64K < 100K ≤ 128K ← **128K**."
+ },
+ {
+  "topic": "Buddy System",
+  "q": "In the tree representation of the buddy system, if two buddies are leaf nodes:",
+  "choices": [
+   "At least one must be allocated, otherwise they would be merged",
+   "Both must be free",
+   "Both must be allocated",
+   "They are always split further"
+  ],
+  "answer": 0,
+  "explain": "لو الاتنين فاضيين **يتدمجوا** في block أكبر."
+ }
+]
