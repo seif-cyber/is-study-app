@@ -1,0 +1,22 @@
+[
+ {"front":"يعني إيه DFD؟","back":"تمثيل شبكي (nodes + directed links) بيوضح حركة البيانات في النظام. بيوصف what مش how."},
+ {"front":"فوايد الـ DFD","back":"يوضح العلاقات بين الـ processes · inputs/outputs كل process · يقسّم النظام · يـ validate فهم الـ analyst"},
+ {"front":"أنواع الـ DFD الأربعة","back":"Current physical · Current logical · New logical · New physical"},
+ {"front":"شكل الـ Process في Gane-Sarson و DeMarco-Yourdon","back":"Gane-Sarson: مستطيل بحواف مدورة · DeMarco-Yourdon: دايرة · الاسم verb وليها رقم"},
+ {"front":"External entity","back":"شخص/جهة برا حدود النظام · source (منشأ) أو sink (وجهة) · اسمها noun"},
+ {"front":"Data flow vs Data store","back":"Data flow = data in motion (سهم، noun phrase) · Data store = data at rest (noun)"},
+ {"front":"Miracle vs Black hole","back":"Miracle = process ليها outputs بس · Black hole = process ليها inputs بس"},
+ {"front":"flow للـ store / من الـ store","back":"للـ store = update · من الـ store = retrieve أو use"},
+ {"front":"الاتصالات الممنوعة مباشرةً","back":"entity↔entity · source↔sink · store↔store · outside source→store · store→sink (لازم process في النص)"},
+ {"front":"Fork و Join","back":"Fork: نفس البيانات بالظبط لمكانين أو أكتر · Join: نفس البيانات بالظبط من مكانين أو أكتر لمكان واحد"},
+ {"front":"قواعد الـ data flow","back":"اتجاه واحد · لازم ليه اسم · مايرجعش مباشرةً لنفس الـ process"},
+ {"front":"Leveling: نقف إمتى؟","back":"لما كل process تبقى قرار أو عملية واحدة، أو المستخدم مش محتاج تفاصيل أكتر"},
+ {"front":"قاعدة 7 ± 2","back":"Miller: الإنسان يتعامل مع 5 لـ 9 chunks · بتحدد عدد المستويات والـ processes والـ flows"},
+ {"front":"هيكل الـ DFDs","back":"Context → Top level (Level 0) → Level n → Primitive → Structured chart / Pseudo code"},
+ {"front":"Context diagram","back":"أعلى مستوى · process واحدة (0) · entities + flows · مفيش data stores · بيوضح الـ boundary"},
+ {"front":"Balancing","back":"inputs و outputs الـ parent process = اللي في الـ child DFD · مفيش inputs/outputs جديدة"},
+ {"front":"Resolved data flow","back":"متعرّف في الـ child بخط solid ويظهر جوه الـ parent منقّط · \"…\" = كذا flow"},
+ {"front":"استخراج عناصر الـ DFD من الكلام","back":"ناس/جهات = EE · أفعال = P · حركة بيانات = DF · تخزين/تسجيل = DS"},
+ {"front":"Level 0 لمثال Student Enrollment","back":"1.0 Check Course Available · 2.0 Enrol Student · 3.0 Confirm Registered · Stores: Courses و Students"},
+ {"front":"Level 0 لمثال Online Registration","back":"1 Maintain course offerings · 2 Maintain student enrollments · 3 Course enrollment reports · D1 Fees · D2 Course Offerings · D3 Enrollments"}
+]

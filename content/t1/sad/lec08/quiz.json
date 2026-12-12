@@ -1,0 +1,362 @@
+[
+ {
+  "topic": "DFD basics",
+  "q": "A Data Flow Diagram is best described as:",
+  "choices": [
+   "A diagram showing the timing and sequence of events",
+   "A network representation of a system showing the movement of data",
+   "A diagram of database tables and keys",
+   "A chart of the project schedule"
+  ],
+  "answer": 1,
+  "explain": "الـ DFD تمثيل شبكي (nodes + directed links) بيوضح حركة البيانات."
+ },
+ {
+  "topic": "DFD basics",
+  "q": "Data flow analysis with DFDs is the technique used in which approach?",
+  "choices": [
+   "The traditional approach",
+   "The object-oriented approach",
+   "The agile approach",
+   "The prototyping approach"
+  ],
+  "answer": 0,
+  "explain": "المحاضرة بتقول إن الـ DFD هو تقنية الـ traditional approach."
+ },
+ {
+  "topic": "DFD basics",
+  "q": "A DFD describes:",
+  "choices": [
+   "How each program is coded",
+   "The hardware the system runs on only",
+   "The user interface layout",
+   "What the system does, not how it does it"
+  ],
+  "answer": 3,
+  "explain": "الـ DFD logical: what مش how."
+ },
+ {
+  "topic": "DFD basics",
+  "q": "Which is NOT a purpose of a DFD?",
+  "choices": [
+   "Showing inter-relationships among processes",
+   "Showing the inputs and outputs of each process",
+   "Showing the exact timing of each operation",
+   "Validating the analyst's understanding of the system"
+  ],
+  "answer": 2,
+  "explain": "الـ DFD مابيوضحش timing ولا sequence."
+ },
+ {
+  "topic": "DFD types",
+  "q": "Which DFD type reduces the existing system to its essence, ignoring physical implementation?",
+  "choices": [
+   "Current physical",
+   "Current logical",
+   "New physical",
+   "New logical"
+  ],
+  "answer": 1,
+  "explain": "Current logical = النظام الحالي من غير الجوانب الفيزيائية."
+ },
+ {
+  "topic": "DFD types",
+  "q": "A DFD that shows the existing system with its technology and physical aspects is:",
+  "choices": [
+   "Current physical",
+   "Current logical",
+   "New logical",
+   "Context diagram"
+  ],
+  "answer": 0,
+  "explain": "Current physical = النظام الحالي بالتكنولوجيا."
+ },
+ {
+  "topic": "Symbols",
+  "q": "In DeMarco-Yourdon notation, a process is drawn as:",
+  "choices": [
+   "A rounded rectangle",
+   "A square",
+   "An open-ended rectangle",
+   "A circle"
+  ],
+  "answer": 3,
+  "explain": "DeMarco-Yourdon = دايرة · Gane-Sarson = مستطيل بحواف مدورة."
+ },
+ {
+  "topic": "Symbols",
+  "q": "In Gane-Sarson notation, a process is drawn as:",
+  "choices": [
+   "A circle",
+   "Two parallel lines",
+   "A rounded rectangle with a number and description",
+   "An arrow"
+  ],
+  "answer": 2,
+  "explain": "Gane-Sarson بيرسم الـ process مستطيل بحواف مدورة."
+ },
+ {
+  "topic": "Symbols",
+  "q": "How should a process be labelled?",
+  "choices": [
+   "With a noun",
+   "With a verb phrase",
+   "With a noun phrase",
+   "With a number only"
+  ],
+  "answer": 1,
+  "explain": "الـ process اسمها فعل بيوضح التحويل."
+ },
+ {
+  "topic": "Symbols",
+  "q": "A data store represents:",
+  "choices": [
+   "Data at rest",
+   "Data in motion",
+   "A person outside the system",
+   "A transformation of data"
+  ],
+  "answer": 0,
+  "explain": "Data store = data at rest · Data flow = data in motion."
+ },
+ {
+  "topic": "Symbols",
+  "q": "A data flow represents:",
+  "choices": [
+   "Data at rest in a file",
+   "An organization outside the system",
+   "A decision in the system",
+   "Data in motion, drawn as a named arrow"
+  ],
+  "answer": 3,
+  "explain": "Data flow = سهم ليه اسم واتجاه = data in motion."
+ },
+ {
+  "topic": "Symbols",
+  "q": "A person or organization outside the system that is a net originator or receiver of data is a(n):",
+  "choices": [
+   "Process",
+   "Data store",
+   "External entity",
+   "Data flow"
+  ],
+  "answer": 2,
+  "explain": "تعريف DeMarco للـ external entity."
+ },
+ {
+  "topic": "Symbols",
+  "q": "An external entity that is the destination of a data flow is called a:",
+  "choices": [
+   "Source",
+   "Sink",
+   "Store",
+   "Fork"
+  ],
+  "answer": 1,
+  "explain": "Source = origin · Sink = destination."
+ },
+ {
+  "topic": "Rules",
+  "q": "A process that has only outputs and no inputs is called a:",
+  "choices": [
+   "Miracle",
+   "Black hole",
+   "Fork",
+   "Sink"
+  ],
+  "answer": 0,
+  "explain": "Miracle = بيانات طالعة من العدم."
+ },
+ {
+  "topic": "Rules",
+  "q": "A process that has only inputs and no outputs is called a:",
+  "choices": [
+   "Miracle",
+   "Join",
+   "Source",
+   "Black hole"
+  ],
+  "answer": 3,
+  "explain": "Black hole = البيانات بتدخل وماتطلعش."
+ },
+ {
+  "topic": "Rules",
+  "q": "A data flow going INTO a data store means:",
+  "choices": [
+   "Retrieve",
+   "Delete the store",
+   "Update",
+   "Nothing"
+  ],
+  "answer": 2,
+  "explain": "للـ store = update · من الـ store = retrieve/use."
+ },
+ {
+  "topic": "Rules",
+  "q": "A data flow coming OUT of a data store means:",
+  "choices": [
+   "Update",
+   "Retrieve or use",
+   "Insert",
+   "Join"
+  ],
+  "answer": 1,
+  "explain": "من الـ store = retrieve or use."
+ },
+ {
+  "topic": "Rules",
+  "q": "Which connection is allowed in a DFD?",
+  "choices": [
+   "A data store connected to a process",
+   "A data store connected directly to another data store",
+   "An external entity connected directly to another external entity",
+   "A source connected directly to a data store"
+  ],
+  "answer": 0,
+  "explain": "أي flow لازم يكون أحد طرفيه process."
+ },
+ {
+  "topic": "Rules",
+  "q": "A fork in a DFD means:",
+  "choices": [
+   "Different data goes to different processes",
+   "Data goes back to the same process",
+   "Two flows merge into new data",
+   "Exactly the same data goes from one location to two or more locations"
+  ],
+  "answer": 3,
+  "explain": "Fork = نفس البيانات بالظبط لأكتر من مكان."
+ },
+ {
+  "topic": "Rules",
+  "q": "Which statement about data flows is correct?",
+  "choices": [
+   "A data flow can go directly back to the process it leaves",
+   "A data flow may be left unnamed",
+   "A data flow has only one direction between symbols",
+   "A two-way arrow is preferred for exchanged data"
+  ],
+  "answer": 2,
+  "explain": "الـ flow اتجاه واحد، ومايرجعش لنفس الـ process، ولازم ليه اسم."
+ },
+ {
+  "topic": "Leveling",
+  "q": "Miller's 7 ± 2 rule refers to:",
+  "choices": [
+   "The maximum number of data stores in a system",
+   "The number of chunks of information a person can handle at once (5 to 9)",
+   "The number of DFD types",
+   "The number of levels in every DFD"
+  ],
+  "answer": 1,
+  "explain": "قاعدة Miller: 5 لـ 9 chunks."
+ },
+ {
+  "topic": "Leveling",
+  "q": "When should we stop decomposing a DFD?",
+  "choices": [
+   "When each process is a single decision or operation, or the user needs no more detail",
+   "After exactly three levels",
+   "When there are no data stores left",
+   "When the context diagram is drawn"
+  ],
+  "answer": 0,
+  "explain": "نكسّر لحد ما كل process قرار/عملية واحدة أو المستخدم مش محتاج تفاصيل."
+ },
+ {
+  "topic": "Leveling",
+  "q": "Primitive DFDs are converted into:",
+  "choices": [
+   "Context diagrams",
+   "ERDs",
+   "Use case diagrams",
+   "Structured charts or pseudo code"
+  ],
+  "answer": 3,
+  "explain": "Primitive DFD ← structured chart / pseudo code."
+ },
+ {
+  "topic": "Context diagram",
+  "q": "Which element does NOT appear in a context diagram?",
+  "choices": [
+   "External entities",
+   "Data flows",
+   "Data stores",
+   "A single process representing the system"
+  ],
+  "answer": 2,
+  "explain": "الـ context diagram مفيهوش data stores."
+ },
+ {
+  "topic": "Context diagram",
+  "q": "The single process in a context diagram is usually numbered:",
+  "choices": [
+   "1.0",
+   "0",
+   "1.1",
+   "D1"
+  ],
+  "answer": 1,
+  "explain": "الـ context process رقمها 0."
+ },
+ {
+  "topic": "Balancing",
+  "q": "A DFD is balanced when:",
+  "choices": [
+   "The inputs and outputs of a parent process equal those of its child DFD",
+   "Every process has the same number of flows",
+   "Every level has exactly 7 processes",
+   "Every data store is used by two processes"
+  ],
+  "answer": 0,
+  "explain": "Balancing = حفظ الـ inputs/outputs ومفيش flows جديدة."
+ },
+ {
+  "topic": "Balancing",
+  "q": "A resolved data flow appears inside the parent process as:",
+  "choices": [
+   "A solid line",
+   "A double arrow",
+   "A data store",
+   "A dotted line"
+  ],
+  "answer": 3,
+  "explain": "متعرّف solid في الـ child ويظهر dotted في الـ parent، و\"…\" = كذا flow."
+ },
+ {
+  "topic": "Examples",
+  "q": "In the student enrollment case, \"checks\", \"enrolled\" and \"confirms\" are modelled as:",
+  "choices": [
+   "External entities",
+   "Data stores",
+   "Processes",
+   "Data flows"
+  ],
+  "answer": 2,
+  "explain": "الأفعال = processes."
+ },
+ {
+  "topic": "Examples",
+  "q": "In the online registration Level 0 DFD, D3 is the data store:",
+  "choices": [
+   "Fees",
+   "Enrollments",
+   "Course Offerings",
+   "Students"
+  ],
+  "answer": 1,
+  "explain": "D1 Fees · D2 Course Offerings · D3 Enrollments."
+ },
+ {
+  "topic": "Examples",
+  "q": "In the enrollment Level 0 DFD, which process reads Course Details first to check availability?",
+  "choices": [
+   "1.0 Check Course Available",
+   "2.0 Enrol Student",
+   "3.0 Confirm Registered",
+   "0 Student Administration System"
+  ],
+  "answer": 0,
+  "explain": "1.0 بتستقبل Application Details وتقرا Course Details من Courses."
+ }
+]

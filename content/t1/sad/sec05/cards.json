@@ -1,0 +1,12 @@
+[
+ {"front":"Class diagram بيُستخدم في إيه؟","back":"Interface specification: نحدد الـ interfaces عشان الـ objects والـ components تتصمم بالتوازي"},
+ {"front":"تعريف الـ Class","back":"وصف لمجموعة objects ليها نفس الـ attributes والـ methods والـ relationships والـ semantics"},
+ {"front":"خانات الـ class","back":"Name · Attributes (local/instance/static) · Methods · Responsibilities (اختياري)"},
+ {"front":"رموز الـ Visibility","back":"+ Public · - Private · # Protected · ~ Package"},
+ {"front":"Dependency","back":"سهم منقّط بنهاية مفتوحة (<<use>>) · تغيير في المستقل يأثر على التابع"},
+ {"front":"Association وأنواعها","back":"خط متصل · Directed (اتجاه واحد) · Reflexive (مع نفسها) · Multiplicity (عدد الـ objects)"},
+ {"front":"Aggregation vs Composition","back":"Aggregation: معيّن فاضي، catalog part-whole، الجزء يعيش لوحده · Composition: معيّن مليان، physical part-whole، الجزء بيموت مع الكل"},
+ {"front":"Inheritance vs Realization","back":"الاتنين مثلث فاضي · Inheritance = خط متصل (child/parent) · Realization = خط منقّط (supplier بيحدد behavior والـ client ينفّذه)"},
+ {"front":"Multiplicity","back":"1 = واحد · 0..1 = صفر أو واحد · 0..* = صفر أو أكتر · 1..* = واحد أو أكتر"},
+ {"front":"مثال Course / Subject / Student / Staff","back":"Course–Subject و Subject–Student و Subject–Staff كلهم 1..* · Instructor و Lecturer بيرثوا <<Abstract>>Staff"}
+]

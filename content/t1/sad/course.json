@@ -71,6 +71,14 @@
       "pdf": "1UMhNWWP9nk3lt4EFQ5DwhbvWadc2kBRl"
     },
     {
+      "id": "lec08",
+      "kind": "lecture",
+      "n": 8,
+      "title": "Lec 8: Data Flow Diagram (DFD)",
+      "titleAr": "مخطط تدفق البيانات",
+      "pdf": "1gFOrLC4NuHS-ueHR8ouMvAqUKkzsibE2"
+    },
+    {
       "id": "sec01",
       "kind": "section",
       "n": 1,
@@ -101,6 +109,14 @@
       "title": "Section: Activity Diagram",
       "titleAr": "",
       "pdf": "1TWBVuNw44FnDUI9MyWsXnc9q_wHWMlp2"
+    },
+    {
+      "id": "sec05",
+      "kind": "section",
+      "n": 5,
+      "title": "Sec 5: Class Diagrams",
+      "titleAr": "مخططات الفئات",
+      "pdf": "1Ph3BwxR7aXtzMy64pPEZZD5tTMBd3T5J"
     }
   ]
 }

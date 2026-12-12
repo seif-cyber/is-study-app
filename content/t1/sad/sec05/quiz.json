@@ -1,0 +1,194 @@
+[
+ {
+  "topic": "Class diagram",
+  "q": "Class diagrams are mainly used for:",
+  "choices": [
+   "Modelling data flows between processes",
+   "Interface specification",
+   "Showing the timing of messages",
+   "Scheduling the project"
+  ],
+  "answer": 1,
+  "explain": "الـ class diagrams بتُستخدم في الـ interface specification."
+ },
+ {
+  "topic": "Class diagram",
+  "q": "Why must object interfaces be specified?",
+  "choices": [
+   "So objects and components can be designed in parallel",
+   "So the database can be normalized",
+   "So the system needs no testing",
+   "So each object has only one interface"
+  ],
+  "answer": 0,
+  "explain": "تحديد الـ interfaces بيخلّي الـ objects تتصمم بالتوازي."
+ },
+ {
+  "topic": "Class diagram",
+  "q": "A class is a description of a set of objects that share the same:",
+  "choices": [
+   "Memory address",
+   "Values of all attributes",
+   "Data flows and data stores",
+   "Attributes, methods, relationships and semantics"
+  ],
+  "answer": 3,
+  "explain": "تعريف الـ class."
+ },
+ {
+  "topic": "Class anatomy",
+  "q": "Which compartment of a class box is optional text?",
+  "choices": [
+   "Name",
+   "Attributes",
+   "Responsibilities",
+   "Methods"
+  ],
+  "answer": 2,
+  "explain": "الـ responsibilities نص اختياري."
+ },
+ {
+  "topic": "Visibility",
+  "q": "The symbol # before an attribute means:",
+  "choices": [
+   "Private",
+   "Protected",
+   "Public",
+   "Package"
+  ],
+  "answer": 1,
+  "explain": "+ public · - private · # protected · ~ package."
+ },
+ {
+  "topic": "Visibility",
+  "q": "The symbol ~ before a member means:",
+  "choices": [
+   "Package visibility",
+   "Private visibility",
+   "Static member",
+   "Abstract member"
+  ],
+  "answer": 0,
+  "explain": "~ = package."
+ },
+ {
+  "topic": "Visibility",
+  "q": "In \"- courseName: String\", the minus sign means the attribute is:",
+  "choices": [
+   "Public",
+   "Protected",
+   "Derived",
+   "Private"
+  ],
+  "answer": 3,
+  "explain": "- = private."
+ },
+ {
+  "topic": "Relationships",
+  "q": "Which relationship is a semantic uni-directional relationship where a change to the independent object may affect the dependent one?",
+  "choices": [
+   "Composition",
+   "Generalization",
+   "Dependency",
+   "Aggregation"
+  ],
+  "answer": 2,
+  "explain": "Dependency، وبتترسم سهم منقّط (زي <<use>>)."
+ },
+ {
+  "topic": "Relationships",
+  "q": "Which relationship represents a physical part-whole relationship drawn with a filled diamond?",
+  "choices": [
+   "Aggregation",
+   "Composition",
+   "Realization",
+   "Dependency"
+  ],
+  "answer": 1,
+  "explain": "Composition = معيّن مليان، والجزء مايعيشش من غير الكل."
+ },
+ {
+  "topic": "Relationships",
+  "q": "Aggregation is drawn as a line with:",
+  "choices": [
+   "A hollow diamond at the container end",
+   "A filled diamond at the container end",
+   "A hollow triangle at the parent end",
+   "A dashed line with an open arrow"
+  ],
+  "answer": 0,
+  "explain": "Aggregation = معيّن فاضي (catalog part-whole)."
+ },
+ {
+  "topic": "Relationships",
+  "q": "A dashed line with a hollow triangle represents:",
+  "choices": [
+   "Inheritance",
+   "Dependency",
+   "Association",
+   "Realization"
+  ],
+  "answer": 3,
+  "explain": "Realization = منقّط + مثلث فاضي · Inheritance = متصل + مثلث فاضي."
+ },
+ {
+  "topic": "Relationships",
+  "q": "In realization, which class specifies the behavior that the other must implement?",
+  "choices": [
+   "The client",
+   "The subclass",
+   "The supplier",
+   "The container"
+  ],
+  "answer": 2,
+  "explain": "الـ supplier بيحدد الـ behavior والـ client بينفّذه."
+ },
+ {
+  "topic": "Relationships",
+  "q": "A class associated with itself (e.g. Airline Staff managing Airline Staff) is a:",
+  "choices": [
+   "Directed association",
+   "Reflexive association",
+   "Composition",
+   "Realization"
+  ],
+  "answer": 1,
+  "explain": "Reflexive = الـ class مرتبطة بنفسها."
+ },
+ {
+  "topic": "Multiplicity",
+  "q": "The multiplicity 1..* means:",
+  "choices": [
+   "One or more",
+   "Zero or more",
+   "Exactly one",
+   "Zero or one"
+  ],
+  "answer": 0,
+  "explain": "1..* = واحد أو أكتر."
+ },
+ {
+  "topic": "Example",
+  "q": "In the example diagram, Instructor and Lecturer are related to <<Abstract>>Staff by:",
+  "choices": [
+   "Composition",
+   "Dependency",
+   "Aggregation",
+   "Inheritance (generalization)"
+  ],
+  "answer": 3,
+  "explain": "المثلث الفاضي = Instructor و Lecturer بيرثوا Staff."
+ },
+ {
+  "topic": "Example",
+  "q": "Why can't we create an object directly from <<Abstract>>Staff?",
+  "choices": [
+   "Because all its attributes are private",
+   "Because it has no methods",
+   "Because it is an abstract class meant to be inherited",
+   "Because it has a 1..* multiplicity"
+  ],
+  "answer": 2,
+  "explain": "الـ abstract class ماينفعش يتعمل منها object، بتتورث بس."
+ }
+]
