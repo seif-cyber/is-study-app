@@ -1,0 +1,194 @@
+[
+ {
+  "topic": "Data Mining",
+  "q": "Data mining is the process of:",
+  "choices": [
+   "Storing data in tables",
+   "Discovering useful patterns, relationships and knowledge from large amounts of data",
+   "Typing data manually",
+   "Deleting old records"
+  ],
+  "answer": 1,
+  "explain": "**Discovering useful patterns** من كميات كبيرة."
+ },
+ {
+  "topic": "Data Mining",
+  "q": "The correct order of the simple data mining process is:",
+  "choices": [
+   "Collect data, prepare data, apply an algorithm, evaluate results, use the knowledge",
+   "Apply an algorithm, collect data, evaluate, prepare, use",
+   "Prepare data, use knowledge, collect data, evaluate, apply algorithm",
+   "Evaluate, collect, prepare, use, apply algorithm"
+  ],
+  "answer": 0,
+  "explain": "**Collect ← Prepare ← Apply ← Evaluate ← Use**."
+ },
+ {
+  "topic": "Machine Learning",
+  "q": "Machine Learning is:",
+  "choices": [
+   "A type of database",
+   "A visualization tool",
+   "A file format",
+   "A field of AI that enables computers to learn patterns from data and make predictions or decisions"
+  ],
+  "answer": 3,
+  "explain": "**ML** = فرع من **AI**."
+ },
+ {
+  "topic": "DM vs ML",
+  "q": "The relationship between data mining and machine learning is that:",
+  "choices": [
+   "They are completely unrelated",
+   "Data mining is a subset of ML techniques",
+   "ML algorithms are often used as tools within data mining",
+   "ML replaces data mining completely"
+  ],
+  "answer": 2,
+  "explain": "الـ DM **أوسع**، والـ ML **أدوات** جواه."
+ },
+ {
+  "topic": "Learning Types",
+  "q": "In supervised learning, the training data:",
+  "choices": [
+   "Has no labels",
+   "Includes the correct answer (label)",
+   "Is always numeric",
+   "Is never used"
+  ],
+  "answer": 1,
+  "explain": "**Supervised** = **labeled data**."
+ },
+ {
+  "topic": "Learning Types",
+  "q": "Customer clustering is an example of:",
+  "choices": [
+   "Unsupervised learning",
+   "Supervised learning",
+   "Regression",
+   "Classification"
+  ],
+  "answer": 0,
+  "explain": "**Clustering** = **unsupervised**."
+ },
+ {
+  "topic": "Classification",
+  "q": "Classifying emails as Spam / Not Spam is:",
+  "choices": [
+   "An unsupervised clustering task",
+   "A K-Means problem",
+   "An association rule",
+   "A supervised classification task"
+  ],
+  "answer": 3,
+  "explain": "**Classification** = supervised (predefined classes)."
+ },
+ {
+  "topic": "K-Means",
+  "q": "In K-Means, K represents:",
+  "choices": [
+   "The number of attributes",
+   "The number of iterations",
+   "The number of clusters",
+   "The distance between centroids"
+  ],
+  "answer": 2,
+  "explain": "**K = عدد الـ clusters**."
+ },
+ {
+  "topic": "K-Means",
+  "q": "Does K-Means need class labels?",
+  "choices": [
+   "Yes, it is supervised",
+   "No, it is unsupervised",
+   "Only for numeric data",
+   "Only when K = 2"
+  ],
+  "answer": 1,
+  "explain": "**K-Means مش محتاجة labels**."
+ },
+ {
+  "topic": "K-Means",
+  "q": "In K-Means, each point is assigned to:",
+  "choices": [
+   "The nearest centroid",
+   "The farthest centroid",
+   "A random cluster",
+   "The cluster with the most points"
+  ],
+  "answer": 0,
+  "explain": "**Assign** للـ centroid **الأقرب**."
+ },
+ {
+  "topic": "K-Means",
+  "q": "In K-Means, the new centroid of a cluster is:",
+  "choices": [
+   "The point with the largest value",
+   "A random point",
+   "The first point of the dataset",
+   "The mean (average) of the points in the cluster"
+  ],
+  "answer": 3,
+  "explain": "**Update** = **متوسط** النقط."
+ },
+ {
+  "topic": "K-Means",
+  "q": "K-Means stops when:",
+  "choices": [
+   "Every cluster has one point",
+   "K becomes zero",
+   "Cluster assignments no longer change (or max iterations is reached)",
+   "All distances are equal"
+  ],
+  "answer": 2,
+  "explain": "**Convergence**: الـ assignments مابتتغيرش."
+ },
+ {
+  "topic": "K-Means Example",
+  "q": "The Euclidean distance between B (3, 3) and C2 (8, 7) is:",
+  "choices": [
+   "5.66",
+   "6.40",
+   "7.21",
+   "4.00"
+  ],
+  "answer": 1,
+  "explain": "√(25 + 16) = √41 = **6.40**."
+ },
+ {
+  "topic": "K-Means Example",
+  "q": "With clusters {A(2,3), B(3,3), C(3,4)}, the new centroid C1 is:",
+  "choices": [
+   "(2.67, 3.33)",
+   "(2.00, 3.00)",
+   "(3.00, 3.33)",
+   "(8.33, 8.00)"
+  ],
+  "answer": 0,
+  "explain": "((2+3+3)/3 , (3+3+4)/3) = **(2.67, 3.33)**."
+ },
+ {
+  "topic": "K-Means Exercise",
+  "q": "In the exercise (P1=(1,2), P2=(2,2), P3=(2,3) in C1), the new centroid C1 is:",
+  "choices": [
+   "(2.00, 2.00)",
+   "(1.00, 2.00)",
+   "(8.33, 8.33)",
+   "(1.67, 2.33)"
+  ],
+  "answer": 3,
+  "explain": "((1+2+2)/3 , (2+2+3)/3) = **(1.67, 2.33)**."
+ },
+ {
+  "topic": "Weka",
+  "q": "To run K-Means in Weka, choose:",
+  "choices": [
+   "Classify → J48",
+   "Associate → Apriori",
+   "Cluster → SimpleKMeans and set numClusters",
+   "Preprocess → Normalize"
+  ],
+  "answer": 2,
+  "explain": "**Cluster → SimpleKMeans** ← numClusters ← Start."
+ }
+]

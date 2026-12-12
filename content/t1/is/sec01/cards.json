@@ -1,0 +1,11 @@
+[
+ {"front": "Information System", "back": "**People + Technology + Processes + Data**"},
+ {"front": "دورة الـ IS", "back": "**Data → Information → Knowledge → Decision**"},
+ {"front": "فوايد الـ IS", "back": "**Efficiency · Decision Support · Communication · Predictive Analysis**"},
+ {"front": "Weka", "back": "Open-source للـ **ML و Data Mining** · GUI · classification, clustering, regression, association"},
+ {"front": "Power BI", "back": "**Business Intelligence** من Microsoft · visualization و reporting · dashboards تفاعلية"},
+ {"front": "أجزاء Weka", "back": "**Explorer** (تحليل) · **Experimenter** (مقارنة) · **KnowledgeFlow** (workflow) · **Simple CLI**"},
+ {"front": "Tabs الـ Weka Explorer", "back": "Preprocess · Classify · Cluster · Associate · Select Attributes · Visualize"},
+ {"front": "أقسام Power BI", "back": "**Home** · **Data View** · **Report View** · **Model View** (relationships)"},
+ {"front": "Power Query", "back": "**Transform Data**: تنظيف وتجهيز البيانات في Power BI"}
+]

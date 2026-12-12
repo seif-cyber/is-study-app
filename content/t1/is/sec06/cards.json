@@ -1,0 +1,15 @@
+[
+ {"front": "Data Mining (السكشن)", "back": "اكتشاف **أنماط وعلاقات ومعرفة مفيدة** من كميات كبيرة من البيانات"},
+ {"front": "خطوات عملية الـ DM البسيطة", "back": "**Collect ← Prepare ← Apply algorithm ← Evaluate ← Use knowledge**"},
+ {"front": "Machine Learning", "back": "فرع من الـ **AI**: الكمبيوتر يتعلم أنماط من البيانات ويتنبأ"},
+ {"front": "DM vs ML", "back": "**DM**: عملية أوسع · **ML**: تقنيات · الـ ML أدوات جوه الـ DM"},
+ {"front": "Supervised vs Unsupervised", "back": "**Supervised**: labeled ← Classification · **Unsupervised**: unlabeled ← Clustering"},
+ {"front": "Classification", "back": "مهمة **supervised** تحط الـ item في class متحدد (Spam/Not spam)"},
+ {"front": "Clustering", "back": "مهمة **unsupervised** تجمّع المتشابه، والمجموعات **مش متسمية مسبقًا**"},
+ {"front": "K-Means: K و Means", "back": "**K** = عدد الـ clusters · **Means** = المركز = متوسط النقط"},
+ {"front": "خطوات K-Means", "back": "Choose K ← Init centroids ← **Assign للأقرب** ← **Update = mean** ← كرر لحد ما مايتغيرش"},
+ {"front": "Euclidean distance (2D)", "back": "**d = √[(x₂ − x₁)² + (y₂ − y₁)²]**"},
+ {"front": "نتيجة المثال", "back": "C1 = {A,B,C} ← **(2.67, 3.33)** · C2 = {D,E,F} ← **(8.33, 8.00)**"},
+ {"front": "نتيجة التمرين", "back": "C1 = {P1,P2,P3} ← **(1.67, 2.33)** · C2 = {P4,P5,P6} ← **(8.33, 8.33)**"},
+ {"front": "K-Means في Weka", "back": "**Cluster → SimpleKMeans** ← numClusters = 2 ← Start"}
+]

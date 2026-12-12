@@ -1,0 +1,12 @@
+[
+ {"front": "استيراد Financial Sample", "back": "**Home → Get Data → Excel** ← Financial Sample.xlsx ← Financials ← **Load**"},
+ {"front": "Power Query", "back": "**Home → Transform Data**: remove columns · fix types · rename"},
+ {"front": "أنواع الأعمدة", "back": "Date ← **Date** · Country/Product ← **Text** · Sales/Profit ← **Decimal** · Units Sold ← **Whole Number**"},
+ {"front": "ProfitMargin (DAX)", "back": "`DIVIDE([Profit], [Sales], 0)` ← يرجّع 0 لو المقام صفر"},
+ {"front": "Performance (DAX)", "back": "IF متداخلة: > 100K **High** · > 50K **Medium** · غير كده **Low**"},
+ {"front": "Card visual", "back": "رقم **KPI** كبير (Total Sales / Total Profit)"},
+ {"front": "Sales by Country", "back": "**Clustered Column**: Country → **Axis** · Sales → **Values**"},
+ {"front": "Profit by Segment", "back": "**Donut**: Segment → **Legend** · Profit → **Values**"},
+ {"front": "Monthly Sales Trend", "back": "**Line chart**: Month → Axis · Sales → Values"},
+ {"front": "Slicer", "back": "فلتر تفاعلي للـ dashboard (Segment، Country)"}
+]

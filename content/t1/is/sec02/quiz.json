@@ -1,0 +1,158 @@
+[
+ {
+  "topic": "Data Preparation",
+  "q": "Data preparation ensures which of the following before analysis?",
+  "choices": [
+   "Speed, color and size",
+   "Accuracy, consistency and completeness",
+   "Encryption and compression",
+   "Privacy and ownership only"
+  ],
+  "answer": 1,
+  "explain": "الـ preparation ← **accuracy، consistency، completeness**."
+ },
+ {
+  "topic": "Data Types",
+  "q": "Age, weight and blood pressure are examples of:",
+  "choices": [
+   "Numerical continuous data",
+   "Numerical discrete data",
+   "Categorical nominal data",
+   "Categorical ordinal data"
+  ],
+  "answer": 0,
+  "explain": "**Continuous** = اختيارات لا نهائية."
+ },
+ {
+  "topic": "Data Types",
+  "q": "Shoe size and number of children are examples of:",
+  "choices": [
+   "Numerical continuous data",
+   "Categorical ordinal data",
+   "Categorical nominal data",
+   "Numerical discrete data"
+  ],
+  "answer": 3,
+  "explain": "**Discrete** = اختيارات محدودة."
+ },
+ {
+  "topic": "Data Types",
+  "q": "Pain severity, satisfaction rating and mood are examples of:",
+  "choices": [
+   "Nominal data",
+   "Continuous data",
+   "Ordinal data",
+   "Discrete data"
+  ],
+  "answer": 2,
+  "explain": "**Ordinal** = ليها **ترتيب (hierarchy)**."
+ },
+ {
+  "topic": "Data Types",
+  "q": "Eye colour, dog breed and blood type are examples of:",
+  "choices": [
+   "Ordinal data",
+   "Nominal data",
+   "Continuous data",
+   "Discrete data"
+  ],
+  "answer": 1,
+  "explain": "**Nominal** = **مالهاش ترتيب**."
+ },
+ {
+  "topic": "Importing Data",
+  "q": "Which file formats are supported for importing data into Weka?",
+  "choices": [
+   ".arff, .csv, .xrff",
+   ".xlsx, .docx, .pdf",
+   ".json, .xml, .html",
+   ".sql, .db, .mdb"
+  ],
+  "answer": 0,
+  "explain": "Weka: **.arff، .csv، .xrff**."
+ },
+ {
+  "topic": "Preprocessing",
+  "q": "You should use the Remove button in Weka when attributes are:",
+  "choices": [
+   "Numeric",
+   "Missing a class",
+   "Normalized",
+   "Irrelevant or redundant"
+  ],
+  "answer": 3,
+  "explain": "Remove للـ attributes **irrelevant أو redundant**."
+ },
+ {
+  "topic": "Preprocessing",
+  "q": "The ReplaceMissingValues filter replaces missing entries with:",
+  "choices": [
+   "Zero for all attributes",
+   "The maximum value",
+   "The mean for numeric attributes and the mode for nominal attributes",
+   "A random value"
+  ],
+  "answer": 2,
+  "explain": "**Mean** (numeric) و **Mode** (nominal)."
+ },
+ {
+  "topic": "Preprocessing",
+  "q": "The Normalize filter in Weka:",
+  "choices": [
+   "Rescales to mean = 0 and std = 1",
+   "Scales all numeric values between 0 and 1",
+   "Converts numeric to categorical",
+   "Removes missing values"
+  ],
+  "answer": 1,
+  "explain": "**Normalize** ← 0 لـ 1 · **Standardize** ← mean 0، std 1."
+ },
+ {
+  "topic": "Preprocessing",
+  "q": "Rescaling data to mean = 0 and standard deviation = 1 is called:",
+  "choices": [
+   "Standardize",
+   "Normalize",
+   "Discretize",
+   "Remove"
+  ],
+  "answer": 0,
+  "explain": "**Standardize**."
+ },
+ {
+  "topic": "Preprocessing",
+  "q": "To convert a continuous attribute like PetalLength into bins (small, medium, large), use:",
+  "choices": [
+   "Normalize",
+   "ReplaceMissingValues",
+   "NominalToBinary",
+   "Discretize"
+  ],
+  "answer": 3,
+  "explain": "**Discretize** = numeric ← categorical."
+ },
+ {
+  "topic": "Preprocessing",
+  "q": "The path of the preprocessing filters in Weka is:",
+  "choices": [
+   "Classify → trees → J48",
+   "Cluster → SimpleKMeans",
+   "Filter → unsupervised → attribute → (filter name)",
+   "Associate → Apriori"
+  ],
+  "answer": 2,
+  "explain": "**Filter → unsupervised → attribute → …**."
+ },
+ {
+  "topic": "Visualization",
+  "q": "To view scatter plots or histograms of attributes in Weka, use the:",
+  "choices": [
+   "Associate tab",
+   "Visualize tab",
+   "Classify tab",
+   "Simple CLI"
+  ],
+  "answer": 1,
+  "explain": "**Visualize** tab."
+ }
+]

@@ -1,0 +1,158 @@
+[
+ {
+  "topic": "Import",
+  "q": "To import the Financial Sample in Power BI, the path is:",
+  "choices": [
+   "Modeling → New Column",
+   "Home → Get Data → Excel",
+   "Visualizations → Card",
+   "File → Publish"
+  ],
+  "answer": 1,
+  "explain": "**Home → Get Data → Excel** ← Financials ← Load."
+ },
+ {
+  "topic": "Power Query",
+  "q": "Data cleaning in Power BI is done in:",
+  "choices": [
+   "Power Query (Home → Transform Data)",
+   "Report View only",
+   "The Slicer visual",
+   "Publish"
+  ],
+  "answer": 0,
+  "explain": "**Transform Data** بيفتح **Power Query**."
+ },
+ {
+  "topic": "Power Query",
+  "q": "The correct data type for the Units Sold column is:",
+  "choices": [
+   "Decimal",
+   "Text",
+   "Date",
+   "Whole Number"
+  ],
+  "answer": 3,
+  "explain": "Units Sold ← **Whole Number** · Sales/Profit ← Decimal."
+ },
+ {
+  "topic": "Power Query",
+  "q": "The correct data type for Sales and Profit is:",
+  "choices": [
+   "Whole Number",
+   "Text",
+   "Decimal",
+   "Date"
+  ],
+  "answer": 2,
+  "explain": "**Decimal**."
+ },
+ {
+  "topic": "DAX",
+  "q": "New calculated columns in Power BI are created from:",
+  "choices": [
+   "Home → Get Data",
+   "Modeling → New Column",
+   "Transform Data → Remove",
+   "Visualizations → Donut"
+  ],
+  "answer": 1,
+  "explain": "**Modeling → New Column** بالـ **DAX**."
+ },
+ {
+  "topic": "DAX",
+  "q": "ProfitMargin = DIVIDE([Profit], [Sales], 0). What does the third argument (0) do?",
+  "choices": [
+   "It is returned if the denominator is zero, instead of an error",
+   "It rounds the result",
+   "It multiplies the result by zero",
+   "It filters zero sales rows"
+  ],
+  "answer": 0,
+  "explain": "الـ **DIVIDE** بترجّع **0** لو المقام صفر."
+ },
+ {
+  "topic": "DAX",
+  "q": "Using Performance = IF([Profit] > 100000, \"High\", IF([Profit] > 50000, \"Medium\", \"Low\")), a row with Profit = 75,000 is:",
+  "choices": [
+   "High",
+   "Low",
+   "Blank",
+   "Medium"
+  ],
+  "answer": 3,
+  "explain": "75,000 مش > 100,000 لكن > 50,000 ← **Medium**."
+ },
+ {
+  "topic": "Visuals",
+  "q": "To show Total Sales as a single large KPI number, use the:",
+  "choices": [
+   "Line chart",
+   "Donut chart",
+   "Card visual",
+   "Slicer"
+  ],
+  "answer": 2,
+  "explain": "**Card** = KPI number."
+ },
+ {
+  "topic": "Visuals",
+  "q": "For the Sales by Country bar chart, Country goes to:",
+  "choices": [
+   "Values",
+   "Axis",
+   "Legend",
+   "Filters only"
+  ],
+  "answer": 1,
+  "explain": "**Country → Axis**، **Sales → Values**."
+ },
+ {
+  "topic": "Visuals",
+  "q": "In the Donut chart \"Profit by Segment\", Segment is placed in:",
+  "choices": [
+   "Legend",
+   "Axis",
+   "Values",
+   "Tooltip only"
+  ],
+  "answer": 0,
+  "explain": "**Segment → Legend**، **Profit → Values**."
+ },
+ {
+  "topic": "Visuals",
+  "q": "The Monthly Sales Trend is best shown with a:",
+  "choices": [
+   "Card",
+   "Donut chart",
+   "Slicer",
+   "Line chart"
+  ],
+  "answer": 3,
+  "explain": "**Line chart**: Month → Axis، Sales → Values."
+ },
+ {
+  "topic": "Slicers",
+  "q": "A Slicer in Power BI is used to:",
+  "choices": [
+   "Calculate profit margin",
+   "Import Excel files",
+   "Let users filter the dashboard (e.g., by Segment or Country)",
+   "Change data types"
+  ],
+  "answer": 2,
+  "explain": "**Slicer** = filter تفاعلي."
+ },
+ {
+  "topic": "Publish",
+  "q": "To share a Power BI report, you can:",
+  "choices": [
+   "Only print screen",
+   "Publish it to a workspace or export it as PDF",
+   "Save it as .arff",
+   "Send the Power Query script"
+  ],
+  "answer": 1,
+  "explain": "**Publish → Workspace** أو **Export as PDF**."
+ }
+]

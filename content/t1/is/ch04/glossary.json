@@ -1,0 +1,23 @@
+[
+ {"en": "Data Mining", "ar": "التنقيب في البيانات", "def": "استخراج أنماط مفيدة مش معروفة من بيانات ضخمة"},
+ {"en": "Knowledge Discovery (KDD)", "ar": "اكتشاف المعرفة", "def": "العملية الكاملة من البيانات للمعرفة"},
+ {"en": "Preprocessing", "ar": "المعالجة المسبقة", "def": "تنظيف وتجهيز البيانات"},
+ {"en": "Pattern", "ar": "نمط", "def": "علاقة أو تكرار مكتشف في البيانات"},
+ {"en": "High Dimensionality", "ar": "أبعاد عالية", "def": "عدد كبير جدًا من الـ attributes"},
+ {"en": "Classification", "ar": "التصنيف", "def": "التنبؤ بالـ class لـ record جديد"},
+ {"en": "Training Set", "ar": "مجموعة التدريب", "def": "البيانات اللي بنبني بيها الـ model"},
+ {"en": "Test Set", "ar": "مجموعة الاختبار", "def": "البيانات اللي بنقيس بيها دقة الـ model"},
+ {"en": "Class Attribute", "ar": "خاصية الفئة", "def": "الـ attribute اللي بنتنبأ بيه"},
+ {"en": "Clustering", "ar": "التجميع العنقودي", "def": "تجميع النقط المتشابهة"},
+ {"en": "Euclidean Distance", "ar": "المسافة الإقليدية", "def": "مقياس تشابه للـ continuous attributes"},
+ {"en": "Intracluster Distance", "ar": "المسافة داخل العنقود", "def": "بين نقط نفس الـ cluster (تبقى صغيرة)"},
+ {"en": "Intercluster Distance", "ar": "المسافة بين العناقيد", "def": "بين clusters مختلفة (تبقى كبيرة)"},
+ {"en": "Association Rule", "ar": "قاعدة ارتباط", "def": "X → Y: ظهور items بيتنبأ بظهور item"},
+ {"en": "Antecedent / Consequent", "ar": "المقدّمة / النتيجة", "def": "الشمال واليمين في الـ rule"},
+ {"en": "Sequential Pattern", "ar": "نمط تسلسلي", "def": "أحداث مرتبة زمنيًا"},
+ {"en": "Regression", "ar": "الانحدار", "def": "التنبؤ بقيمة continuous"},
+ {"en": "Anomaly Detection", "ar": "اكتشاف الشذوذ", "def": "اكتشاف الانحراف عن الطبيعي"},
+ {"en": "Customer Churn", "ar": "تسرّب العملاء", "def": "خسارة العميل لمنافس"},
+ {"en": "Market Segmentation", "ar": "تقسيم السوق", "def": "تقسيم العملاء لمجموعات متشابهة"},
+ {"en": "Privacy Preservation", "ar": "الحفاظ على الخصوصية", "def": "حماية بيانات الأفراد أثناء التنقيب"}
+]

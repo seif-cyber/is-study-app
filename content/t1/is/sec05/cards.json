@@ -1,0 +1,9 @@
+[
+ {"front": "هدف مثال Breast Cancer", "back": "تنبؤ **Recurrence / No-Recurrence** وتقييم classifiers"},
+ {"front": "الـ dataset", "back": "**breast-cancer.arff** من فولدر **data** · nominal features · already cleaned"},
+ {"front": "Preprocessing الـ breast cancer", "back": "Remove (ID) · **ReplaceMissingValues** (\"?\") · NominalToBinary (لـ kNN/SVM)"},
+ {"front": "J48", "back": "**Decision tree** · Classify → trees → J48 → Start"},
+ {"front": "Naive Bayes", "back": "Classify → **bayes** → NaiveBayes → Start"},
+ {"front": "Visualize Tree", "back": "**Right-click** على نتيجة J48 ← Visualize Tree"},
+ {"front": "Class separation plot", "back": "Scatter **Tumor-Size vs Node-Caps** ملوّن بالـ **class**"}
+]

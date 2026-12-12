@@ -37,12 +37,60 @@
       "mid": true
     },
     {
-      "id": "bigdata",
+      "id": "ch04",
       "kind": "lecture",
       "n": 4,
-      "title": "Big Data",
+      "title": "Ch4: Data Mining",
+      "titleAr": "التنقيب في البيانات",
+      "pdf": "1IpxHYLviV1y6j_gBiGDuR5O6dK7jYVHQ"
+    },
+    {
+      "id": "bigdata",
+      "kind": "lecture",
+      "n": 5,
+      "title": "Ch5: Big Data",
       "titleAr": "البيانات الضخمة",
       "pdf": "1T5L65aGaT_ea5ThytC_lzJKFGM1UfGZx"
+    },
+    {
+      "id": "sec01",
+      "kind": "section",
+      "n": 1,
+      "title": "Section 1: Intro to IS, Weka & Power BI",
+      "titleAr": "مقدمة نظم المعلومات و Weka و Power BI",
+      "pdf": "1urCZfMFUbbC9hHjoFXF7LuvZN_ZvS7-U"
+    },
+    {
+      "id": "sec02",
+      "kind": "section",
+      "n": 2,
+      "title": "Section 2: Getting Started with Data",
+      "titleAr": "تجهيز البيانات في Weka",
+      "pdf": "1CNtrDjV6Gsa2zETz_8UpxHPaEdA-7CBr"
+    },
+    {
+      "id": "sec04",
+      "kind": "section",
+      "n": 4,
+      "title": "Section 4: Power BI Example",
+      "titleAr": "مثال Power BI",
+      "pdf": "10ef6_smjgXzccyUboLCMHjZTf9N_xw7k"
+    },
+    {
+      "id": "sec05",
+      "kind": "section",
+      "n": 5,
+      "title": "Section 5: Weka Example (Breast Cancer)",
+      "titleAr": "مثال Weka",
+      "pdf": "1e93C_zEIjNQYqTY746GLNdKcL3A_DQNa"
+    },
+    {
+      "id": "sec06",
+      "kind": "section",
+      "n": 6,
+      "title": "Section 6: Data Mining & K-Means",
+      "titleAr": "التنقيب و K-Means",
+      "pdf": "1SpAMHgEJ88N3NTib0e8cFBiqZam_jNig"
     }
   ]
 }

@@ -1,0 +1,158 @@
+[
+ {
+  "topic": "Information Systems",
+  "q": "An Information System is a combination of:",
+  "choices": [
+   "Hardware and software only",
+   "People, Technology, Processes and Data",
+   "Data and networks only",
+   "Users and passwords only"
+  ],
+  "answer": 1,
+  "explain": "**IS = People + Technology + Processes + Data**."
+ },
+ {
+  "topic": "Information Systems",
+  "q": "The correct sequence that information systems support is:",
+  "choices": [
+   "Data → Information → Knowledge → Decision",
+   "Decision → Data → Knowledge → Information",
+   "Information → Data → Decision → Knowledge",
+   "Knowledge → Information → Data → Decision"
+  ],
+  "answer": 0,
+  "explain": "**Data → Information → Knowledge → Decision**."
+ },
+ {
+  "topic": "Information Systems",
+  "q": "Which is NOT listed as a reason we need information systems?",
+  "choices": [
+   "Efficiency",
+   "Decision support",
+   "Predictive analysis",
+   "Increasing hardware cost"
+  ],
+  "answer": 3,
+  "explain": "الفوايد: **Efficiency، Decision support، Communication، Predictive analysis**."
+ },
+ {
+  "topic": "Tools",
+  "q": "Which tool helps us analyze data using machine learning algorithms?",
+  "choices": [
+   "Power BI",
+   "Excel only",
+   "Weka",
+   "Notepad"
+  ],
+  "answer": 2,
+  "explain": "**Weka** = تحليل بالـ ML · **Power BI** = عرض النتايج."
+ },
+ {
+  "topic": "Tools",
+  "q": "Power BI is:",
+  "choices": [
+   "An open-source machine learning library",
+   "A Business Intelligence tool from Microsoft for visualization and reporting",
+   "A database management system",
+   "A programming language"
+  ],
+  "answer": 1,
+  "explain": "**Power BI** = BI tool من **Microsoft**."
+ },
+ {
+  "topic": "Weka",
+  "q": "Which of the following is NOT supported by Weka?",
+  "choices": [
+   "Publishing reports to Power BI Service",
+   "Classification",
+   "Clustering",
+   "Association rules"
+  ],
+  "answer": 0,
+  "explain": "Weka بيدعم: **classification، clustering، regression، association rules**."
+ },
+ {
+  "topic": "Weka",
+  "q": "Which Weka component is used for comparing algorithms and results?",
+  "choices": [
+   "Explorer",
+   "KnowledgeFlow",
+   "Simple CLI",
+   "Experimenter"
+  ],
+  "answer": 3,
+  "explain": "**Experimenter** = مقارنة الخوارزميات."
+ },
+ {
+  "topic": "Weka",
+  "q": "Which Weka component provides a visual workflow environment?",
+  "choices": [
+   "Explorer",
+   "Experimenter",
+   "KnowledgeFlow",
+   "Simple CLI"
+  ],
+  "answer": 2,
+  "explain": "**KnowledgeFlow** = visual workflow."
+ },
+ {
+  "topic": "Weka",
+  "q": "In the Weka Explorer, which tab is used for feature selection?",
+  "choices": [
+   "Preprocess",
+   "Select Attributes",
+   "Associate",
+   "Visualize"
+  ],
+  "answer": 1,
+  "explain": "**Select Attributes** = feature selection."
+ },
+ {
+  "topic": "Weka",
+  "q": "Which file formats can be loaded with Open File in Weka?",
+  "choices": [
+   ".arff and .csv",
+   ".docx and .pptx",
+   ".exe and .dll",
+   ".mp3 and .mp4"
+  ],
+  "answer": 0,
+  "explain": "Weka بيفتح **.arff و .csv**."
+ },
+ {
+  "topic": "Power BI",
+  "q": "In Power BI, which view is used to manage relationships between tables?",
+  "choices": [
+   "Report View",
+   "Data View",
+   "Home Tab",
+   "Model View"
+  ],
+  "answer": 3,
+  "explain": "**Model View** = العلاقات بين الجداول."
+ },
+ {
+  "topic": "Power BI",
+  "q": "Power Query in Power BI (Transform Data) is used to:",
+  "choices": [
+   "Publish reports",
+   "Draw maps only",
+   "Clean and prepare datasets",
+   "Train neural networks"
+  ],
+  "answer": 2,
+  "explain": "**Transform Data (Power Query)** = تنظيف وتجهيز."
+ },
+ {
+  "topic": "Power BI",
+  "q": "Which Power BI option shares a report to Power BI Service?",
+  "choices": [
+   "Get Data",
+   "Publish",
+   "Filter Pane",
+   "Data View"
+  ],
+  "answer": 1,
+  "explain": "**Publish** ← Power BI Service."
+ }
+]

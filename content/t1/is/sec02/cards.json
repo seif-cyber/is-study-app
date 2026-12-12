@@ -1,0 +1,11 @@
+[
+ {"front": "ليه الـ Data preparation؟", "back": "الـ raw data فيها أخطاء و missing values · بيضمن **accuracy · consistency · completeness**"},
+ {"front": "Numerical: Continuous vs Discrete", "back": "**Continuous**: لا نهائي (عمر، وزن) · **Discrete**: محدود (مقاس جزمة، عدد أولاد)"},
+ {"front": "Categorical: Ordinal vs Nominal", "back": "**Ordinal**: بترتيب (رضا، ألم) · **Nominal**: من غير ترتيب (لون عين، فصيلة دم)"},
+ {"front": "صيغ Weka", "back": "**.arff · .csv · .xrff**"},
+ {"front": "Remove", "back": "شيل الـ attributes الـ **irrelevant أو redundant**"},
+ {"front": "ReplaceMissingValues", "back": "يبدّل الناقص بـ **mean** (numeric) أو **mode** (nominal)"},
+ {"front": "Normalize vs Standardize", "back": "**Normalize**: بين **0 و 1** · **Standardize**: **mean = 0، std = 1**"},
+ {"front": "Discretize", "back": "يحوّل **numeric ← categorical** (bins: small, medium, large)"},
+ {"front": "مسار الـ filters", "back": "**Filter → unsupervised → attribute → …** ← Apply"}
+]

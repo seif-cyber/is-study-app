@@ -1,0 +1,362 @@
+[
+ {
+  "topic": "Why Mine Data",
+  "q": "From a commercial viewpoint, why mine data?",
+  "choices": [
+   "Because data is always small and easy to analyze",
+   "Lots of data is collected, computers are cheaper and more powerful, and competitive pressure is strong",
+   "Because statistics is no longer used",
+   "Because companies have too many analysts"
+  ],
+  "answer": 1,
+  "explain": "تجاريًا: بيانات كتير + كمبيوترات أرخص + **منافسة قوية** (CRM)."
+ },
+ {
+  "topic": "Why Mine Data",
+  "q": "From a scientific viewpoint, data mining may help scientists in:",
+  "choices": [
+   "Classifying and segmenting data",
+   "Building telescopes",
+   "Reducing the number of sensors",
+   "Replacing simulations"
+  ],
+  "answer": 0,
+  "explain": "بيساعد في **classifying و segmenting** البيانات."
+ },
+ {
+  "topic": "Motivation",
+  "q": "\"The Data Gap\" refers to:",
+  "choices": [
+   "Missing values in a dataset",
+   "The gap between training and test sets",
+   "The time between two transactions",
+   "The huge growth of stored data compared to the nearly constant number of analysts"
+  ],
+  "answer": 3,
+  "explain": "حجم البيانات بيزيد جدًا وعدد **المحللين** ثابت تقريبًا."
+ },
+ {
+  "topic": "Definition",
+  "q": "Data mining is defined as non-trivial extraction of information that is:",
+  "choices": [
+   "Explicit, already known and useless",
+   "Stored only in spreadsheets",
+   "Implicit, previously unknown and potentially useful",
+   "Always numerical"
+  ],
+  "answer": 2,
+  "explain": "**Implicit, previously unknown, potentially useful**."
+ },
+ {
+  "topic": "Definition",
+  "q": "Data mining is exploration and analysis of large quantities of data by:",
+  "choices": [
+   "Manual means only",
+   "Automatic or semi-automatic means",
+   "Paper-based methods",
+   "Random guessing"
+  ],
+  "answer": 1,
+  "explain": "**Automatic or semi-automatic** لاكتشاف **meaningful patterns**."
+ },
+ {
+  "topic": "Data Mining Process",
+  "q": "The correct order of the data mining (KDD) process is:",
+  "choices": [
+   "Selection, Preprocessing, Transformation, Data Mining, Interpretation",
+   "Preprocessing, Selection, Data Mining, Transformation, Interpretation",
+   "Data Mining, Selection, Interpretation, Preprocessing, Transformation",
+   "Interpretation, Transformation, Preprocessing, Selection, Data Mining"
+  ],
+  "answer": 0,
+  "explain": "**S-P-T-D-I**."
+ },
+ {
+  "topic": "Data Mining Process",
+  "q": "The output of the Interpretation step is:",
+  "choices": [
+   "Target data",
+   "Preprocessed data",
+   "Transformed data",
+   "Knowledge"
+  ],
+  "answer": 3,
+  "explain": "Patterns ← (Interpretation) ← **Knowledge**."
+ },
+ {
+  "topic": "What is Data Mining",
+  "q": "Which of the following is data mining?",
+  "choices": [
+   "Looking up a phone number in a phone directory",
+   "Querying a web search engine for \"Amazon\"",
+   "Grouping together similar documents returned by a search engine according to their context",
+   "Sorting a list of names alphabetically"
+  ],
+  "answer": 2,
+  "explain": "تجميع المستندات حسب **السياق** = data mining، أما الـ lookup والـ query العادي لأ."
+ },
+ {
+  "topic": "What is Data Mining",
+  "q": "Discovering that certain names are more prevalent in certain US locations (e.g., O'Brien in Boston) is an example of:",
+  "choices": [
+   "Not data mining",
+   "Data mining",
+   "Data entry",
+   "Data warehousing only"
+  ],
+  "answer": 1,
+  "explain": "اكتشاف نمط **مش معروف** = **data mining**."
+ },
+ {
+  "topic": "Origins",
+  "q": "Traditional techniques may be unsuitable for data mining because of:",
+  "choices": [
+   "Enormity, high dimensionality and heterogeneous distributed nature of data",
+   "Small data sizes",
+   "Lack of computers",
+   "Too few attributes"
+  ],
+  "answer": 0,
+  "explain": "**Enormity · High dimensionality · Heterogeneous/distributed**."
+ },
+ {
+  "topic": "Origins",
+  "q": "Data mining draws ideas from all of the following EXCEPT:",
+  "choices": [
+   "Machine learning/AI",
+   "Statistics",
+   "Database systems",
+   "Operating system scheduling"
+  ],
+  "answer": 3,
+  "explain": "الأصول: **ML/AI · pattern recognition · statistics · database systems**."
+ },
+ {
+  "topic": "Tasks",
+  "q": "Prediction methods in data mining:",
+  "choices": [
+   "Find human-interpretable patterns that describe the data",
+   "Only visualize data",
+   "Use some variables to predict unknown or future values of other variables",
+   "Delete outliers"
+  ],
+  "answer": 2,
+  "explain": "**Prediction** = تنبؤ بقيم مجهولة/مستقبلية · **Description** = أنماط مفهومة."
+ },
+ {
+  "topic": "Tasks",
+  "q": "Which data mining task is descriptive?",
+  "choices": [
+   "Classification",
+   "Clustering",
+   "Regression",
+   "Deviation detection"
+  ],
+  "answer": 1,
+  "explain": "Descriptive: **Clustering · Association · Sequential patterns**."
+ },
+ {
+  "topic": "Tasks",
+  "q": "Which data mining task is predictive?",
+  "choices": [
+   "Regression",
+   "Clustering",
+   "Association rule discovery",
+   "Sequential pattern discovery"
+  ],
+  "answer": 0,
+  "explain": "Predictive: **Classification · Regression · Deviation detection**."
+ },
+ {
+  "topic": "Classification",
+  "q": "In classification, each record in the training set contains a set of attributes, and one of them is:",
+  "choices": [
+   "The cluster",
+   "The rule",
+   "The timestamp",
+   "The class"
+  ],
+  "answer": 3,
+  "explain": "واحد من الـ attributes هو الـ **class**."
+ },
+ {
+  "topic": "Classification",
+  "q": "In classification, the test set is used to:",
+  "choices": [
+   "Build the model",
+   "Discover association rules",
+   "Determine the accuracy of the model",
+   "Cluster the data"
+  ],
+  "answer": 2,
+  "explain": "**Training set** نبني بيه الـ model، و **test set** نـ validate بيه الدقة."
+ },
+ {
+  "topic": "Classification",
+  "q": "In the direct marketing application, the class attribute is:",
+  "choices": [
+   "{star, galaxy}",
+   "{buy, don't buy}",
+   "{loyal, disloyal}",
+   "{fraud, fair}"
+  ],
+  "answer": 1,
+  "explain": "Direct marketing: **{buy, don't buy}**."
+ },
+ {
+  "topic": "Classification",
+  "q": "Predicting whether a customer is likely to be lost to a competitor is called:",
+  "choices": [
+   "Customer attrition/churn",
+   "Market segmentation",
+   "Shelf management",
+   "Sky survey cataloging"
+  ],
+  "answer": 0,
+  "explain": "**Churn**: loyal vs disloyal."
+ },
+ {
+  "topic": "Classification",
+  "q": "In sky survey cataloging, the goal is to predict:",
+  "choices": [
+   "The weather",
+   "Stock prices",
+   "Customer loyalty",
+   "Whether a sky object is a star or a galaxy"
+  ],
+  "answer": 3,
+  "explain": "الـ class = **star أو galaxy** (40 feature لكل object)."
+ },
+ {
+  "topic": "Clustering",
+  "q": "In clustering, a good result means:",
+  "choices": [
+   "Intracluster distances are maximized",
+   "All points are in one cluster",
+   "Intracluster distances are minimized and intercluster distances are maximized",
+   "Intercluster distances are minimized"
+  ],
+  "answer": 2,
+  "explain": "جوه الـ cluster **قريبين**، وبين الـ clusters **بعاد**."
+ },
+ {
+  "topic": "Clustering",
+  "q": "If the attributes are continuous, a common similarity measure for clustering is:",
+  "choices": [
+   "Support",
+   "Euclidean distance",
+   "Confidence",
+   "Timestamp"
+  ],
+  "answer": 1,
+  "explain": "**Euclidean distance** للـ continuous attributes."
+ },
+ {
+  "topic": "Clustering",
+  "q": "Subdividing a market into distinct subsets of customers that can each be targeted with a distinct marketing mix is:",
+  "choices": [
+   "Market segmentation",
+   "Fraud detection",
+   "Regression",
+   "Direct marketing"
+  ],
+  "answer": 0,
+  "explain": "**Market segmentation** = clustering."
+ },
+ {
+  "topic": "Clustering",
+  "q": "In document clustering, the gain for information retrieval is:",
+  "choices": [
+   "Deleting duplicate documents",
+   "Translating documents",
+   "Encrypting documents",
+   "Relating a new document or search term to clustered documents"
+  ],
+  "answer": 3,
+  "explain": "الـ IR يربط مستند/بحث جديد بالـ **clusters**."
+ },
+ {
+  "topic": "Association Rules",
+  "q": "Association rule discovery produces:",
+  "choices": [
+   "Clusters of similar customers",
+   "A continuous predicted value",
+   "Dependency rules that predict occurrence of an item based on occurrences of other items",
+   "A class label for each record"
+  ],
+  "answer": 2,
+  "explain": "Rules زي **{Diaper, Milk} → {Beer}**."
+ },
+ {
+  "topic": "Association Rules",
+  "q": "For the rule {Bagels, …} → {Potato Chips}, having Potato Chips as the consequent can be used to:",
+  "choices": [
+   "See which products are affected if bagels are discontinued",
+   "Determine what should be done to boost its sales",
+   "Predict star types",
+   "Detect fraud"
+  ],
+  "answer": 1,
+  "explain": "الـ **consequent** ← نعرف نعمل إيه عشان نزوّد مبيعاته."
+ },
+ {
+  "topic": "Association Rules",
+  "q": "The classic supermarket rule says that a customer who buys diaper and milk is likely to buy:",
+  "choices": [
+   "Beer",
+   "Bread",
+   "Coke",
+   "Bagels"
+  ],
+  "answer": 0,
+  "explain": "**Diaper + Milk → Beer**."
+ },
+ {
+  "topic": "Sequential Patterns",
+  "q": "What distinguishes sequential pattern discovery from association rule discovery?",
+  "choices": [
+   "It works only on numbers",
+   "It has no rules",
+   "It is a predictive regression method",
+   "Events are ordered in time and governed by timing constraints"
+  ],
+  "answer": 3,
+  "explain": "الـ sequential: **ترتيب زمني** + timing constraints."
+ },
+ {
+  "topic": "Regression",
+  "q": "Regression predicts:",
+  "choices": [
+   "A discrete class label",
+   "Groups of similar objects",
+   "A value of a continuous-valued variable based on other variables",
+   "Items bought together"
+  ],
+  "answer": 2,
+  "explain": "**Regression** = قيمة **continuous**."
+ },
+ {
+  "topic": "Deviation Detection",
+  "q": "Credit card fraud detection and network intrusion detection are applications of:",
+  "choices": [
+   "Association rule discovery",
+   "Deviation/anomaly detection",
+   "Clustering",
+   "Sequential pattern discovery"
+  ],
+  "answer": 1,
+  "explain": "**Anomaly detection** = انحرافات كبيرة عن السلوك الطبيعي."
+ },
+ {
+  "topic": "Challenges",
+  "q": "Which is NOT listed as a challenge of data mining?",
+  "choices": [
+   "Cheap hardware",
+   "Scalability",
+   "Privacy preservation",
+   "Streaming data"
+  ],
+  "answer": 0,
+  "explain": "التحديات: scalability · dimensionality · complex data · quality · ownership · **privacy** · streaming."
+ }
+]

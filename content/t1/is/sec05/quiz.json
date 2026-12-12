@@ -1,0 +1,122 @@
+[
+ {
+  "topic": "Goal",
+  "q": "In the breast cancer example, the class to predict is:",
+  "choices": [
+   "Tumor size",
+   "Recurrence or no-recurrence",
+   "Patient age",
+   "Node caps"
+  ],
+  "answer": 1,
+  "explain": "الـ class = **recurrence / no-recurrence**."
+ },
+ {
+  "topic": "Dataset",
+  "q": "The breast cancer dataset file used in Weka is:",
+  "choices": [
+   "breast-cancer.arff",
+   "financial-sample.xlsx",
+   "iris.csv",
+   "cancer.docx"
+  ],
+  "answer": 0,
+  "explain": "**breast-cancer.arff** من فولدر **data**."
+ },
+ {
+  "topic": "Dataset",
+  "q": "The breast cancer features are nominal, which makes them great for:",
+  "choices": [
+   "Linear regression only",
+   "K-Means only",
+   "Power BI cards",
+   "Naive Bayes and decision trees"
+  ],
+  "answer": 3,
+  "explain": "**Nominal** ← ممتازة لـ **Naive Bayes و Trees**."
+ },
+ {
+  "topic": "Preprocessing",
+  "q": "If the dataset contains an ID attribute, you should:",
+  "choices": [
+   "Normalize it",
+   "Use it as the class",
+   "Remove it using Filter → Remove",
+   "Discretize it"
+  ],
+  "answer": 2,
+  "explain": "الـ **ID** irrelevant ← **Remove**."
+ },
+ {
+  "topic": "Preprocessing",
+  "q": "In .arff files, missing values appear as:",
+  "choices": [
+   "0",
+   "?",
+   "NULL",
+   "N/A"
+  ],
+  "answer": 1,
+  "explain": "القيمة الناقصة = **\"?\"** ← ReplaceMissingValues."
+ },
+ {
+  "topic": "Preprocessing",
+  "q": "Converting nominal attributes to numeric with NominalToBinary is useful when using:",
+  "choices": [
+   "kNN or SVM",
+   "J48",
+   "Naive Bayes",
+   "Power BI"
+  ],
+  "answer": 0,
+  "explain": "**NominalToBinary** (اختياري) لـ **kNN أو SVM**."
+ },
+ {
+  "topic": "Models",
+  "q": "In Weka, the J48 classifier is a:",
+  "choices": [
+   "Bayesian classifier",
+   "Clustering algorithm",
+   "Association rule miner",
+   "Decision tree"
+  ],
+  "answer": 3,
+  "explain": "**J48** = Decision Tree (trees)."
+ },
+ {
+  "topic": "Models",
+  "q": "To build a Naive Bayes model in Weka, go to:",
+  "choices": [
+   "Cluster → SimpleKMeans → Start",
+   "Associate → Apriori → Start",
+   "Classify → Choose → bayes → NaiveBayes → Start",
+   "Preprocess → Discretize → Apply"
+  ],
+  "answer": 2,
+  "explain": "**Classify → bayes → NaiveBayes**."
+ },
+ {
+  "topic": "Visualization",
+  "q": "To view the J48 decision tree after training:",
+  "choices": [
+   "Open Power BI",
+   "Right-click the result → Visualize Tree",
+   "Use the Preprocess tab",
+   "Use Filter → Remove"
+  ],
+  "answer": 1,
+  "explain": "**Right-click → Visualize Tree**."
+ },
+ {
+  "topic": "Visualization",
+  "q": "To view class separation, the section suggests a scatter plot of:",
+  "choices": [
+   "Tumor-Size vs Node-Caps, colored by class",
+   "Age vs ID",
+   "Sales vs Country",
+   "Month vs Profit"
+  ],
+  "answer": 0,
+  "explain": "**Tumor-Size vs Node-Caps** ← Color by Class."
+ }
+]
