@@ -2,13 +2,13 @@
 
 الأبلكيشن بيشتغل بطريقتين:
 - **من غير Firebase** (زي GitHub Pages دلوقتي): كل حاجة على الجهاز ومفيش تسجيل دخول.
-- **مع Firebase**: الطالب بيسجل دخول **بلينك على الإيميل** (من غير باسورد)، وتقدّمه بيتحفظ على Firestore، وإنت بتتابع الطلاب من **لوحة الأدمن** جوه الأبلكيشن.
+- **مع Firebase**: الطالب بيعمل حساب ويسجل دخول **بالإيميل والباسورد** (ولو نسي الباسورد بيجيله لينك على الإيميل يغيّره)، وتقدّمه بيتحفظ على Firestore، وإنت بتتابع الطلاب من **لوحة الأدمن** جوه الأبلكيشن.
 
 ---
 
 ## 1) إنشاء المشروع على Firebase
 1. ادخل على https://console.firebase.google.com ← **Add project**.
-2. **Build → Authentication → Get started → Sign-in method → Email/Password → Enable**، وفعّل جواه **Email link (passwordless sign-in)**.
+2. **Build → Authentication → Get started → Sign-in method → Email/Password → Enable**.
 3. **Build → Firestore Database → Create database** (اختار region قريبة، مثلًا `europe-west1`) وابدأ بـ **production mode**.
 4. **Project settings (⚙️) → General → Your apps → Web (`</>`)** ← سجّل app وانسخ قيم `firebaseConfig`.
 5. **Authentication → Settings → Authorized domains**: هتلاقي `PROJECT.web.app` و `PROJECT.firebaseapp.com` موجودين. لو هتستخدم دومين خاص ضيفه هنا.
@@ -31,7 +31,7 @@ cp .firebaserc.example .firebaserc      # وحط project id بتاعك
 | `VITE_CONTACT` | رقم الواتساب اللي بيظهر للطالب (مثلًا لو غيّر موبايله وعايز يفك الجهاز القديم) |
 
 ## 3) مفتاح رفع المحتوى (مرة واحدة)
-المحتوى (الشرح، الأسئلة، الكروت...) **مش موجود جوه كود الموقع**، بيترفع على Firestore في collection اسمها `content`، ومحدش يقدر يقراه غير اللي سجّل دخول بإيميل متأكد منه (لينك الدخول بيأكده) ومااتحذفش.
+المحتوى (الشرح، الأسئلة، الكروت...) **مش موجود جوه كود الموقع**، بيترفع على Firestore في collection اسمها `content`، ومحدش يقدر يقراه غير اللي مسجل دخول ومااتحذفش.
 عشان السكريبت يرفعه محتاج مفتاح أدمن:
 **⚙️ Project settings ← Service accounts ← Generate new private key**، وحط الملف في فولدر المشروع باسم `serviceAccount.json`.
 ⚠️ الملف ده سري جدًا: ماتبعتهوش لحد وماترفعهوش على GitHub (هو متضاف في `.gitignore`).
@@ -45,7 +45,7 @@ npm run deploy:firebase
 الموقع هيبقى على `https://PROJECT.web.app`.
 
 ## 5) تعيين نفسك أدمن (مرة واحدة)
-1. افتح الموقع وسجّل دخول بإيميلك (هيجيلك لينك).
+1. افتح الموقع واعمل حساب بإيميلك.
 2. في **Firebase Console → Authentication → Users** انسخ الـ **User UID** بتاعك.
 3. **Firestore → Start collection** باسم `admins` ← Document ID = الـ UID ← حقل `role` = `admin`.
 4. اعمل refresh: هيظهرلك في **المزيد ← 🛡 لوحة الأدمن**.
@@ -66,7 +66,7 @@ users/{uid}/events/{id}        type (login | open_unit | quiz_finish), course, u
 admins/{uid}                   أي document هنا = أدمن
 ```
 
-**قواعد الأمان (`firestore.rules`):** الطالب يقرا ويكتب بياناته بس، ومايقدرش يشوف حد تاني ولا يغيّر جهاز متسجل. المحتوى مفتوح لأي حد إيميله متأكد (verified) ومااتحذفش. الأدمن بس اللي يشوف الكل.
+**قواعد الأمان (`firestore.rules`):** الطالب يقرا ويكتب بياناته بس، ومايقدرش يشوف حد تاني ولا يغيّر جهاز متسجل. المحتوى مفتوح لأي حد مسجل دخول ومااتحذفش. الأدمن بس اللي يشوف الكل.
 (اتختبرت على Firebase Emulator: تسجيل، انتظار التفعيل، التفعيل من الأدمن، حفظ واسترجاع التقدم على جهاز تاني، منع التفعيل الذاتي.)
 
 ## 7) اختبار محلي من غير ما تلمس المشروع الحقيقي (اختياري)

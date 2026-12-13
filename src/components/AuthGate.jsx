@@ -1,15 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { firebaseEnabled, whatsappUrl } from '../lib/firebase.js';
 import { useAuth, loadCloud } from '../lib/auth.js';
 import { Signature, TikTok } from './Layout.jsx';
 import Protect from './Protect.jsx';
 import { deviceId, deviceKind, KIND_NAME } from '../lib/device.js';
-
-// The sign-in email sends the student back with ?mode=signIn&oobCode=… (checked without loading Firebase).
-const isEmailLink = () => {
-  const p = new URLSearchParams(location.search);
-  return p.get('mode') === 'signIn' && p.has('oobCode');
-};
 
 function Shell({ children }) {
   return (
@@ -27,8 +21,10 @@ function Shell({ children }) {
 }
 
 function AuthScreen({ notice }) {
+  const [mode, setMode] = useState('login');
+  const [name, setName] = useState('');
   const [email, setEmail] = useState('');
-  const [sentTo, setSentTo] = useState('');
+  const [pass, setPass] = useState('');
   const [msg, setMsg] = useState('');
   const [busy, setBusy] = useState(false);
 
@@ -38,99 +34,71 @@ function AuthScreen({ notice }) {
     setMsg('');
     const m = await loadCloud();
     try {
-      await m.sendLoginLink(email);
-      setSentTo(email.trim());
+      if (mode === 'login') await m.signIn(email, pass);
+      else if (mode === 'signup') {
+        if (!name.trim()) throw { message: 'اكتب اسمك' };
+        await m.signUp(name, email, pass);
+      } else {
+        await m.resetPassword(email);
+        setMsg('✅ لو الإيميل ده عليه حساب، هيجيلك عليه لينك تغيّر منه الباسورد. لو مش لاقيه بص في الـ Spam.');
+      }
     } catch (err) {
       setMsg('❌ ' + m.authError(err));
     }
     setBusy(false);
   }
 
-  if (sentTo)
-    return (
-      <Shell>
-        <div className="card">
-          <b>📩 بعتنالك لينك الدخول</b>
-          <p className="small">
-            افتح الإيميل اللي على <span dir="ltr">{sentTo}</span> ودوس على اللينك، وهتدخل على طول.
-            <br />
-            افتحه من <b>نفس الجهاز والمتصفح</b> ده. لو مش لاقيه بص في الـ Spam.
-          </p>
-        </div>
-        <button className="btn wide" type="button" onClick={() => setSentTo('')}>
-          ابعت تاني / غيّر الإيميل
-        </button>
-      </Shell>
-    );
-
+  const go = (m) => (setMode(m), setMsg(''));
   return (
     <Shell>
+      {mode !== 'reset' && (
+        <div className="tabs auth-tabs" role="tablist">
+          {[
+            ['login', 'تسجيل دخول'],
+            ['signup', 'حساب جديد'],
+          ].map(([id, label]) => (
+            <button key={id} type="button" className={mode === id ? 'on' : ''} onClick={() => go(id)}>
+              {label}
+            </button>
+          ))}
+        </div>
+      )}
+      {mode === 'reset' && <p className="small">اكتب إيميلك وهنبعتلك عليه لينك تعمل منه باسورد جديد.</p>}
       {notice && <p className="auth-msg">{notice}</p>}
       <form onSubmit={submit} className="auth-form">
+        {mode === 'signup' && (
+          <label className="field">
+            الاسم
+            <input className="search" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" required />
+          </label>
+        )}
         <label className="field">
           الإيميل
           <input className="search" type="email" dir="ltr" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" required />
         </label>
+        {mode !== 'reset' && (
+          <label className="field">
+            الباسورد
+            <input
+              className="search"
+              type="password"
+              dir="ltr"
+              value={pass}
+              onChange={(e) => setPass(e.target.value)}
+              autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
+              minLength={6}
+              required
+            />
+          </label>
+        )}
         <button className="btn primary wide" disabled={busy}>
-          {busy ? '...' : '📩 ابعتلي لينك الدخول'}
+          {busy ? '...' : mode === 'login' ? 'دخول' : mode === 'signup' ? 'إنشاء الحساب' : '📩 ابعتلي لينك تغيير الباسورد'}
         </button>
       </form>
-      <p className="small muted">من غير باسورد: هيجيلك إيميل فيه لينك، تدوس عليه وتدخل. أول مرة بيعملك حساب تلقائي.</p>
       {msg && <p className="auth-msg">{msg}</p>}
-    </Shell>
-  );
-}
-
-// Opened from the email: finish the sign-in (asks for the address if the link was opened on another browser).
-function FinishLink() {
-  const [email, setEmail] = useState('');
-  const [msg, setMsg] = useState('');
-  const [busy, setBusy] = useState(false);
-  const [needEmail, setNeedEmail] = useState(false);
-
-  async function finish(addr) {
-    setBusy(true);
-    setMsg('');
-    const m = await loadCloud();
-    try {
-      await m.finishLoginLink(addr);
-    } catch (err) {
-      setMsg('❌ ' + m.authError(err));
-    }
-    setBusy(false);
-  }
-  useEffect(() => {
-    loadCloud().then((m) => (m.savedLoginEmail() ? finish() : setNeedEmail(true)));
-  }, []);
-
-  return (
-    <Shell>
-      {needEmail ? (
-        <form
-          className="auth-form"
-          onSubmit={(e) => {
-            e.preventDefault();
-            finish(email);
-          }}
-        >
-          <p className="small">اكتب الإيميل اللي طلبت عليه اللينك عشان نكمّل الدخول:</p>
-          <label className="field">
-            الإيميل
-            <input className="search" type="email" dir="ltr" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" required />
-          </label>
-          <button className="btn primary wide" disabled={busy}>
-            {busy ? '...' : 'دخول'}
-          </button>
-        </form>
-      ) : (
-        !msg && <p className="loading">⏳ بنسجّل دخولك...</p>
-      )}
-      {msg && <p className="auth-msg">{msg}</p>}
-      {msg && (
-        <button className="btn wide" type="button" onClick={() => (history.replaceState(null, '', location.pathname + location.hash), location.reload())}>
-          اطلب لينك جديد
-        </button>
-      )}
+      <button className="link" type="button" onClick={() => go(mode === 'reset' ? 'login' : 'reset')}>
+        {mode === 'reset' ? 'رجوع لتسجيل الدخول' : 'نسيت الباسورد؟'}
+      </button>
     </Shell>
   );
 }
@@ -211,7 +179,7 @@ export default function AuthGate({ children }) {
   const a = useAuth();
   if (!firebaseEnabled) return children;
   if (!a.ready && !a.user) return <div className="loading">⏳</div>;
-  if (!a.user) return isEmailLink() ? <FinishLink /> : <AuthScreen notice={a.notice} />;
+  if (!a.user) return <AuthScreen notice={a.notice} />;
   if (!a.ready) return <div className="loading">⏳ بنجهز حسابك...</div>;
   if (!a.isAdmin) {
     const kind = deviceKind();

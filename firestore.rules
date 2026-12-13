@@ -55,10 +55,9 @@ service cloud.firestore {
       }
     }
 
-    // lessons, quizzes, cards...: any signed-in student whose email is verified (the sign-in link does that) and
-    // who wasn't deleted by an admin; written by scripts/upload-content.mjs (admin SDK)
+    // lessons, quizzes, cards...: any signed-in student an admin hasn't deleted; written by scripts/upload-content.mjs (admin SDK)
     match /content/{fileId} {
-      allow read: if isAdmin() || (signedIn() && request.auth.token.email_verified == true && !isDeleted(request.auth.uid));
+      allow read: if isAdmin() || (signedIn() && !isDeleted(request.auth.uid));
       allow write: if false;
     }
 

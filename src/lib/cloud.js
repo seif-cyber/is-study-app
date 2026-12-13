@@ -1,4 +1,4 @@
-// Sign-in (email link, no password) + Firestore sync. Loaded only when Firebase is configured.
+// Sign-in (email + password) + Firestore sync. Loaded only when Firebase is configured.
 //
 // Firestore layout
 //   users/{uid}                 profile: email, name, access, createdAt, lastLoginAt, lastSeenAt,
@@ -8,8 +8,8 @@
 //   admins/{uid}                exists => this user can open /admin
 import { initializeApp } from 'firebase/app';
 import {
-  getAuth, connectAuthEmulator, onAuthStateChanged, sendSignInLinkToEmail, isSignInWithEmailLink, signInWithEmailLink,
-  signOut as fbSignOut,
+  getAuth, connectAuthEmulator, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword,
+  updateProfile, sendPasswordResetEmail, signOut as fbSignOut,
 } from 'firebase/auth';
 import {
   initializeFirestore, connectFirestoreEmulator, persistentLocalCache, persistentMultipleTabManager, doc, getDoc, setDoc, updateDoc,
@@ -29,6 +29,10 @@ if (import.meta.env.VITE_USE_EMULATOR === 'true') {
   connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true });
   connectFirestoreEmulator(db, '127.0.0.1', 8080);
 }
+
+// rejects with code 'timeout' if `p` hasn't settled after `ms` (Firestore reads/writes can wait forever offline)
+const withTimeout = (p, ms) =>
+  Promise.race([p, new Promise((_, no) => setTimeout(() => no(Object.assign(new Error('timeout'), { code: 'timeout' })), ms))]);
 
 // ---------- tiny observable auth state ----------
 const noSync = { busy: false, at: null, error: null };
@@ -81,6 +85,7 @@ function summary(s) {
 let stop = [];
 let pushTimer = null;
 let sessionLogged = false;
+let signUpName = ''; // typed in the sign-up form; startSession() may create the profile before signUp() finishes
 
 function cleanup() {
   stop.forEach((f) => f());
@@ -111,7 +116,7 @@ async function pushProgress(user) {
 // account simply stays blocked until the next sign-in, which deletes it.
 const NOTICE_DELETED = '🗑 الحساب ده اتحذف. لو ده غلط كلّمنا واتساب.';
 async function removeIfDeleted(user) {
-  const gone = await getDoc(doc(db, 'deleted', user.uid)).catch(() => null);
+  const gone = await withTimeout(getDoc(doc(db, 'deleted', user.uid)), 6000).catch(() => null);
   if (!gone?.exists()) return false;
   cleanup();
   await user.delete().catch(() => {});
@@ -128,19 +133,28 @@ async function startSession(user) {
   const pref = doc(db, 'users', user.uid, 'private', 'progress');
   const device = deviceInfo();
 
-  const snap = await getDoc(uref);
-  if (!snap.exists()) {
-    await setDoc(uref, {
+  // Writes resolve only once the server has them, so they are never awaited here: on a weak connection the app
+  // would otherwise sit on "preparing your account" forever. The live profile below already sees them locally.
+  let snap = null;
+  try {
+    snap = await withTimeout(getDoc(uref), 8000);
+  } catch {
+    snap = await getDocFromCache(uref).catch(() => null); // offline: last known profile, if any
+  }
+  if (snap && !snap.exists()) {
+    setDoc(uref, {
       email: user.email,
-      name: user.displayName || '',
+      name: user.displayName || signUpName,
       access: false,
       createdAt: serverTimestamp(),
       lastLoginAt: serverTimestamp(),
       lastSeenAt: serverTimestamp(),
       device,
-    });
-  } else {
-    await updateDoc(uref, { lastLoginAt: serverTimestamp(), lastSeenAt: serverTimestamp(), device, email: user.email });
+    }).catch((e) => console.error(e));
+  } else if (snap) {
+    // signUp() may have created the document first (with just the name)
+    const extra = snap.data().createdAt ? {} : { createdAt: serverTimestamp() };
+    updateDoc(uref, { lastLoginAt: serverTimestamp(), lastSeenAt: serverTimestamp(), device, email: user.email, ...extra }).catch(() => {});
   }
 
   // admin flag
@@ -213,9 +227,6 @@ const MESSAGES = {
   'auth/invalid-credential': 'الإيميل أو الباسورد غلط',
   'auth/user-not-found': 'مفيش حساب بالإيميل ده',
   'auth/wrong-password': 'الباسورد غلط',
-  'auth/invalid-action-code': 'اللينك ده اتستخدم قبل كده أو انتهى، اطلب لينك جديد',
-  'auth/expired-action-code': 'اللينك ده انتهى، اطلب لينك جديد',
-  'auth/operation-not-allowed': 'تسجيل الدخول باللينك مش متفعّل على Firebase لسه',
   'auth/quota-exceeded': 'اتبعت إيميلات كتير النهارده، جرب بكرة',
   'auth/too-many-requests': 'محاولات كتير، استنى شوية وجرب تاني',
   'auth/network-request-failed': 'مفيش إنترنت',
@@ -226,22 +237,23 @@ const MESSAGES = {
 };
 export const authError = (e) => MESSAGES[e?.code] || e?.message || 'حصل خطأ';
 
-// Passwordless sign-in: we email a link; opening it signs the student in (and proves the address is theirs).
-const LINK_EMAIL = 'is-study:emailForSignIn';
-export async function sendLoginLink(email) {
-  const e = email.trim();
-  const url = location.origin + import.meta.env.BASE_URL;
-  await sendSignInLinkToEmail(auth, e, { url, handleCodeInApp: true });
-  localStorage.setItem(LINK_EMAIL, e);
+export const signIn = (email, password) => signInWithEmailAndPassword(auth, email.trim(), password);
+
+export async function signUp(name, email, password) {
+  signUpName = name.trim();
+  try {
+    const cred = await createUserWithEmailAndPassword(auth, email.trim(), password);
+    await updateProfile(cred.user, { displayName: signUpName }).catch(() => {});
+    await setDoc(doc(db, 'users', cred.user.uid), { name: signUpName }, { merge: true }).catch(() => {});
+    return cred;
+  } catch (e) {
+    signUpName = '';
+    throw e;
+  }
 }
-export const isLoginLink = () => isSignInWithEmailLink(auth, location.href);
-export const savedLoginEmail = () => localStorage.getItem(LINK_EMAIL) || '';
-export async function finishLoginLink(email) {
-  await signInWithEmailLink(auth, (email || savedLoginEmail()).trim(), location.href);
-  localStorage.removeItem(LINK_EMAIL);
-  // drop ?apiKey=…&oobCode=… so a refresh doesn't try the used link again
-  history.replaceState(null, '', location.pathname + location.hash);
-}
+
+// Forgot password: Firebase emails a link that opens a page to choose a new one.
+export const resetPassword = (email) => sendPasswordResetEmail(auth, email.trim());
 
 // "Sync now" button: pull the cloud copy if it is newer, otherwise upload this device's copy.
 export async function syncNow() {
@@ -269,7 +281,8 @@ export async function signOut() {
   clearTimeout(pushTimer);
   const s = getState();
   const u = auth.currentUser;
-  if (u) await setDoc(doc(db, 'users', u.uid, 'private', 'progress'), { state: JSON.stringify(s), updatedAt: s.meta?.updatedAt || Date.now() }).catch(() => {});
+  // the write only resolves once the server has it: offline, don't keep the student stuck on sign-out
+  if (u) await withTimeout(setDoc(doc(db, 'users', u.uid, 'private', 'progress'), { state: JSON.stringify(s), updatedAt: s.meta?.updatedAt || Date.now() }), 5000).catch(() => {});
   await fbSignOut(auth);
   resetAll(); // don't leave one student's progress on a shared device
 }
@@ -288,8 +301,6 @@ export async function bindDevice() {
 // (common on phones switching networks) must not leave a lesson loading forever: each server read gets a time
 // limit and one retry, then an older cached copy is used if there is one, else the error reaches the page.
 const SERVER_WAIT = 12000;
-const withTimeout = (p, ms) =>
-  Promise.race([p, new Promise((_, no) => setTimeout(() => no(Object.assign(new Error('timeout'), { code: 'timeout' })), ms))]);
 const loaded = new Map(); // path -> Promise<text>, so pages opened again (and search/glossary) don't re-read
 
 async function fetchContent(path, hash) {
