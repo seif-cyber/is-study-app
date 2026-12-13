@@ -403,3 +403,4 @@ body.protect img { -webkit-user-drag: none; pointer-events: none; }
   .md td:first-child { background: var(--surface); box-shadow: inset -1px 0 0 var(--border); font-weight: 600; }
   .md tr:nth-child(even) td:first-child { background: var(--surface-2); }
 }
+.load-error { text-align: center; display: grid; gap: 8px; justify-items: center; margin-top: 24px; }

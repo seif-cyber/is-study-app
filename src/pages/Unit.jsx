@@ -7,16 +7,24 @@ import Flashcards from '../components/Flashcards.jsx';
 import { getCourse, getUnit, loadLesson, loadSummary, loadQuiz, loadCards, loadEssay, driveUrl } from '../lib/content.js';
 import { useStore, update, unitKey, recordQuiz, track } from '../lib/store.js';
 
+// undefined while loading; a failed load is thrown to the nearest LoadError boundary (message + retry button)
+// instead of leaving the page on "loading" forever.
 export function useAsync(fn, deps) {
   const [v, setV] = useState(undefined);
+  const [err, setErr] = useState(null);
   useEffect(() => {
     let alive = true;
     setV(undefined);
-    fn().then((x) => alive && setV(x));
+    setErr(null);
+    fn().then(
+      (x) => alive && setV(x),
+      (e) => alive && setErr(e || new Error('load failed')),
+    );
     return () => {
       alive = false;
     };
   }, deps);
+  if (err) throw err;
   return v;
 }
 

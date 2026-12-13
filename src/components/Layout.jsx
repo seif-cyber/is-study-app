@@ -1,5 +1,5 @@
 import { NavLink, useNavigate, useLocation } from 'react-router-dom';
-import { useEffect, useState } from 'react';
+import { Component, Fragment, useEffect, useState } from 'react';
 
 export function Page({ title, subtitle, back = true, children, actions }) {
   const nav = useNavigate();
@@ -104,4 +104,56 @@ export function Tabs({ tabs, value, onChange }) {
 
 export function Loading() {
   return <div className="loading">⏳ جاري التحميل...</div>;
+}
+
+// A lazy page whose file is gone (the app was updated while this copy was open) fails to import: reload once to get
+// the new version. Anything else shows a message and a retry button instead of an endless spinner.
+const isStaleChunk = (e) => /dynamically imported module|Importing a module script failed|Loading chunk|error loading dynamically/i.test(e?.message || '');
+const RELOAD_KEY = 'is-study:reloadedForUpdate';
+
+export class LoadError extends Component {
+  state = { error: null, tries: 0 };
+  static getDerivedStateFromError(error) {
+    return { error };
+  }
+  componentDidCatch(error) {
+    console.error(error);
+    if (isStaleChunk(error) && !sessionStorage.getItem(RELOAD_KEY)) {
+      sessionStorage.setItem(RELOAD_KEY, '1');
+      location.reload();
+    }
+  }
+  componentDidUpdate(prev) {
+    if (prev.resetKey !== this.props.resetKey && this.state.error) this.setState({ error: null });
+  }
+  retry = () => {
+    if (isStaleChunk(this.state.error)) return location.reload();
+    this.setState((s) => ({ error: null, tries: s.tries + 1 }));
+  };
+  render() {
+    const { error, tries } = this.state;
+    if (!error) return <Fragment key={tries}>{this.props.children}</Fragment>;
+    const offline = typeof navigator !== 'undefined' && !navigator.onLine;
+    return (
+      <div className="card load-error">
+        <b>⚠️ المحتوى ماتحمّلش</b>
+        <p className="small muted">{offline ? 'إنت مش متصل بالنت. اتصل وجرب تاني.' : errorText(error)}</p>
+        <button className="btn primary" onClick={this.retry}>
+          🔄 حاول تاني
+        </button>
+      </div>
+    );
+  }
+}
+
+const ERR = {
+  timeout: 'النت بطيء أو مقطوع ومقدرناش نجيب المحتوى.',
+  unavailable: 'مش قادرين نوصل للسيرفر، اتأكد من النت.',
+  'permission-denied': 'مش مسموحلك تفتح المحتوى ده. جرب تسجل خروج وتدخل تاني.',
+  'not-found': 'المحتوى ده مش موجود على السيرفر.',
+};
+function errorText(e) {
+  if (ERR[e?.code]) return ERR[e.code];
+  if (isStaleChunk(e)) return 'فيه نسخة جديدة من الأبلكيشن، دوس حاول تاني.';
+  return 'حصلت مشكلة وإحنا بنحمّل. جرب تاني.';
 }

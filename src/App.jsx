@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect } from 'react';
-import { HashRouter, Routes, Route } from 'react-router-dom';
-import { BottomNav, Loading } from './components/Layout.jsx';
+import { HashRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { BottomNav, Loading, LoadError } from './components/Layout.jsx';
 import Home from './pages/Home.jsx';
 import Course from './pages/Course.jsx';
 import Unit from './pages/Unit.jsx';
@@ -34,11 +34,18 @@ function useTheme() {
   }, [font]);
 }
 
+// a load error on one page clears when the student moves to another
+function Guard({ children }) {
+  const { pathname, search } = useLocation();
+  return <LoadError resetKey={pathname + search}>{children}</LoadError>;
+}
+
 export default function App() {
   useTheme();
   return (
     <AuthGate>
     <HashRouter>
+      <Guard>
       <Suspense fallback={<Loading />}>
         <Routes>
           <Route path="/" element={<Home />} />
@@ -59,6 +66,7 @@ export default function App() {
           <Route path="*" element={<Home />} />
         </Routes>
       </Suspense>
+      </Guard>
       <BottomNav />
     </HashRouter>
     </AuthGate>

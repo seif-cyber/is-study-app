@@ -219,6 +219,10 @@ const MESSAGES = {
   'auth/quota-exceeded': 'اتبعت إيميلات كتير النهارده، جرب بكرة',
   'auth/too-many-requests': 'محاولات كتير، استنى شوية وجرب تاني',
   'auth/network-request-failed': 'مفيش إنترنت',
+  timeout: 'النت بطيء أو مقطوع ومقدرناش نجيب المحتوى',
+  unavailable: 'مش قادرين نوصل للسيرفر، اتأكد من النت',
+  'permission-denied': 'مش مسموحلك تفتح المحتوى ده، جرب تسجل خروج وتدخل تاني',
+  'not-found': 'المحتوى ده مش موجود على السيرفر',
 };
 export const authError = (e) => MESSAGES[e?.code] || e?.message || 'حصل خطأ';
 
@@ -280,18 +284,42 @@ export async function bindDevice() {
 
 // ---------- protected content ----------
 // One document per file in `content` (uploaded by scripts/upload-content.mjs). The local cache is used while its
-// hash matches the build's, so lessons open offline and unchanged files cost no reads.
-export async function readContent(path, hash) {
+// hash matches the build's, so lessons open offline and unchanged files cost no reads. A slow or dead connection
+// (common on phones switching networks) must not leave a lesson loading forever: each server read gets a time
+// limit and one retry, then an older cached copy is used if there is one, else the error reaches the page.
+const SERVER_WAIT = 12000;
+const withTimeout = (p, ms) =>
+  Promise.race([p, new Promise((_, no) => setTimeout(() => no(Object.assign(new Error('timeout'), { code: 'timeout' })), ms))]);
+const loaded = new Map(); // path -> Promise<text>, so pages opened again (and search/glossary) don't re-read
+
+async function fetchContent(path, hash) {
   const ref = doc(db, 'content', path.replace(/^\/content\//, '').replaceAll('/', '__'));
+  let cached = null;
   try {
-    const c = await getDocFromCache(ref);
-    if (c.exists() && c.get('hash') === hash) return c.get('text');
+    const c = await withTimeout(getDocFromCache(ref), 3000);
+    if (c.exists()) cached = c;
   } catch {
     /* not cached yet */
   }
-  const s = await getDoc(ref);
-  if (!s.exists()) throw new Error('content not uploaded: ' + path);
-  return s.get('text');
+  if (cached && cached.get('hash') === hash) return cached.get('text');
+  let err;
+  for (let i = 0; i < 2; i++) {
+    try {
+      const s = await withTimeout(getDoc(ref), SERVER_WAIT);
+      if (!s.exists()) throw Object.assign(new Error('content not uploaded: ' + path), { code: 'not-found' });
+      return s.get('text');
+    } catch (e) {
+      err = e;
+      if (e.code === 'permission-denied' || e.code === 'not-found') break;
+    }
+  }
+  if (cached) return cached.get('text'); // older copy beats nothing
+  throw err;
+}
+
+export function readContent(path, hash) {
+  if (!loaded.has(path)) loaded.set(path, fetchContent(path, hash).catch((e) => (loaded.delete(path), Promise.reject(e))));
+  return loaded.get(path);
 }
 
 // ---------- admin ----------
