@@ -15,7 +15,7 @@
       "n": 1,
       "title": "Ch1: Introduction to Information Storage",
       "titleAr": "مقدمة في تخزين المعلومات",
-      "pdf": "1DpDb752OryZChMfh-WomdVcdFzPwb_rk",
+      "pdf": "1BcKb1y3nK-As3ijgFQXI11eidAopnUe_",
       "mid": true
     },
     {
@@ -24,7 +24,7 @@
       "n": 2,
       "title": "Ch2: Storage Technologies & Data Center Environment",
       "titleAr": "تطور التخزين وبيئة مركز البيانات",
-      "pdf": "10CRwhFBt2NpR2jkme_fTugRRKnK2YHQe",
+      "pdf": "1Sl0yZf-_GW_MviC5Fu6bhvyvRafjZ10l",
       "mid": true
     },
     {
@@ -33,7 +33,7 @@
       "n": 3,
       "title": "Ch3: Data Protection — RAID",
       "titleAr": "حماية البيانات: RAID",
-      "pdf": "1R2znqjWFbCuSJrF1BAQoROf5X-_GPWO4",
+      "pdf": "1ZiTnEFjFWoBrCc86RF17yY4HvfqeQXwP",
       "mid": true
     },
     {
@@ -42,7 +42,7 @@
       "n": 4,
       "title": "Ch4: Intelligent Storage System",
       "titleAr": "نظام التخزين الذكي",
-      "pdf": "1Op1fYc67oIJTccKPfKFffEwv3TSmOVkB",
+      "pdf": "1K6LmZkbgTaOWYtIvfQciOAJdRCxHJH1z",
       "mid": true
     },
     {
@@ -51,7 +51,7 @@
       "n": 5,
       "title": "Ch5: Storage Area Networks (SAN)",
       "titleAr": "شبكات منطقة التخزين",
-      "pdf": "1zQM0m34FVDZM0lWdSTA8ZlKUPerATOox",
+      "pdf": "1p692WEponUvUAQnTOXb9-sztA8KYKfD5",
       "mid": true
     },
     {
@@ -60,7 +60,7 @@
       "n": 6,
       "title": "Ch6: Network-Attached Storage (NAS)",
       "titleAr": "التخزين المتصل بالشبكة",
-      "pdf": "1RW8fgg3mhXvWuw89saHPOrc1CtuI47_u"
+      "pdf": "1PqZ0XRoY1SwV0niCbegzNfcDEZF_me8J"
     },
     {
       "id": "lec07",
@@ -68,7 +68,7 @@
       "n": 7,
       "title": "Ch7: Object-Based & Unified Storage",
       "titleAr": "التخزين الكائني والموحّد",
-      "pdf": "1S08jm9O77uIW41OAkXJQVYhkOeVW0viu"
+      "pdf": "1GzCtbvKMBsUi1f-KqVtcVgSHTgsGx6YB"
     },
     {
       "id": "lec08",
@@ -76,7 +76,7 @@
       "n": 8,
       "title": "Ch8: Introduction to Business Continuity",
       "titleAr": "استمرارية الأعمال",
-      "pdf": "1Ccd__qRCj8Bya0CXhqH6baHDVyQI2TMb"
+      "pdf": "1qOhfNNqpPLsNSQfqItJuc9KoaDh33Fuu"
     },
     {
       "id": "lec09",
@@ -84,7 +84,7 @@
       "n": 9,
       "title": "Ch9: Backup and Recovery",
       "titleAr": "النسخ الاحتياطي والاسترجاع",
-      "pdf": "1i37CPTSz0DxNCIAJRkhCMVxhLsWcB2zG"
+      "pdf": "1HRJAnlE0ane5zedCRQMVZamEQLjDfa9h"
     },
     {
       "id": "lec10",
