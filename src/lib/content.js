@@ -1,11 +1,8 @@
-// Content lives in /content/<term>/<course>/<unit>/ and is bundled at build time.
+// Content lives in /content/<term>/<course>/<unit>/. Course lists are bundled; the lesson files come from
+// '#content-source': bundled in dev / GitHub Pages, or read from Firestore in Firebase builds.
+import { lessonFiles, summaryFiles, quizFiles, cardFiles, essayFiles, glossaryFiles } from '#content-source';
+
 const courseFiles = import.meta.glob('/content/*/*/course.json', { eager: true, import: 'default' });
-const glossaryFiles = import.meta.glob('/content/*/*/*/glossary.json', { eager: true, import: 'default' });
-const lessonFiles = import.meta.glob('/content/*/*/*/lesson.md', { query: '?raw', import: 'default' });
-const summaryFiles = import.meta.glob('/content/*/*/*/summary.md', { query: '?raw', import: 'default' });
-const quizFiles = import.meta.glob('/content/*/*/*/quiz.json', { import: 'default' });
-const cardFiles = import.meta.glob('/content/*/*/*/cards.json', { import: 'default' });
-const essayFiles = import.meta.glob('/content/*/*/*/essay.json', { import: 'default' });
 
 export const TERMS = [{ id: 't1', title: 'الترم الأول', subtitle: 'First Semester 2025/2026' }];
 
@@ -59,9 +56,10 @@ export async function loadQuiz(courseId, unitId) {
   return raw.map((q, i) => ({ ...q, id: `${courseId}/${unitId}/${i}`, course: courseId, unit: unitId, unitTitle: u?.title }));
 }
 
-export function glossary() {
+export async function glossary() {
   const out = [];
-  for (const [path, list] of Object.entries(glossaryFiles)) {
+  const lists = await Promise.all(Object.entries(glossaryFiles).map(async ([path, load]) => [path, await load()]));
+  for (const [path, list] of lists) {
     const [, , , courseId, unitId] = path.split('/');
     for (const g of list) out.push({ ...g, course: courseId, unit: unitId });
   }

@@ -1,10 +1,11 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Page } from '../components/Layout.jsx';
+import { useAsync } from './Unit.jsx';
 import { glossary, courses } from '../lib/content.js';
 
 export default function Glossary() {
-  const all = useMemo(glossary, []);
+  const all = useAsync(glossary, []) || [];
   const [q, setQ] = useState('');
   const [course, setCourse] = useState('');
   const t = q.trim().toLowerCase();

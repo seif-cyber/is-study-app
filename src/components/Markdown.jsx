@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import remarkMath from 'remark-math';
@@ -43,6 +44,28 @@ function Blockquote({ children }) {
   return <blockquote>{children}</blockquote>;
 }
 
+// On phones wide tables keep readable column widths and scroll sideways; a hint shows when they overflow.
+function Table({ children }) {
+  const ref = useRef(null);
+  const [wide, setWide] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    const check = () => setWide(el.scrollWidth > el.clientWidth + 4);
+    check();
+    const ro = new ResizeObserver(check);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  return (
+    <>
+      {wide && <div className="table-hint">↔️ اسحب الجدول يمين وشمال عشان تشوف باقي الأعمدة</div>}
+      <div className="table-wrap" ref={ref}>
+        <table>{children}</table>
+      </div>
+    </>
+  );
+}
+
 export default function Markdown({ children, onHeading, bookmarks = [] }) {
   const base = import.meta.env.BASE_URL;
   const heading = (Tag) =>
@@ -71,11 +94,7 @@ export default function Markdown({ children, onHeading, bookmarks = [] }) {
           h2: heading('h2'),
           h3: heading('h3'),
           blockquote: Blockquote,
-          table: ({ children: c }) => (
-            <div className="table-wrap">
-              <table>{c}</table>
-            </div>
-          ),
+          table: Table,
           img: ({ src, alt }) => (
             <span className="figure">
               <img src={/^https?:/.test(src) ? src : base + src.replace(/^\//, '')} alt={alt} loading="lazy" />

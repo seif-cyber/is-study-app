@@ -6,7 +6,8 @@
     "preview": "vite preview",
     "check": "node scripts/check-content.mjs",
     "build:firebase": "npm run check && vite build --mode firebase",
-    "deploy:firebase": "npm run build:firebase && firebase deploy --only hosting,firestore"
+    "deploy:firebase": "npm run build:firebase && npm run upload:content && firebase deploy --only hosting,firestore",
+    "upload:content": "node scripts/upload-content.mjs"
   },
   "repository": {
     "type": "git",
