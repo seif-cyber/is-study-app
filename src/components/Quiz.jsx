@@ -89,11 +89,16 @@ export default function Quiz({ questions, mode = 'practice', minutes, onFinish, 
   const [done, setDone] = useState(false);
   const [showWhy, setShowWhy] = useState(false);
 
-  useEffect(() => {
+  // A new round (restart, "حل الغلطات بس") resets position and answers before anything renders: resetting in an
+  // effect let one render use the old question number on a shorter list and crash.
+  const [shown, setShown] = useState(qs);
+  if (shown !== qs) {
+    setShown(qs);
     setI(0);
     setAnswers({});
     setDone(false);
-  }, [qs]);
+    return null;
+  }
 
   if (!qs.length) return <p className="muted">مفيش أسئلة هنا لسه.</p>;
 
@@ -154,7 +159,7 @@ export default function Quiz({ questions, mode = 'practice', minutes, onFinish, 
         <div className="row wrap gap">
           <button className="btn" onClick={() => restart(questions)}>🔁 حل تاني</button>
           {wrong.length > 0 && (
-            <button className="btn primary" onClick={() => restart(wrong.map((w) => questions.find((o) => o.id === w.id)))}>
+            <button className="btn primary" onClick={() => restart(wrong.map((w) => questions.find((o) => o.id === w.id)).filter(Boolean))}>
               ❌ حل الغلطات بس ({wrong.length})
             </button>
           )}
