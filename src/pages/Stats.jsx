@@ -3,6 +3,7 @@ import { Page } from '../components/Layout.jsx';
 import { courses, has } from '../lib/content.js';
 import { useStore, update, unitKey } from '../lib/store.js';
 import { pct, daysUntil } from '../lib/util.js';
+import SyncButton from '../components/SyncButton.jsx';
 
 export default function Stats() {
   const s = useStore();
@@ -23,7 +24,8 @@ export default function Stats() {
   );
 
   return (
-    <Page title="📊 مستواي" subtitle="تقدمك ونقط ضعفك" back={false}>
+    <Page title="📊 مستواي" subtitle="تقدمك ونقط ضعفك" back={false} actions={<SyncButton compact />}>
+      <SyncButton />
       <div className="stats-row">
         <div className="stat">
           <b>{answered}</b>

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Page, Loading } from '../components/Layout.jsx';
 import { useAuth, loadCloud } from '../lib/auth.js';
 import { getCourse, getUnit } from '../lib/content.js';
+import { KIND_NAME } from '../lib/device.js';
 
 const when = (ts) => {
   const d = ts?.toDate?.();
@@ -57,7 +58,7 @@ export default function Admin() {
   }, [a.isAdmin]);
 
   const shown = useMemo(
-    () => (users || []).filter((u) => !q || `${u.name} ${u.email}`.toLowerCase().includes(q.toLowerCase())),
+    () => (users || []).filter((u) => !q || `${u.name} ${u.email} ${u.phone || ''}`.toLowerCase().includes(q.toLowerCase())),
     [users, q],
   );
 
@@ -68,6 +69,25 @@ export default function Admin() {
     const m = await loadCloud();
     await m.setAccess(u.uid, !u.access);
     setUsers((l) => l.map((x) => (x.uid === u.uid ? { ...x, access: !u.access } : x)));
+  }
+
+  async function freeDevice(u, kind) {
+    if (!confirm(`فك ${KIND_NAME[kind]} من حساب ${u.name || u.email}؟ هيقدر يسجل جهاز جديد.`)) return;
+    const m = await loadCloud();
+    await m.resetDevice(u.uid, kind);
+    setUsers((l) => l.map((x) => (x.uid === u.uid ? { ...x, devices: { ...x.devices, [kind]: undefined } } : x)));
+  }
+
+  async function remove(u) {
+    const who = u.name || u.email;
+    if (!confirm(`حذف حساب ${who} نهائيًا؟\nهيتمسح تقدمه ونشاطه، ومش هيقدر يدخل تاني بالحساب ده.`)) return;
+    if (prompt(`للتأكيد اكتب "حذف"`) !== 'حذف') return;
+    try {
+      await (await loadCloud()).deleteAccount(u.uid);
+      setUsers((l) => l.filter((x) => x.uid !== u.uid));
+    } catch (e) {
+      alert('❌ ' + e.message);
+    }
   }
 
   const active = (users || []).filter((u) => u.access).length;
@@ -83,7 +103,7 @@ export default function Admin() {
             <div className="stat"><b>{active}</b><small>مفعّل</small></div>
             <div className="stat"><b>{users.length - active}</b><small>مستني تفعيل</small></div>
           </div>
-          <input className="search" placeholder="🔎 دوّر بالاسم أو الإيميل" value={q} onChange={(e) => setQ(e.target.value)} />
+          <input className="search" placeholder="🔎 دوّر بالاسم أو الإيميل أو الرقم" value={q} onChange={(e) => setQ(e.target.value)} />
           <button className="btn small" onClick={load}>🔄 تحديث</button>
           {shown.map((u) => (
             <div key={u.uid} className={`card ${u.access ? '' : 'pending'}`}>
@@ -91,6 +111,13 @@ export default function Admin() {
                 <div style={{ minWidth: 0 }}>
                   <b dir="auto">{u.name || '—'}</b>
                   <div className="small muted" dir="ltr" style={{ overflowWrap: 'anywhere' }}>{u.email}</div>
+                  {u.phone ? (
+                    <a className="small" dir="ltr" href={`https://wa.me/2${u.phone}`} target="_blank" rel="noopener noreferrer">
+                      📞 {u.phone} (واتساب)
+                    </a>
+                  ) : (
+                    <div className="small muted">📞 مفيش رقم</div>
+                  )}
                 </div>
                 <button className={`btn small ${u.access ? 'good' : 'primary'}`} style={{ flex: 'none' }} onClick={() => toggle(u)}>
                   {u.access ? '✅ مفعّل' : 'تفعيل'}
@@ -103,12 +130,33 @@ export default function Admin() {
                 {u.stats && (
                   <>📊 قرا {u.stats.unitsRead}/{u.stats.unitsTotal} · امتحانات {u.stats.quizzesTaken} · متوسط {u.stats.avgBest ?? '—'}% · إجابات {u.stats.answered}<br /></>
                 )}
-                {u.device && <span dir="ltr">📱 {u.device.os} · {u.device.browser} · {u.device.screen} · {u.device.tz}</span>}
+                {u.device && <span dir="ltr">🕘 {u.device.os} · {u.device.browser} · {u.device.screen} · {u.device.tz}</span>}
               </p>
+              <div className="devices">
+                {['mobile', 'pc'].map((kind) => {
+                  const d = u.devices?.[kind];
+                  return (
+                    <div key={kind} className="row between small">
+                      <span>
+                        {KIND_NAME[kind]}:{' '}
+                        {d ? <span dir="ltr">{d.os} · {d.browser} · {when(d.at)}</span> : <span className="muted">لسه مسجلش</span>}
+                      </span>
+                      {d && (
+                        <button className="btn small bad" style={{ flex: 'none' }} onClick={() => freeDevice(u, kind)}>
+                          🔄 فك الجهاز
+                        </button>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
               <button className="link" onClick={() => setOpen(open === u.uid ? null : u.uid)}>
                 {open === u.uid ? 'إخفاء النشاط' : 'عرض النشاط'}
               </button>
               {open === u.uid && <Events uid={u.uid} />}
+              <button className="btn small bad" style={{ marginTop: 8 }} onClick={() => remove(u)}>
+                🗑 حذف الحساب
+              </button>
             </div>
           ))}
         </>

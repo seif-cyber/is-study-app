@@ -13,11 +13,12 @@ import {
 } from 'firebase/auth';
 import {
   initializeFirestore, connectFirestoreEmulator, persistentLocalCache, persistentMultipleTabManager, doc, getDoc, setDoc, updateDoc,
-  addDoc, collection, onSnapshot, serverTimestamp, query, orderBy, limit, getDocs,
+  addDoc, collection, onSnapshot, getDocFromServer, getDocFromCache, deleteField, serverTimestamp, query, orderBy, limit, getDocs, writeBatch,
 } from 'firebase/firestore';
 import { firebaseConfig } from './firebase.js';
 import { getState, replaceAll, resetAll, subscribe, onTrack, update } from './store.js';
 import { courses, has } from './content.js';
+import { deviceId, deviceKind } from './device.js';
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
@@ -30,7 +31,8 @@ if (import.meta.env.VITE_USE_EMULATOR === 'true') {
 }
 
 // ---------- tiny observable auth state ----------
-let authState = { ready: false, user: null, profile: null, isAdmin: false };
+const noSync = { busy: false, at: null, error: null };
+let authState = { ready: false, user: null, profile: null, isAdmin: false, sync: noSync };
 const subs = new Set();
 const setAuth = (patch) => {
   authState = { ...authState, ...patch };
@@ -79,6 +81,7 @@ function summary(s) {
 let stop = [];
 let pushTimer = null;
 let sessionLogged = false;
+let signUpExtra = {}; // name + phone typed in the sign-up form
 
 function cleanup() {
   stop.forEach((f) => f());
@@ -86,7 +89,42 @@ function cleanup() {
   clearTimeout(pushTimer);
 }
 
+const setSync = (patch) => setAuth({ sync: { ...authState.sync, ...patch } });
+
+function applyRemote(user, remote) {
+  const data = JSON.parse(remote.state);
+  replaceAll({ ...data, meta: { ...data.meta, uid: user.uid, updatedAt: remote.updatedAt } }, { silent: true });
+}
+
+// Uploads the local progress + the summary the admin sees. Resolves once the server has it.
+async function pushProgress(user) {
+  const s = getState();
+  const at = s.meta?.updatedAt || Date.now();
+  await Promise.all([
+    setDoc(doc(db, 'users', user.uid, 'private', 'progress'), { state: JSON.stringify(s), updatedAt: at }),
+    updateDoc(doc(db, 'users', user.uid), { lastSeenAt: serverTimestamp(), current: s.last || null, stats: summary(s) }),
+  ]);
+  setSync({ at: Date.now(), error: null });
+}
+
+// An admin deleted this account (deleted/{uid} exists): remove the sign-in itself, which only the
+// signed-in user can do without a server, then sign out. If Firebase wants a fresh login for that, the
+// account simply stays blocked until the next sign-in, which deletes it.
+const NOTICE_DELETED = '🗑 الحساب ده اتحذف. لو ده غلط كلّمنا واتساب.';
+async function removeIfDeleted(user) {
+  const gone = await getDoc(doc(db, 'deleted', user.uid)).catch(() => null);
+  if (!gone?.exists()) return false;
+  cleanup();
+  await user.delete().catch(() => {});
+  await fbSignOut(auth).catch(() => {});
+  resetAll();
+  setAuth({ notice: NOTICE_DELETED });
+  return true;
+}
+
 async function startSession(user) {
+  if (await removeIfDeleted(user)) return;
+  setAuth({ notice: null });
   const uref = doc(db, 'users', user.uid);
   const pref = doc(db, 'users', user.uid, 'private', 'progress');
   const device = deviceInfo();
@@ -96,6 +134,7 @@ async function startSession(user) {
     await setDoc(uref, {
       email: user.email,
       name: user.displayName || '',
+      ...signUpExtra,
       access: false,
       createdAt: serverTimestamp(),
       lastLoginAt: serverTimestamp(),
@@ -112,7 +151,12 @@ async function startSession(user) {
   getDoc(doc(db, 'admins', user.uid)).then((a) => setAuth({ isAdmin: a.exists() })).catch(() => setAuth({ isAdmin: false }));
 
   // live profile (access can be switched on by the admin while the student waits)
-  stop.push(onSnapshot(uref, (d) => setAuth({ profile: d.data() || null, ready: true })));
+  stop.push(
+    onSnapshot(uref, (d) => {
+      setAuth({ profile: d.data() || null, ready: true });
+      if (!d.exists()) removeIfDeleted(user); // deleted by the admin while the app is open
+    }),
+  );
 
   // merge progress: the newer copy wins; another account's local data is never uploaded
   const local = getState();
@@ -120,20 +164,15 @@ async function startSession(user) {
   const remote = remoteSnap.exists() ? remoteSnap.data() : null;
   const sameOwner = !local.meta?.uid || local.meta.uid === user.uid;
   if (remote?.state && (!sameOwner || (remote.updatedAt || 0) > (local.meta?.updatedAt || 0))) {
-    const data = JSON.parse(remote.state);
-    replaceAll({ ...data, meta: { ...data.meta, uid: user.uid, updatedAt: remote.updatedAt } }, { silent: true });
+    applyRemote(user, remote);
   } else if (!sameOwner) {
     resetAll();
   }
   update((s) => (s.meta = { ...s.meta, uid: user.uid }), { silent: true });
 
-  const push = () => {
-    const s = getState();
-    const at = s.meta?.updatedAt || Date.now();
-    setDoc(pref, { state: JSON.stringify(s), updatedAt: at }).catch(() => {});
-    updateDoc(uref, { lastSeenAt: serverTimestamp(), current: s.last || null, stats: summary(s) }).catch(() => {});
-  };
+  const push = () => pushProgress(user).catch(() => {});
   if (!remote || (local.meta?.updatedAt || 0) > (remote.updatedAt || 0)) push();
+  else setSync({ at: remote.updatedAt || null });
   stop.push(
     subscribe(() => {
       clearTimeout(pushTimer);
@@ -157,7 +196,7 @@ onAuthStateChanged(auth, async (user) => {
   cleanup();
   if (!user) {
     sessionLogged = false;
-    setAuth({ ready: true, user: null, profile: null, isAdmin: false });
+    setAuth({ ready: true, user: null, profile: null, isAdmin: false, sync: noSync });
     return;
   }
   setAuth({ user, ready: false });
@@ -185,15 +224,42 @@ export const authError = (e) => MESSAGES[e?.code] || e?.message || 'حصل خط�
 
 export const signIn = (email, password) => signInWithEmailAndPassword(auth, email.trim(), password);
 
-export async function signUp(name, email, password) {
-  const cred = await createUserWithEmailAndPassword(auth, email.trim(), password);
+export async function signUp(name, email, password, phone) {
+  // startSession() may create the profile before this function writes it, so it picks these up too
+  signUpExtra = { name: name.trim(), phone };
+  const cred = await createUserWithEmailAndPassword(auth, email.trim(), password).catch((e) => {
+    signUpExtra = {};
+    throw e;
+  });
   if (name) await updateProfile(cred.user, { displayName: name.trim() });
-  await setDoc(doc(db, 'users', cred.user.uid), { name: name.trim() }, { merge: true }).catch(() => {});
+  await setDoc(doc(db, 'users', cred.user.uid), signUpExtra, { merge: true }).catch(() => {});
   sendEmailVerification(cred.user).catch(() => {});
   return cred;
 }
 
 export const resetPassword = (email) => sendPasswordResetEmail(auth, email.trim());
+
+// "Sync now" button: pull the cloud copy if it is newer, otherwise upload this device's copy.
+export async function syncNow() {
+  const user = auth.currentUser;
+  if (!user || authState.sync.busy) return;
+  if (!navigator.onLine) return setSync({ error: 'مفيش إنترنت' });
+  clearTimeout(pushTimer);
+  setSync({ busy: true, error: null });
+  try {
+    const snap = await getDocFromServer(doc(db, 'users', user.uid, 'private', 'progress'));
+    const remote = snap.exists() ? snap.data() : null;
+    if (remote?.state && (remote.updatedAt || 0) > (getState().meta?.updatedAt || 0)) {
+      applyRemote(user, remote);
+      clearTimeout(pushTimer); // the copy we just pulled is already in the cloud
+      setSync({ at: Date.now() });
+    } else await pushProgress(user);
+    setSync({ busy: false });
+  } catch (e) {
+    console.error(e);
+    setSync({ busy: false, error: authError(e) });
+  }
+}
 
 export async function signOut() {
   clearTimeout(pushTimer);
@@ -202,6 +268,30 @@ export async function signOut() {
   if (u) await setDoc(doc(db, 'users', u.uid, 'private', 'progress'), { state: JSON.stringify(s), updatedAt: s.meta?.updatedAt || Date.now() }).catch(() => {});
   await fbSignOut(auth);
   resetAll(); // don't leave one student's progress on a shared device
+}
+
+// ---------- device lock ----------
+// Claims this device's slot (mobile or pc). The rules only let a student fill an empty slot; an admin frees it.
+export async function bindDevice() {
+  const u = auth.currentUser;
+  const { os, browser } = deviceInfo();
+  await updateDoc(doc(db, 'users', u.uid), { [`devices.${deviceKind()}`]: { id: deviceId(), os, browser, at: serverTimestamp() } });
+}
+
+// ---------- protected content ----------
+// One document per file in `content` (uploaded by scripts/upload-content.mjs). The local cache is used while its
+// hash matches the build's, so lessons open offline and unchanged files cost no reads.
+export async function readContent(path, hash) {
+  const ref = doc(db, 'content', path.replace(/^\/content\//, '').replaceAll('/', '__'));
+  try {
+    const c = await getDocFromCache(ref);
+    if (c.exists() && c.get('hash') === hash) return c.get('text');
+  } catch {
+    /* not cached yet */
+  }
+  const s = await getDoc(ref);
+  if (!s.exists()) throw new Error('content not uploaded: ' + path);
+  return s.get('text');
 }
 
 // ---------- admin ----------
@@ -214,3 +304,15 @@ export async function listEvents(uid, max = 50) {
   return qs.docs.map((d) => ({ id: d.id, ...d.data() }));
 }
 export const setAccess = (uid, access) => updateDoc(doc(db, 'users', uid), { access });
+// Deletes a student: the marker first (so the app can't recreate the profile), then progress, activity and profile.
+export async function deleteAccount(uid) {
+  await setDoc(doc(db, 'deleted', uid), { at: serverTimestamp() });
+  const events = await getDocs(collection(db, 'users', uid, 'events'));
+  const refs = [...events.docs.map((d) => d.ref), doc(db, 'users', uid, 'private', 'progress'), doc(db, 'users', uid)];
+  for (let i = 0; i < refs.length; i += 400) {
+    const batch = writeBatch(db);
+    refs.slice(i, i + 400).forEach((r) => batch.delete(r));
+    await batch.commit();
+  }
+}
+export const resetDevice =(uid, kind) => updateDoc(doc(db, 'users', uid), { [`devices.${kind}`]: deleteField() });

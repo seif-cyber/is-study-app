@@ -9,3 +9,7 @@ dist
 .firebase/
 firebase-debug.log
 firestore-debug.log
+
+# Firebase admin key for npm run upload:content
+serviceAccount.json
+*-firebase-adminsdk-*.json

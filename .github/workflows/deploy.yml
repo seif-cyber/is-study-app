@@ -1,8 +1,8 @@
 name: Deploy to GitHub Pages
 
+# Manual only: this build has no sign-in and bundles all the lessons publicly.
+# The protected app is deployed to Firebase (npm run deploy:firebase).
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:

@@ -361,3 +361,54 @@ body, .topbar, .bottomnav { transition: background-color .3s ease, color .3s eas
 .card.pending { border-inline-start: 4px solid #ca8a04; }
 body:has(.auth-page) .bottomnav { display: none; }
 @media (min-width: 960px) { body:has(.auth-page) { padding-inline-start: 0; } }
+
+/* cloud sync */
+.sync-box { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 8px 0; }
+.bad-text { color: var(--bad); }
+.spin { display: inline-block; animation: spin 1s linear infinite; }
+.icon-btn.spin { animation: none; opacity: 0.6; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.btn.whatsapp { background: #25d366; border-color: #25d366; color: #fff; text-decoration: none; display: flex; align-items: center; justify-content: center; }
+.signature { display: block; text-align: center; margin: 24px 0 8px; font-size: 0.8rem; color: var(--muted); text-decoration: none; }
+.signature b { color: var(--primary); }
+.signature:hover b { text-decoration: underline; }
+.devices { border-top: 1px solid var(--border); margin: 6px 0; padding-top: 6px; display: grid; gap: 6px; }
+
+/* subscribed students: harder to copy the material (see Protect.jsx) */
+body.protect { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+body.protect input, body.protect textarea, body.protect select, body.protect [contenteditable='true'] { -webkit-user-select: text; user-select: text; }
+body.protect img { -webkit-user-drag: none; pointer-events: none; }
+.watermark { position: fixed; inset: 0; z-index: 9999; pointer-events: none; opacity: 0.09; background-repeat: repeat; }
+:root[data-theme='dark'] .watermark { opacity: 0.12; }
+@media print {
+  body.protect #root { display: none !important; }
+  body.protect::after { content: 'الطباعة مش متاحة — IS Study'; display: block; padding: 40px; font-size: 20px; text-align: center; }
+}
+
+/* pricing card on the sign-in page */
+.pricing { text-align: start; }
+.pricing .price { display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-bottom: 6px; }
+.pricing .price b { font-size: 2rem; color: var(--primary); }
+.pricing .price small { font-size: 1rem; }
+.pricing ul { list-style: none; padding: 0; margin: 8px 0; }
+.pricing li { padding: 4px 0; font-size: 0.92rem; }
+.btn.tiktok { background: #000; border-color: #000; color: #fff; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px; }
+:root[data-theme='dark'] .btn.tiktok { border-color: #333; }
+
+/* phones: hide the bottom bar while reading (scrolling down), show it again on scroll up */
+@media (max-width: 959px) {
+  .bottomnav { transition: transform .25s ease, background-color .3s ease; }
+  .bottomnav.hidden { transform: translateY(calc(100% + 2px)); }
+}
+
+/* phones: tables keep readable columns and scroll sideways instead of squeezing every cell */
+.table-hint { font-size: 0.78rem; color: var(--muted); margin: 10px 0 -6px; }
+@media (max-width: 700px) {
+  .table-wrap { -webkit-overflow-scrolling: touch; }
+  .md table { width: max-content; min-width: 100%; font-size: 0.86rem; }
+  .md th, .md td { min-width: 8.5em; max-width: 15em; padding: 7px 9px; line-height: 1.55; }
+  /* first column stays visible while scrolling */
+  .md th:first-child, .md td:first-child { position: sticky; inset-inline-start: 0; z-index: 1; min-width: 7em; max-width: 9em; }
+  .md td:first-child { background: var(--surface); box-shadow: inset -1px 0 0 var(--border); font-weight: 600; }
+  .md tr:nth-child(even) td:first-child { background: var(--surface-2); }
+}

@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Page, Loading } from '../components/Layout.jsx';
+import { Page, Loading, TikTok } from '../components/Layout.jsx';
 import { useAsync } from './Unit.jsx';
 import { allLessons, getCourse, getUnit, courses } from '../lib/content.js';
 import { useStore, update, replaceAll, resetAll, getState } from '../lib/store.js';
 import { firebaseEnabled } from '../lib/firebase.js';
 import { useAuth, loadCloud } from '../lib/auth.js';
+import SyncButton from '../components/SyncButton.jsx';
 
 export default function More() {
   const a = useAuth();
@@ -149,6 +150,7 @@ export function Settings() {
           </button>
         </div>
       </div>
+      <TikTok />
     </Page>
   );
 }
@@ -164,6 +166,7 @@ function Account() {
         <br />
         <span className="muted">☁️ التقدم بيتحفظ على حسابك وبيتزامن على أي جهاز تسجل منه.</span>
       </p>
+      <SyncButton />
       <button className="btn" onClick={() => confirm('تسجيل خروج من الجهاز ده؟') && loadCloud().then((m) => m.signOut())}>
         🚪 تسجيل خروج
       </button>
