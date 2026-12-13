@@ -1,0 +1,13 @@
+[
+  {"front": "Assignment Problem", "back": "توزيع one-to-one للموارد على المهام بأقل تكلفة/وقت أو أكبر ربح"},
+  {"front": "Assignment vs Transportation", "back": "Binary xᵢⱼ ∈ {0,1} ووحدة واحدة لكل عامل/وظيفة · حالة خاصة من النقل"},
+  {"front": "مين نشر Hungarian Method؟", "back": "Harold Kuhn سنة 1955، وطوّرها James Munkres"},
+  {"front": "Unbalanced assignment", "back": "وظايف أكتر ← dummy worker row · عمال أكتر ← dummy job column · تكلفة 0 إلا لو فيه penalty"},
+  {"front": "Step 1 و 2", "back": "Row reduction (اطرح أصغر قيمة في الصف) ← Column reduction (اطرح أصغر قيمة في العمود)"},
+  {"front": "Independent zeros", "back": "أصفار في صفوف وأعمدة مختلفة"},
+  {"front": "Optimality test", "back": "n independent zeros (أو أقل عدد خطوط = n) ← optimal"},
+  {"front": "Matrix adjustment", "back": "اطرح أصغر قيمة مش متغطية منها · ضيفها عند تقاطع خطين · المتغطي بخط واحد زي ما هو"},
+  {"front": "Case study: uncovered minimum", "back": "5 (خطوط: J1, J2, J3 + W4)"},
+  {"front": "Case study: الحل", "back": "W1-J3, W2-J2, W3-J1, W4-J4, W5-J5 ← 126 ساعة"},
+  {"front": "Exam tip", "back": "احسب الإجمالي من المصفوفة الأصلية مش المختزلة"}
+]

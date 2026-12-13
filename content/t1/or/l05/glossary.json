@@ -1,0 +1,13 @@
+[
+  {"en": "Equivalent maximization", "ar": "تعظيم مكافئ", "def": "كتابة مسألة Min كـ Max بنفس الـ feasible region"},
+  {"en": "Reduced cost", "ar": "التكلفة المختزلة", "def": "معامل المتغير في الـ Z-row"},
+  {"en": "Multiple optimum", "ar": "حلول مثلى متعددة", "def": "non-basic بـ reduced cost = 0 في الـ final tableau"},
+  {"en": "Unbounded solution", "ar": "حل غير محدود", "def": "عمود الـ entering كله ≤ 0 فمفيش leaving"},
+  {"en": "Infeasible solution", "ar": "حل غير ممكن", "def": "artificial variable موجب في آخر Phase I"},
+  {"en": "Artificial variable", "ar": "متغير اصطناعي", "def": "متغير مؤقت لقيود ≥ أو = عشان نكوّن basis"},
+  {"en": "Phase I", "ar": "المرحلة الأولى", "def": "تقليل مجموع الـ artificial variables لصفر"},
+  {"en": "Degeneracy", "ar": "الانحلال", "def": "basic variable قيمته صفر"},
+  {"en": "Tie in ratio test", "ar": "تعادل في اختبار النسبة", "def": "ratioين متساويين، غالبًا بيسببوا degeneracy"},
+  {"en": "Redundant constraint", "ar": "قيد زائد", "def": "قيد بيتحول لصف أصفار ومابيضيفش قيد جديد"},
+  {"en": "Identity matrix", "ar": "مصفوفة الوحدة", "def": "أعمدة الـ basic variables في الـ tableau"}
+]

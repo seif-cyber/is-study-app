@@ -1,0 +1,14 @@
+[
+  {"front": "Integer Programming", "back": "LP بشرط إن بعض/كل المتغيرات integer · للكميات اللي مابتتقسمش أو قرارات yes/no"},
+  {"front": "امتى نستخدم IP؟", "back": "Indivisible units · Yes/No decisions · Logical restrictions (If-Then، Either-Or، Mutually exclusive)"},
+  {"front": "Pure vs Mixed vs Binary", "back": "Pure: كلها integer · MILP: بعضها integer وبعضها continuous · Binary: 0 أو 1"},
+  {"front": "B only if A", "back": "x_B ≤ x_A"},
+  {"front": "At most one / Exactly one", "back": "Σ xⱼ ≤ 1 / Σ xⱼ = 1"},
+  {"front": "LP Relaxation", "back": "نشيل شروط الـ integer ونسيب الهدف والقيود · Max: upper bound · Min: lower bound"},
+  {"front": "ليه مانقربش؟", "back": "ممكن يكسر القيود · مفيش ضمان optimality"},
+  {"front": "Branch and Bound", "back": "Branch (x ≤ 2 / x ≥ 3) ← Bound (LP لكل عقدة) ← Prune"},
+  {"front": "Incumbent", "back": "أحسن حل صحيح feasible لقيناه لحد دلوقتي"},
+  {"front": "3 أسباب للـ Prune", "back": "Infeasibility · Integrality · Bound dominance"},
+  {"front": "Cutting plane", "back": "valid inequality بتشيل النقطة الكسرية ومابتشيلش أي حل صحيح"},
+  {"front": "Branch-and-Cut", "back": "Branch and Bound + Cutting Planes مع بعض (الـ solvers الحديثة)"}
+]

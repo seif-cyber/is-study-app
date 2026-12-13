@@ -29,5 +29,14 @@
   {"front": "Medium-term scheduler", "back": "**Swapping**: لما نحتاج نقلل degree of multiprogramming"},
   {"front": "Degree of multiprogramming", "back": "عدد الـ processes في الميموري، والـ **long-term scheduler** هو اللي بيتحكم فيه"},
   {"front": "Independent vs Cooperating", "back": "Independent: لا تأثر ولا تتأثر · Cooperating: تأثر وتتأثر وتشارك بيانات ← **IPC**"},
-  {"front": "نماذج الـ IPC", "back": "**Shared memory** (أسرع) · **Message passing** (message queue في الـ kernel)"}
+  {"front": "نماذج الـ IPC", "back": "**Shared memory** (أسرع) · **Message passing** (message queue في الـ kernel)"},
+  {"front": "I/O-bound vs CPU-bound", "back": "I/O-bound: وقت أكتر في I/O · CPU-bound: وقت أكتر في الحسابات · أحسن أداء = خليط"},
+  {"front": "fork() و exec()", "back": "fork: process جديدة (0 للابن، pid للأب، < 0 error) · exec: يبدّل ذاكرة الـ process ببرنامج جديد"},
+  {"front": "Cascading termination", "back": "لو الأب خلص، بعض الأنظمة بتنهي كل الأبناء"},
+  {"front": "مميزات Cooperating processes", "back": "Information sharing · Computation speed-up · Modularity · Convenience"},
+  {"front": "Bounded buffer: فاضي/مليان", "back": "فاضي: in == out · مليان: (in + 1) % BUFFER_SIZE == out · بيستخدم BUFFER_SIZE − 1"},
+  {"front": "Direct vs Indirect communication", "back": "Direct: send(P)/receive(Q)، link لزوج واحد · Indirect: mailboxes، link لكذا process"},
+  {"front": "Blocking vs Non-blocking", "back": "Blocking = synchronous (يستنى) · Non-blocking = asynchronous (يكمّل / ياخد null)"},
+  {"front": "Buffering", "back": "Zero (rendezvous) · Bounded (يستنى لو مليان) · Unbounded (مابيستناش)"},
+  {"front": "Socket / RPC / RMI", "back": "Socket: IP + port · RPC: stubs + marshalling · RMI: Java method على remote object"}
 ]

@@ -1,0 +1,14 @@
+[
+  {"front": "Graphical vs Simplex", "back": "Graphical: لمتغيرين ولفهم الهندسة · Simplex: خوارزمية جبرية للنماذج الكبيرة"},
+  {"front": "خطوات الحل البياني", "back": "1) ارسم كل قيد كخط 2) حدد الـ feasible region 3) قيّم Z عند الأركان"},
+  {"front": "الـ optimum في LP بيبقى فين؟", "back": "عند corner (extreme) point من الـ feasible region"},
+  {"front": "إزاي تعرف جهة المتباينة؟", "back": "جرّب (0,0): لو حققتها يبقى الجهة اللي فيها الأصل هي الصح"},
+  {"front": "TV example: الحل", "back": "x₁ = 80، x₂ = 120، Z = 123,000"},
+  {"front": "Max 9x₁ + 12x₂: الحل", "back": "(4, 6) ← Z = 108"},
+  {"front": "Min 3x₁ + 6x₂: الحل", "back": "(4, 1) ← Z = 18"},
+  {"front": "Multiple optima", "back": "خط الهدف موازي لحافة binding ← ركنين بنفس Z وكل القطعة optimal"},
+  {"front": "Infeasible", "back": "مفيش نقطة بتحقق كل القيود · المناطق المظللة مش متداخلة"},
+  {"front": "Unbounded", "back": "Z يتحسن للأبد · فيه نقط feasible بس مفيش أحسن قيمة · مش infeasible"},
+  {"front": "Redundant constraint", "back": "لو اتشال الـ feasible region ماتتغيرش (قيد تاني أضيق منه)"},
+  {"front": "Rule of thumb للحالات الخاصة", "back": "اقرا الـ feasible region الأول، وبعدين فسّر الهدف"}
+]

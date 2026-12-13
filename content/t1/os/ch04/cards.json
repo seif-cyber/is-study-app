@@ -19,5 +19,11 @@
   {"front": "Economy", "back": "**أرخص من process creation**، و thread switching أقل overhead من context switching"},
   {"front": "Scalability", "back": "الاستفادة من **multiprocessor architectures**"},
   {"front": "Thread library", "back": "**API** لعمل وإدارة الـ threads"},
-  {"front": "أشهر 3 thread libraries", "back": "**POSIX Pthreads · Windows · Java**"}
+  {"front": "أشهر 3 thread libraries", "back": "**POSIX Pthreads · Windows · Java**"},
+  {"front": "أمثلة Many-to-One / One-to-One", "back": "Many-to-One: Solaris Green Threads، GNU Portable Threads · One-to-One: Windows NT/XP/2000، Linux، Solaris 9+"},
+  {"front": "Threading issues", "back": "fork()/exec() · cancellation · signal handling · thread pools · thread-specific data · scheduler activations"},
+  {"front": "Asynchronous vs Deferred cancellation", "back": "Asynchronous: ينهي فورًا · Deferred: الـ thread بتشيّك دوريًا"},
+  {"front": "Thread pools", "back": "threads جاهزة مستنية شغل · أسرع من إنشاء جديدة · عدد محدود بحجم الـ pool"},
+  {"front": "Scheduler activations", "back": "upcalls من الـ kernel لمكتبة الـ threads عشان عدد الـ kernel threads يفضل مناسب (M:M و Two-level)"},
+  {"front": "Windows XP / Linux / Java threads", "back": "XP: one-to-one (ETHREAD، KTHREAD، TEB) · Linux: tasks بـ clone() · Java: JVM، Thread class أو Runnable"}
 ]

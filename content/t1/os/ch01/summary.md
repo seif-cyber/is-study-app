@@ -1,35 +1,15 @@
-## ⚡ ملخص Ch1: Introduction
+## ⚡ ملخص OS: Chapter 1 — Introduction
 
-**مكونات النظام (4):** Hardware · Operating System · Application Programs · Users (People, machines, other computers)
-
-**تعريف الـ OS:** program that **manages hardware**، و**basis for application programs**، و**intermediary** بين الـ user والـ hardware.
-
-**الأهداف:** easier · convenient · efficient
-
-| View | الفكرة |
-|---|---|
-| **User view** | convenience, ease of use, good performance، ومش فارق معاه resource utilization (إلا في mainframe / minicomputer) |
-| **System view** | **Resource allocator** (efficient & fair) + **Control program** (prevent errors & improper use) |
-
-- **Kernel** = the one program running at all times.
-- **System programs** = associated with OS بس not necessarily part of kernel.
-- **Bootstrap** ← ROM / EEPROM (**firmware**) ← initialize ← load kernel.
-- **Interrupt** ← من hardware (signal عن طريق system bus) أو software (**system call = monitor call**).
-- **Interrupt vector** = جدول عناوين الـ service routines.
-- **Trap / Exception** = software-generated interrupt (error أو user request).
-- **OS is interrupt driven.**
-- **Main memory** = الوحيدة اللي الـ CPU يوصلها **directly**، وهي random access و volatile.
-- **Disk** ← tracks ← sectors. والـ **SSD** أسرع و nonvolatile.
-- **الهرم:** Registers → Cache → Main memory → SSD → HDD → Optical → Tape (فوق = أسرع وأغلى وأصغر و volatile).
-- **Managed by:** registers ← compiler · cache ← hardware · memory/disk ← OS.
-- **DMA** = نقل block مباشرة للميموري من غير CPU (high-speed I/O)، و interrupt واحد لكل block.
-- **Multiprocessor (parallel) مزاياه:** Throughput · Economy of scale · Reliability (graceful degradation / fault tolerance).
-- **Asymmetric** = كل processor مهمة معينة · **Symmetric (SMP)** = كل processor يعمل كل المهام.
-- **Multiprogramming (batch)** = يبدّل لما الـ job يستنى I/O (للكفاءة).
-- **Timesharing (multitasking)** = interactive، response < 1 sec. وفيه process · CPU scheduling · swapping · virtual memory.
-- **Dual-mode:** user (1) / kernel (0) = supervisor = system = privileged. والـ privileged instructions في kernel mode بس.
-- **Protection** = control access · **Security** = defense against attacks (DoS, worms, viruses).
-- **Thin clients** = network computers · **Portals** = web access للسيرفرات الداخلية.
-- **Distributed**: LAN · WAN · MAN · PAN، والأشهر TCP/IP.
-- **Virtualization:** host / guest / **VMM**.
-- **Cloud:** Public · Private · Hybrid. و **SaaS** (word processor) · **PaaS** (database server) · **IaaS** (storage for backup).
+- **OS** = برنامج وسيط بين المستخدم والـ hardware · **الأهداف:** ينفّذ برامج المستخدم ويسهّل حل مشاكله · يخلّي النظام convenient · يستخدم الـ hardware بكفاءة.
+- **تعريفات:** Resource allocator · Control program · **Kernel** = البرنامج الوحيد الشغال طول الوقت.
+- **المكونات:** Hardware ← Operating system ← Application programs ← Users.
+- **Batch:** تجميع jobs متشابهة لتقليل setup time · automatic job sequencing (أول OS بدائي) · **resident monitor**.
+- **Multiprogrammed:** كذا job في الذاكرة والـ CPU multiplexed · محتاج I/O routine + memory management + CPU scheduling + device allocation.
+- **Time-sharing:** تبديل سريع جدًا ← المستخدم يتفاعل · swap in/out · on-line communication.
+- **Desktop:** مستخدم واحد · convenience & responsiveness · Windows/Mac/UNIX/Linux.
+- **Parallel (Multiprocessor):** tightly coupled (memory + clock + bus مشتركين) · مميزات: throughput، economical، reliability (**graceful degradation**، **fail-soft**) · **SMP** (نسخة OS متطابقة لكل معالج) vs **Asymmetric** (master/slave).
+- **Distributed:** loosely coupled (ذاكرة محلية لكل معالج) · resource sharing، speed up (load sharing)، reliability، communications · LAN/WAN · client-server أو P2P.
+- **Clustered:** share storage · high availability · **Asymmetric** (واحد شغال والباقي standby) vs **Symmetric** (الكل شغال).
+- **Real-time:** fixed-time constraints · **Hard** (storage محدود/ROM، ضد time-sharing) vs **Soft** (أولوية لحد ما تخلص، multimedia/VR).
+- **Handheld:** PDAs وموبايلات · limited memory، slow processors، small screens.
+- **Computing environments:** traditional · web-based · **embedded** (real-time OS، مميزات محدودة، UI بسيط أو مفيش).

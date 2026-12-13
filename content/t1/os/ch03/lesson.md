@@ -12,6 +12,7 @@
 5. التبديل بين العمليات (CPU Switch / Context Switch)
 6. جدولة العمليات (Process Scheduling): الـ Queues والـ Schedulers
 7. التواصل بين العمليات (Interprocess Communication: IPC)
+8. من سلايدات الكورس: Process creation (fork/exec) و termination، Cooperating processes و Producer-Consumer، Direct/Indirect و Synchronization و Buffering، و Sockets و RPC و RMI
 
 ---
 
@@ -322,6 +323,176 @@ flowchart LR
 
 ---
 
+## 8. حاجات زيادة في سلايدات الكورس (7th edition)
+
+> [!NOTE]
+> السلايدات اللي في الدرايف الأساسي فيها كمان: **Operations on Processes**، **Cooperating Processes و Producer-Consumer**، تفاصيل **IPC** (direct/indirect، synchronization، buffering)، و **Client-Server Communication**.
+
+### 8.1 تكملة الـ Schedulers و Context Switch
+
+- الـ processes نوعين:
+  - **I/O-bound process:** بتصرف وقت في **الـ I/O أكتر** من الحسابات.
+  - **CPU-bound process:** بتصرف وقت في **الحسابات أكتر**.
+- **أحسن أداء** للنظام بيبقى لما يكون فيه **خليط (combination)** من CPU-bound و I/O-bound processes.
+- **Context switch:** حفظ حالة القديمة (**state save**) وتحميل حالة الجديدة (**state restore**).
+  - وقته **overhead**: النظام **مابيعملش شغل مفيد** وهو بيبدّل.
+  - وقته **بيعتمد جدًا على دعم الـ hardware** (سرعة الذاكرة، وعدد الـ registers اللي لازم تتنسخ).
+
+### 8.2 إنشاء العمليات — Process Creation
+
+- **Parent process** بيعمل **children processes**، وهم بيعملوا processes تانية ← بيتكوّن **tree of processes** (زي شجرة العمليات في Solaris).
+
+| الجانب | الاحتمالات |
+|---|---|
+| **Resource sharing** | الأب والأبناء **بيشاركوا كل الموارد** · الأبناء **بيشاركوا جزء** من موارد الأب · **مفيش مشاركة** |
+| **Execution** | الأب والأبناء **بيشتغلوا مع بعض (concurrently)** · الأب **يستنى** لحد ما الأبناء يخلصوا |
+| **Address space** | الابن **نسخة من الأب** (نفس البرنامج والبيانات) · الابن **بيتحمّل فيه برنامج جديد** |
+
+**أمثلة UNIX:**
+- **`fork()`** ← بيعمل **process جديدة**.
+- **`exec()`** ← بيتستخدم **بعد fork** عشان **يستبدل ذاكرة الـ process ببرنامج جديد**.
+
+```c
+int main() {
+    pid_t pid;
+    pid = fork();                 /* fork another process */
+    if (pid < 0) {                /* error occurred */
+        fprintf(stderr, "Fork Failed");
+        exit(-1);
+    } else if (pid == 0) {        /* child process */
+        execlp("/bin/ls", "ls", NULL);
+    } else {                      /* parent process */
+        wait(NULL);               /* parent waits for the child */
+        printf("Child Complete");
+        exit(0);
+    }
+}
+```
+
+> [!TIP]
+> **قيمة `fork()` بتقولك إنت مين:** **< 0** ← error · **= 0** ← إنت **الابن** · **> 0** ← إنت **الأب** (والقيمة = pid الابن).
+
+### 8.3 إنهاء العمليات — Process Termination
+
+- الـ process بتنفّذ **آخر statement** وتطلب من الـ OS يمسحها (**exit**):
+  - البيانات بتطلع من الابن للأب (**via wait**).
+  - الـ OS **بيرجّع (deallocate)** موارد الـ process.
+- الأب ممكن **ينهي** الأبناء (**abort**) لو:
+  - الابن **عدّى الموارد المسموحة**.
+  - المهمة اللي اتدّت للابن **ماعادتش مطلوبة**.
+  - **الأب نفسه خارج**: بعض الأنظمة مابتسمحش للابن يكمّل لو أبوه خلص ← **كل الأبناء بيتقفلوا** = **cascading termination**.
+
+### 8.4 Cooperating Processes
+
+- **Independent process:** **مابتأثرش ولا بتتأثر** بتنفيذ process تانية.
+- **Cooperating process:** **بتأثر أو بتتأثر**.
+- **مميزات التعاون:**
+  1. **Information sharing**
+  2. **Computation speed-up**
+  3. **Modularity**
+  4. **Convenience**
+
+### 8.5 Producer-Consumer Problem
+
+- **نموذج للـ cooperating processes:** **producer** بينتج معلومات و **consumer** بيستهلكها.
+  - **Unbounded buffer:** **مفيش حد عملي** لحجم الـ buffer.
+  - **Bounded buffer:** حجم الـ buffer **ثابت**.
+- **in** = أول مكان **فاضي** · **out** = أول مكان **مليان**.
+- الـ buffer **فاضي** لما **in == out** · **مليان** لما **((in + 1) % BUFFER_SIZE) == out**.
+
+**Bounded buffer — Shared-memory solution:**
+```c
+#define BUFFER_SIZE 10
+typedef struct { . . . } item;
+item buffer[BUFFER_SIZE];
+int in = 0;
+int out = 0;
+
+/* Producer: insert() */
+while (true) {
+    /* produce an item */
+    while (((in + 1) % BUFFER_SIZE) == out)
+        ;  /* do nothing -- no free buffers */
+    buffer[in] = item;
+    in = (in + 1) % BUFFER_SIZE;
+}
+
+/* Consumer: remove() */
+while (true) {
+    while (in == out)
+        ;  /* do nothing -- nothing to consume */
+    item = buffer[out];
+    out = (out + 1) % BUFFER_SIZE;
+    return item;
+}
+```
+
+> [!IMPORTANT]
+> الحل **صحيح**، بس يقدر يستخدم **BUFFER_SIZE − 1 عنصر بس** (مكان واحد بيفضل فاضي عشان نفرّق بين "فاضي" و "مليان").
+
+### 8.6 تفاصيل IPC — Message System
+
+- **IPC** = ميكانيزم للـ processes **تتواصل وتعمل synchronization** لأفعالها.
+- **Message system:** الـ processes بتتواصل **من غير shared variables**.
+- عمليتين: **send(message)** (الحجم ثابت أو متغير) و **receive(message)**.
+- لو P و Q عايزين يتواصلوا: **يعملوا communication link** ← **يتبادلوا الرسايل** بـ send/receive.
+- الـ link ممكن يكون **physical** (shared memory، hardware bus) أو **logical**.
+
+**أسئلة التنفيذ (Implementation questions):** الـ links بتتعمل إزاي؟ ينفع link يرتبط بأكتر من processين؟ كام link بين كل اتنين؟ سعة الـ link قد إيه؟ حجم الرسالة ثابت ولا متغير؟ الـ link **unidirectional** ولا **bi-directional**؟
+
+### 8.7 Direct vs Indirect Communication
+
+| | **Direct** | **Indirect** |
+|---|---|---|
+| التسمية | الـ processes **بتسمّي بعض صراحة**: `send(P, msg)` · `receive(Q, msg)` | الرسايل بتروح وتيجي من **mailboxes (ports)**: `send(A, msg)` · `receive(A, msg)` |
+| إنشاء الـ link | **أوتوماتيك** | بس لو الـ processes **بيشاركوا mailbox** |
+| عدد الـ processes على الـ link | **زوج واحد بالظبط** | **ممكن كتير** |
+| عدد الـ links بين كل زوج | **link واحد بالظبط** | **ممكن كذا link** |
+| الاتجاه | ممكن unidirectional بس **غالبًا bi-directional** | unidirectional أو bi-directional |
+
+- كل mailbox ليه **unique id**.
+- **عمليات الـ indirect:** create mailbox · send/receive through mailbox · destroy mailbox.
+
+**مشكلة Mailbox sharing:** P1 و P2 و P3 بيشاركوا mailbox A؛ P1 بيبعت، و P2 و P3 بيستقبلوا ← **مين ياخد الرسالة؟**
+**الحلول:**
+1. نسمح للـ link يرتبط **بـ processين بس على الأكتر**.
+2. نسمح **لـ process واحدة بس في المرة** تنفّذ receive.
+3. النظام **يختار المستقبل عشوائيًا** ويبلّغ المرسل مين استلم.
+
+### 8.8 Synchronization
+
+| **Blocking = synchronous** | **Non-blocking = asynchronous** |
+|---|---|
+| **Blocking send:** المرسل **يستنى** لحد ما الرسالة تتستلم | **Non-blocking send:** المرسل يبعت **ويكمّل** |
+| **Blocking receive:** المستقبل **يستنى** لحد ما رسالة تبقى متاحة | **Non-blocking receive:** المستقبل ياخد **رسالة صحيحة أو null** |
+
+### 8.9 Buffering
+
+طابور رسايل مربوط بالـ link، بيتنفذ بـ **3 طرق**:
+
+| النوع | السعة | المرسل |
+|---|---|---|
+| **Zero capacity** | 0 رسايل | **لازم يستنى المستقبل (rendezvous)** |
+| **Bounded capacity** | n رسالة | **يستنى لو الـ link مليان** |
+| **Unbounded capacity** | لا نهائي | **مابيستناش أبدًا** |
+
+### 8.10 Client-Server Communication
+
+1. **Sockets**
+   - الـ socket = **endpoint للاتصال**.
+   - **IP address + port** مع بعض: الـ socket **161.25.19.8:1625** يعني **port 1625** على الـ host **161.25.19.8**.
+   - الاتصال بيكون **بين زوج sockets**.
+2. **Remote Procedure Calls (RPC)**
+   - بيعمل **abstraction لنداء الـ procedures** بين processes على أجهزة في شبكة.
+   - **Stubs:** proxy على ناحية الـ client للـ procedure الحقيقية على الـ server.
+   - الـ **client stub** بيلاقي الـ server ويعمل **marshalling** للبارامترات (يحزمها).
+   - الـ **server stub** بيستقبل الرسالة، **يفك** البارامترات، وينفّذ الـ procedure على الـ server.
+3. **Remote Method Invocation (RMI)**
+   - ميكانيزم **Java** شبه الـ RPC.
+   - بيسمح لبرنامج Java على جهاز **ينادي method على remote object** على جهاز تاني.
+
+---
+
 ## ✅ خلاصة المحاضرة في 10 نقط
 
 1. **Program = passive** (executable file على الديسك) · **Process = active** (اتحمّل في الميموري).
@@ -334,3 +505,4 @@ flowchart LR
 8. الطوابير: **Job queue** (الكل) · **Ready queue** (في الميموري وجاهزة) · **Device queues** (مستنية I/O).
 9. **Short-term (CPU)** سريع (ms) · **Long-term (job)** بطيء ويتحكم في degree of multiprogramming · **Medium-term** = swapping.
 10. **Independent** vs **Cooperating**، والـ IPC بنموذجين: **Shared memory** و **Message passing**.
+11. **fork()** بيعمل process و **exec()** بيبدّل برنامجها · **cascading termination** · مميزات التعاون: information sharing، speed-up، modularity، convenience · الـ bounded buffer بيستخدم **BUFFER_SIZE − 1** · **Direct** (link لزوج واحد) vs **Indirect** (mailboxes) · **Blocking = synchronous** · Buffering: zero/bounded/unbounded · Client-server: **sockets** (IP:port)، **RPC** (stubs + marshalling)، **RMI** (Java).

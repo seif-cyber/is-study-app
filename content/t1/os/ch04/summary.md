@@ -22,3 +22,4 @@
 - **Scalability**: يستفيد من multiprocessor
 
 **Thread libraries:** API لعمل وإدارة الـ threads ← **POSIX Pthreads · Windows · Java**
+- **من سلايدات الكورس:** أمثلة النماذج (Many-to-One: Solaris Green Threads · One-to-One: Windows/Linux/Solaris 9+ · M:M: Solaris < 9 · Two-level: IRIX، HP-UX) · **Threading issues:** fork/exec، cancellation (asynchronous/deferred)، signals، **thread pools**، thread-specific data، **scheduler activations (upcalls)** · **Pthreads = IEEE 1003.1c** · **Windows XP** one-to-one (ETHREAD، KTHREAD، TEB) · **Linux** tasks بـ `clone()` · **Java** Thread class أو Runnable.

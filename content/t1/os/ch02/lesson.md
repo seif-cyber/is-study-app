@@ -12,6 +12,7 @@
 5. برامج النظام (System Programs)
 6. تصميم وتنفيذ الـ OS (Design and Implementation)
 7. هيكل الـ OS (Structure): Simple و UNIX و Layered و Microkernel
+8. من سلايدات الكورس: ReadFile و Parameter passing و Policy/Mechanism و Modules و Virtual Machines و SYSGEN و System Boot
 
 ---
 
@@ -375,6 +376,117 @@ flowchart TB
 
 ---
 
+## 8. حاجات زيادة في سلايدات الكورس (7th edition)
+
+> [!NOTE]
+> السلايدات اللي في الدرايف الأساسي فيها مواضيع زيادة عن اللي فوق. دي شرحها.
+
+### 8.1 مثال Standard API في Win32: `ReadFile()`
+
+الدالة `ReadFile()` في الـ **Win32 API** بتقرا من ملف، وبتاخد البارامترات دي:
+
+| Parameter | المعنى |
+|---|---|
+| `HANDLE file` | الملف اللي هيتقري |
+| `LPVOID buffer` | الـ buffer اللي البيانات هتتقري فيه وتتكتب منه |
+| `DWORD bytesToRead` | عدد البايتات المطلوب قرايتها في الـ buffer |
+| `LPDWORD bytesRead` | عدد البايتات اللي اتقرت فعلًا في آخر قراية |
+| `LPOVERLAPPED ovl` | هل بنستخدم **overlapped I/O** ولا لأ |
+
+> **ليه نستخدم API بدل الـ system call مباشرة؟** لأن الـ **APIs portable** (البرنامج يشتغل على أي نظام بيدعم نفس الـ API)، والـ **system calls أكتر تفصيلًا وأصعب** في الاستخدام. والتفاصيل بيديرها الـ **run-time support library** (مجموعة دوال جوه المكتبات اللي مع الـ compiler).
+
+### 8.2 تمرير البارامترات للـ System Call — Parameter Passing
+
+ساعات محتاجين معلومات أكتر من **رقم الـ system call** بس، والنوع والكمية بيختلفوا حسب الـ OS والـ call. فيه **3 طرق عامة**:
+
+| الطريقة | الفكرة | ملاحظة |
+|---|---|---|
+| **Registers** | نحط البارامترات في **الـ registers** | **الأبسط**، بس ممكن البارامترات تبقى **أكتر من الـ registers** |
+| **Block / Table in memory** | نحط البارامترات في **block في الذاكرة** ونبعت **عنوانه** في register | الطريقة دي بتاخدها **Linux و Solaris** |
+| **Stack** | البرنامج **يعمل push** للبارامترات على الـ stack والـ OS **يعمل pop** | |
+
+> [!IMPORTANT]
+> طريقتين **الـ block والـ stack** **مابيحددوش عدد أو طول** البارامترات اللي بتتبعت.
+
+**Parameter passing via table:** البرنامج بيحط البارامترات في table في الذاكرة (عند العنوان X)، ويحمّل **X في register** وينادي system call 13 مثلًا، والـ OS يستخدم العنوان ده يوصل للبارامترات.
+
+### 8.3 أنواع الـ System Calls في سلايدات الكورس
+
+السلايدات بتذكر **5 أنواع**: **Process control · File management · Device management · Information maintenance · Communications** (الـ **Protection** بيتذكر كنوع سادس في الطبعات الأحدث).
+
+- **MS-DOS execution:** (a) عند الـ startup: الـ command interpreter فوق الـ kernel · (b) وقت تشغيل برنامج: البرنامج ياخد مكان أغلب الذاكرة، ومفيش غير برنامج واحد شغال (**single-tasking**).
+- **FreeBSD running multiple programs:** كذا process شغالين مع بعض فوق الـ kernel مع الـ interpreter (**multitasking**).
+
+### 8.4 System Programs — تفاصيل زيادة
+
+- **أغلب المستخدمين بيشوفوا الـ OS من خلال الـ system programs**، مش الـ system calls نفسها.
+- **Status information:** بعضها بيسأل النظام عن date و time والذاكرة والمساحة المتاحة وعدد المستخدمين، وبعضها بيدّي معلومات أداء و logging و debugging تفصيلية. وبعض الأنظمة فيها **registry** لتخزين واسترجاع إعدادات الـ configuration.
+- **Program loading and execution:** absolute loaders، relocatable loaders، linkage editors، overlay-loaders، و debugging systems.
+- **Solaris 10 dtrace:** أداة بتتابع الـ system call وهو ماشي من الـ user mode للـ kernel mode (مثال على أداة debugging).
+
+### 8.5 Policy vs Mechanism
+
+> مبدأ مهم في التصميم: **افصل الـ Policy عن الـ Mechanism**.
+
+| **Policy** | **Mechanism** |
+|---|---|
+| **What will be done?** هيتعمل إيه؟ | **How to do it?** هيتعمل إزاي؟ |
+| مثال: أنهي process تاخد الـ CPU الأول؟ | مثال: الـ timer اللي بيحمي الـ CPU |
+
+- **الفصل بينهم** بيدّي **أقصى مرونة (maximum flexibility)** لو قرارات الـ policy اتغيرت بعدين.
+
+### 8.6 Modules
+
+- **أغلب الأنظمة الحديثة** بتطبّق **kernel modules**:
+  - بتستخدم **object-oriented approach**.
+  - **كل core component منفصل**.
+  - كل واحد **بيكلم التاني عن طريق interfaces معروفة**.
+  - كل module **بيتحمّل جوه الـ kernel عند الحاجة (loadable as needed)**.
+- **عمومًا شبه الـ layers بس أكتر مرونة** (أي module يقدر يكلم أي module).
+- **مثال: Solaris modular approach:** core kernel في النص وحواليه modules: scheduling classes، file systems، loadable system calls، executable formats، STREAMS modules، miscellaneous modules، device and bus drivers.
+- **Mac OS X structure:** هيكل **hybrid**: Mach microkernel + أجزاء من BSD.
+
+### 8.7 Virtual Machines
+
+- الـ **virtual machine** بتاخد الـ **layered approach لآخره**: بتعامل الـ **hardware و kernel الـ OS** كأنهم **hardware**.
+- **الفكرة الأساسية:** نعمل **abstraction لـ hardware كمبيوتر واحد** ونحوّله لـ **كذا بيئة تنفيذ (execution environments)** مختلفة.
+- الـ VM بتدّي **interface مطابق** للـ **bare hardware** اللي تحتها.
+- الـ OS بيعمل **وهم (illusion)** إن فيه كذا process، **كل واحدة على معالج خاص بيها** و **ذاكرة (virtual) خاصة بيها**.
+
+**موارد الكمبيوتر الحقيقي بتتشارك عشان نعمل الـ VMs:**
+- **CPU scheduling** بيخلّي كل مستخدم **يحس إن ليه معالج خاص**.
+- **Spooling و file system** بيوفروا **virtual card readers** و **virtual line printers**.
+- **terminal الـ time-sharing العادي** بيشتغل كـ **console** لمشغّل الـ VM.
+
+| (a) **Nonvirtual machine** | (b) **Virtual machine** |
+|---|---|
+| processes ← kernel ← hardware | كل VM ليها processes + kernel خاص ← **virtual-machine implementation** ← hardware |
+
+**مميزات وعيوب الـ VM:**
+- ✅ **حماية كاملة لموارد النظام**: كل VM **معزولة (isolated)** عن الباقي.
+- ❌ العزل ده **مايسمحش بمشاركة مباشرة للموارد**.
+- ✅ **وسيلة مثالية لأبحاث وتطوير الـ OS**: التطوير بيحصل على VM بدل الجهاز الحقيقي، فـ **مابيعطلش التشغيل العادي**.
+- ❌ **صعبة التنفيذ** بسبب المجهود المطلوب لعمل **نسخة مطابقة بالظبط** للجهاز.
+
+**أمثلة:**
+- **VMware:** بيشتغل **كـ application على host OS** (مثلًا Linux)، وفوقه guest OSes (Windows، FreeBSD…) كل واحد في virtual CPU/memory/devices.
+- **Java Virtual Machine (JVM):** الـ Java program بيتحول لـ **.class files** (bytecode) و الـ **class loader** بيحمّلها و الـ **Java interpreter** بينفّذها فوق الـ host system.
+
+### 8.8 Operating System Generation و System Boot
+
+- الـ OS بيتصمم يشتغل على **أي جهاز من فئة أجهزة**؛ فلازم **يتظبط (configured)** لكل جهاز بعينه.
+- برنامج **SYSGEN** بيجمع معلومات عن **الـ configuration المحددة لـ hardware الجهاز**.
+- **Booting:** تشغيل الكمبيوتر بـ **تحميل الـ kernel**.
+- **Bootstrap program:** كود متخزن في **ROM** بيقدر **يلاقي الـ kernel، يحمّله في الذاكرة، ويبدأ تنفيذه**.
+
+**System Boot:**
+- الـ OS لازم يبقى **متاح للـ hardware** عشان الـ hardware يقدر يشغّله.
+- **Bootstrap loader** (كود صغير) ← يلاقي الـ kernel ← يحمّله ← يشغّله.
+- ساعات العملية على **خطوتين**: bootstrap loader بسيط يجيب **boot program أعقد من الـ disk**، وده اللي يحمّل الـ kernel.
+- لما الجهاز يشتغل، التنفيذ بيبدأ من **مكان ثابت في الذاكرة**، والـ **Firmware** (كل أشكال الـ ROM زي **EPROM**) بيشيل كود الإقلاع الأولي.
+
+---
+
 ## ✅ خلاصة المحاضرة في 10 نقط
 
 1. الـ OS بيوفر **environment for execution of programs** وبيقدّم services.
@@ -387,3 +499,4 @@ flowchart TB
 8. `printf()` library call بتنادي الـ system call `write()`.
 9. **User goals**: convenient, easy to learn, reliable, safe, fast. و **System goals**: easy to design/implement/maintain, flexible, reliable, error-free, efficient.
 10. الهياكل: **Simple (MS-DOS)** · **UNIX (monolithic)** · **Layered** (layer 0 = hardware، layer N = UI) · **Microkernel (Mach)** ينقل الخدمات لـ user space.
+11. **Parameter passing:** registers · block/table (Linux, Solaris) · stack. **Policy = what** و **Mechanism = how**. **Modules** أمرن من الـ layers. **VM** = abstraction للـ hardware لكذا بيئة، عزل كامل. **Bootstrap** في ROM بيحمّل الـ kernel.

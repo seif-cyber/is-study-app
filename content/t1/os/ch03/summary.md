@@ -46,3 +46,4 @@
 
 - **Independent** (لا تأثر ولا تتأثر) vs **Cooperating** (تأثر وتتأثر وتشارك بيانات ← محتاجة **IPC**).
 - **IPC models:** Shared memory (أسرع) · Message passing (عن طريق message queue في الـ kernel).
+- **من سلايدات الكورس:** I/O-bound vs CPU-bound (أحسن أداء = خليط) · context switch overhead بيعتمد على الـ hardware · **fork()/exec()** و tree of processes · **exit/abort** و **cascading termination** · مميزات التعاون (sharing، speed-up، modularity، convenience) · **bounded buffer** بيستخدم BUFFER_SIZE − 1 · **Direct** vs **Indirect (mailboxes)** · **Blocking = synchronous** · Buffering zero/bounded/unbounded · **Sockets** (IP:port)، **RPC** (stubs، marshalling)، **RMI** (Java).

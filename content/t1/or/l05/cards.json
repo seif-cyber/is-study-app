@@ -1,0 +1,13 @@
+[
+  {"front": "إزاي نحل Min بالـ Simplex؟", "back": "نكتبها Max مكافئة (Min Z = Max −Z) ونطبّق نفس القواعد · الـ feasible region مابتتغيرش"},
+  {"front": "Min Z = 32 − 4x₁ − 3x₂ ← Max إيه؟", "back": "Max W = 4x₁ + 3x₂ وفي الآخر Z = 32 − W"},
+  {"front": "Example 1 الحل", "back": "x₁ = 2، x₂ = 4، W = 20، Z = 12"},
+  {"front": "Example 2 الحل", "back": "Min Z = 50 − 6x₁ − 4x₂ ← x₁ = 4، x₂ = 4، W = 40، Z = 10"},
+  {"front": "علامة Multiple optimum", "back": "final tableau optimal و non-basic variable معامله 0 في الـ Z-row"},
+  {"front": "علامة Unbounded", "back": "فيه entering بس كل عناصر عموده ≤ 0 ← مفيش ratio ولا leaving"},
+  {"front": "علامة Infeasible", "back": "Phase I (أو Big-M) بتخلص و artificial variable لسه موجب (W > 0)"},
+  {"front": "علامة Degeneracy", "back": "basic variable = 0 (RHS = 0) · ratio = 0 أو تعادل · ممكن Z مايتحسنش"},
+  {"front": "علامة Redundancy", "back": "القيد بيتحول لصف أصفار 0 = 0 بعد الحذف"},
+  {"front": "Degeneracy = infeasible؟", "back": "لأ، مش معناها تلقائيًا infeasible ولا unbounded"},
+  {"front": "Redundancy بتخص إيه؟", "back": "القيد، مش دالة الهدف"}
+]

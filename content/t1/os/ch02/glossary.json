@@ -19,5 +19,13 @@
   {"en": "Monolithic Kernel", "ar": "نواة متجانسة", "def": "kernel فيه كل الوظايف في مستوى واحد زي UNIX"},
   {"en": "Layered Approach", "ar": "الهيكل الطبقي", "def": "الـ OS متقسم طبقات، layer 0 = hardware"},
   {"en": "Microkernel", "ar": "النواة المصغّرة", "def": "kernel صغير والخدمات في user space، زي Mach"},
-  {"en": "Darwin", "ar": "داروين", "def": "kernel بتاع Mac OS X، مبني جزئيًا على Mach"}
+  {"en": "Darwin", "ar": "داروين", "def": "kernel بتاع Mac OS X، مبني جزئيًا على Mach"},
+  {"en": "Parameter passing", "ar": "تمرير البارامترات", "def": "طرق إرسال بيانات الـ system call: registers أو block أو stack"},
+  {"en": "Policy", "ar": "السياسة", "def": "إيه اللي هيتعمل"},
+  {"en": "Mechanism", "ar": "الآلية", "def": "إزاي هيتعمل"},
+  {"en": "Loadable kernel module", "ar": "وحدة نواة قابلة للتحميل", "def": "مكوّن منفصل بيتحمّل في الـ kernel عند الحاجة"},
+  {"en": "Virtual machine", "ar": "آلة افتراضية", "def": "بيئة تنفيذ معزولة بتقدم interface مطابق للـ hardware"},
+  {"en": "SYSGEN", "ar": "توليد النظام", "def": "ضبط الـ OS لـ hardware جهاز معين"},
+  {"en": "Bootstrap loader", "ar": "محمّل الإقلاع", "def": "كود في ROM بيحمّل الـ kernel ويشغّله"},
+  {"en": "Firmware", "ar": "البرامج الثابتة", "def": "كود في ROM/EPROM بيشيل كود الإقلاع الأولي"}
 ]

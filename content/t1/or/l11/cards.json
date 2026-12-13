@@ -1,0 +1,14 @@
+[
+  {"front": "Dynamic Programming", "back": "تقسيم القرار لـ subproblems مترابطة واستخدام قيمها المثلى لبناء optimal policy"},
+  {"front": "خطوات الـ DP الثلاثة", "back": "Decompose (stages & states) ← Recur (Bellman) ← Reuse (memoization/tabulation)"},
+  {"front": "DP Model vs Computation", "back": "Model: نعرّف المسألة (what) · Computation: نحلها (how) · Model first"},
+  {"front": "امتى DP مناسب؟", "back": "Sequential stages · Well-defined state · Optimal substructure · Overlapping subproblems"},
+  {"front": "المكونات الستة", "back": "Stage · State · Decision · Transition · Immediate reward/cost · Boundary condition"},
+  {"front": "Knapsack كـ DP", "back": "Stage = item · State = remaining capacity · Decision = take/leave · Boundary = 0 لما العناصر تخلص"},
+  {"front": "Backward vs Forward", "back": "Backward: End → Start (من الشروط النهائية) · Forward: Start → End · ده اتجاه التقييم"},
+  {"front": "Tabulation vs Memoization", "back": "Tabulation: bottom-up، fixed order، جدول · Memoization: top-down، on demand، cache · ده استراتيجية تخزين"},
+  {"front": "Shortest path A→F", "back": "A → B → D → F بتكلفة 9 (forward G(F) = 9 = backward V(A))"},
+  {"front": "Bellman للـ shortest path", "back": "V(i) = minⱼ {cᵢⱼ + V(j)} · V(destination) = 0"},
+  {"front": "تحديات الـ DP", "back": "State-space explosion · state design صعب · حسابات/ذاكرة عالية · approximations"},
+  {"front": "LP by DP", "back": "LP يعرّف المسألة، DP طريقة لحلها · 10 ساعات بعوائد 5 و 3 ← x₁ = 10، Z = 50 · مش بديل عام للـ Simplex"}
+]

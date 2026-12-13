@@ -31,5 +31,12 @@
   {"front": "UNIX kernel", "back": "Everything **below the system-call interface** and **above the hardware** (monolithic)"},
   {"front": "Layered approach", "back": "**Layer 0 = hardware** · **Layer N = user interface**"},
   {"front": "Microkernel", "back": "Moves as much from the kernel into **user space**، ومثاله **Mach**، والتواصل **messages**"},
-  {"front": "Mac OS X kernel", "back": "**Darwin**: partly based on **Mach**"}
+  {"front": "Mac OS X kernel", "back": "**Darwin**: partly based on **Mach**"},
+  {"front": "Parameter passing للـ system calls", "back": "Registers (الأبسط) · Block/table في الذاكرة وعنوانه في register (Linux، Solaris) · Stack (push/pop) · الـ block والـ stack مالهمش حد"},
+  {"front": "Policy vs Mechanism", "back": "Policy: What will be done? · Mechanism: How to do it? · فصلهم = أقصى مرونة"},
+  {"front": "Kernel modules", "back": "object-oriented · كل core component منفصل · interfaces معروفة · loadable as needed · أمرن من الـ layers"},
+  {"front": "Virtual Machine", "back": "abstraction لـ hardware كمبيوتر واحد لكذا execution environment · interface مطابق للـ bare hardware"},
+  {"front": "مميزات وعيوب الـ VM", "back": "✅ عزل وحماية كاملة · ✅ مثالية لأبحاث الـ OS · ❌ مفيش مشاركة مباشرة · ❌ صعبة التنفيذ"},
+  {"front": "SYSGEN", "back": "برنامج بيجمع معلومات الـ hardware configuration عشان يظبط الـ OS للجهاز"},
+  {"front": "Bootstrap program", "back": "كود في ROM/firmware بيلاقي الـ kernel ويحمّله ويشغّله"}
 ]

@@ -1,0 +1,14 @@
+[
+  {"front": "مكونات أي LP model", "back": "Decision variables · Linear constraints · Linear objective function"},
+  {"front": "LP بتعمل إيه في جملة؟", "back": "طريقة رياضية لتوزيع الموارد النادرة عشان نحقق هدف"},
+  {"front": "الشكل العام للقيد", "back": "aᵢ₁x₁ + aᵢ₂x₂ + … + aᵢₙxₙ (≤, ≥, =) bᵢ"},
+  {"front": "Feasible region", "back": "المنطقة المشتركة بين كل القيود بما فيها xᵢ ≥ 0"},
+  {"front": "Optimal solution", "back": "نقطة في الـ feasible region بتدّي أكبر أو أصغر قيمة للهدف"},
+  {"front": "خطوات الصياغة", "back": "1) decision variables 2) constraints 3) objective function"},
+  {"front": "at most / at least / exactly", "back": "≤ / ≥ / ="},
+  {"front": "Ex1 TVs: النموذج", "back": "Max 525x₁ + 675x₂ · x₁ + x₂ ≤ 200 · 2700x₁ + 3600x₂ ≤ 648000"},
+  {"front": "Ex2 Diet: النموذج", "back": "Min 4x₁ + 3x₂ + 2x₃ · 2x₁ + 4x₂ + x₃ ≥ 16 · 3x₁ + 2x₂ + x₃ ≥ 12"},
+  {"front": "Ex3 Steel: النموذج", "back": "Max 100x₁ + 200x₂ · 2x₁ + 3x₂ ≤ 2000 · x₁ ≥ 60 · x₂ ≤ 720"},
+  {"front": "Ex4 Refrigerators: كام متغير وكام قيد؟", "back": "9 متغيرات (3×3) · 6 قيود = (3 supply + 3 demand) لأن العرض = الطلب = 650"},
+  {"front": "افتراضات LP", "back": "Proportionality · Additivity · Divisibility · Certainty · Non-negativity"}
+]

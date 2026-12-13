@@ -1,0 +1,14 @@
+[
+  {"front": "فكرة Simplex في جملة", "back": "ابدأ من ركن feasible ← اتنقل لركن مجاور أحسن ← وقّف لما مفيش تحسين"},
+  {"front": "Slack variable", "back": "بيتضاف لكل قيد ≤ ويمثل المورد غير المستخدم · s = 0 ← المورد مستخدم بالكامل"},
+  {"front": "Basic vs Non-basic", "back": "Basic: جوه الـ basis وقيمته من RHS · Non-basic: برّه وقيمته = 0"},
+  {"front": "BFS", "back": "Basic solution وكل القيم ≥ 0 = corner point"},
+  {"front": "Entering variable (Max)", "back": "أكتر coefficient سالب في الـ Z-row"},
+  {"front": "Leaving variable", "back": "أصغر ratio = RHS ÷ معامل موجب في عمود الـ pivot (تجاهل الصفر والسالب)"},
+  {"front": "Pivot element", "back": "تقاطع صف الـ leaving مع عمود الـ entering"},
+  {"front": "Row operations", "back": "اقسم الصف كله على الـ pivot ← صفّر باقي العمود ← حدّث الـ Z-row"},
+  {"front": "شرط الـ optimality (Max)", "back": "مفيش أي coefficient سالب في الـ Z-row"},
+  {"front": "Example 1 الحل", "back": "Max 3x₁ + 5x₂ ← x₁ = 2، x₂ = 6، Z = 36، s₁ = 2"},
+  {"front": "Example 2 الحل", "back": "Max 80x₁ + 50x₂ ← x₁ = 15، x₂ = 20، Z = 2200"},
+  {"front": "أخطاء الـ Simplex", "back": "ratio بالسالب/الصفر · اختيار أكبر ratio · قسمة الـ pivot لوحده · نسيان الـ Z-row · قراءة الـ non-basic من RHS"}
+]

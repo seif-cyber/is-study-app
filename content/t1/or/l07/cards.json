@@ -1,0 +1,14 @@
+[
+  {"front": "هدف مسألة النقل", "back": "نحدد كميات النقل من origins لـ destinations بأقل تكلفة و/أو وقت"},
+  {"front": "xᵢⱼ و cᵢⱼ", "back": "xᵢⱼ: الكمية من i لـ j · cᵢⱼ: تكلفة الوحدة على الطريق"},
+  {"front": "Balanced vs Unbalanced", "back": "Balanced: supply = demand · Unbalanced: نضيف dummy"},
+  {"front": "Supply > Demand", "back": "نضيف dummy destination (عمود) بتكلفة 0"},
+  {"front": "Demand > Supply", "back": "نضيف dummy origin (صف) بتكلفة 0"},
+  {"front": "عدد الخلايا المشغولة", "back": "m + n − 1 ← non-degenerate"},
+  {"front": "NWC", "back": "ابدأ فوق شمال · خصص min(supply, demand) · اتحرك يمين/تحت · مابيستخدمش التكلفة"},
+  {"front": "LCM", "back": "أرخص خلية متاحة ← أكبر كمية ممكنة ← كرر"},
+  {"front": "VAM penalty", "back": "الفرق بين أصغر تكلفتين في الصف/العمود ← اختار الأكبر ← أرخص خلية فيه"},
+  {"front": "Example 1 التكاليف", "back": "NWC = 622 · LCM = 564 · VAM = 564"},
+  {"front": "Example 2 التكاليف", "back": "NWC = 4,400 · LCM = 2,850 · VAM = 2,850"},
+  {"front": "الحل الأمثل للنقل", "back": "بعد الـ IBFS نستخدم MODI (Lecture 8)"}
+]

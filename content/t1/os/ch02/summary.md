@@ -37,3 +37,4 @@
 | More complex | **UNIX**: systems programs + kernel (كل حاجة تحت الـ system-call interface وفوق الهاردوير) = monolithic |
 | Layered | layer 0 = hardware · layer N = user interface |
 | Microkernel | **Mach**: moves as much from kernel into **user space** · و **Mac OS X (Darwin)** مبني جزئيًا عليه · والتواصل بالـ messages |
+- **من سلايدات الكورس:** Win32 `ReadFile()` · **parameter passing**: registers / block (Linux، Solaris) / stack (الأخيرتين مالهمش حد) · **Policy (what) vs Mechanism (how)** · **Modules**: OO، loadable، أمرن من الـ layers · **VM**: abstraction للـ hardware، عزل كامل بس مفيش sharing مباشر، صعبة التنفيذ (VMware، JVM) · **SYSGEN** بيظبط الـ OS للجهاز · **Bootstrap** في ROM/firmware بيحمّل الـ kernel.

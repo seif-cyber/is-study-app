@@ -1,0 +1,16 @@
+[
+  {"en": "Simplex method", "ar": "طريقة السمبلكس", "def": "خوارزمية بتتنقل بين الأركان الـ feasible وبتحسّن الهدف"},
+  {"en": "Standard form", "ar": "الصيغة القياسية", "def": "كل القيود معادلات بعد إضافة متغيرات slack"},
+  {"en": "Slack variable", "ar": "متغير راكد", "def": "الكمية غير المستخدمة من مورد في قيد ≤"},
+  {"en": "Basic variable", "ar": "متغير أساسي", "def": "متغير جوه الـ basis وقيمته من RHS"},
+  {"en": "Non-basic variable", "ar": "متغير غير أساسي", "def": "متغير برّه الـ basis وقيمته صفر"},
+  {"en": "Basic feasible solution (BFS)", "ar": "حل أساسي ممكن", "def": "basic solution كل قيمه ≥ 0، وبيمثل ركن"},
+  {"en": "Degenerate solution", "ar": "حل منحل", "def": "حل فيه basic variable قيمته صفر"},
+  {"en": "Simplex tableau", "ar": "جدول السمبلكس", "def": "جدول فيه المعاملات والـ RHS والـ Z-row"},
+  {"en": "Entering variable", "ar": "المتغير الداخل", "def": "المتغير اللي هيدخل الـ basis"},
+  {"en": "Leaving variable", "ar": "المتغير الخارج", "def": "المتغير اللي هيخرج من الـ basis"},
+  {"en": "Minimum ratio test", "ar": "اختبار أقل نسبة", "def": "RHS ÷ المعامل الموجب، وأصغرها يحدد الخارج"},
+  {"en": "Pivot element", "ar": "العنصر المحوري", "def": "تقاطع صف وعمود الـ pivot"},
+  {"en": "Pivoting", "ar": "المحورة", "def": "تغيير الـ basis مع الحفاظ على نظام معادلات مكافئ"},
+  {"en": "Z-row", "ar": "صف الهدف", "def": "صف بيبيّن هل الهدف لسه ممكن يتحسن"}
+]

@@ -1,0 +1,13 @@
+[
+  {"en": "Graphical method", "ar": "الطريقة البيانية", "def": "حل LP لمتغيرين بالرسم"},
+  {"en": "Simplex method", "ar": "طريقة السمبلكس", "def": "خوارزمية جبرية لحل نماذج LP الكبيرة"},
+  {"en": "Corner (extreme) point", "ar": "نقطة ركنية", "def": "رأس من رؤوس الـ feasible region وعنده بيحصل الـ optimum"},
+  {"en": "Intercept", "ar": "نقطة التقاطع مع المحور", "def": "النقطة اللي الخط بيقطع فيها محور x₁ أو x₂"},
+  {"en": "Binding constraint", "ar": "قيد ملزم", "def": "قيد بيتحقق بالتساوي عند الحل الأمثل"},
+  {"en": "Multiple optimal solutions", "ar": "حلول مثلى متعددة", "def": "أكتر من نقطة بنفس أحسن قيمة للهدف"},
+  {"en": "Infeasible problem", "ar": "مسألة غير ممكنة", "def": "مفيش نقطة بتحقق كل القيود مع بعض"},
+  {"en": "Unbounded problem", "ar": "مسألة غير محدودة", "def": "الهدف بيتحسن من غير حد"},
+  {"en": "Redundant constraint", "ar": "قيد زائد", "def": "قيد لو اتشال المنطقة الممكنة ماتتغيرش"},
+  {"en": "Objective line", "ar": "خط دالة الهدف", "def": "خط Z = ثابت؛ بيتحرك بالتوازي لما Z يتغير"},
+  {"en": "Parallel", "ar": "موازي", "def": "نفس الميل؛ سبب الـ multiple optima"}
+]

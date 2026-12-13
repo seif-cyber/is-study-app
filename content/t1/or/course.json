@@ -10,105 +10,97 @@
   "practice": true,
   "units": [
     {
-      "id": "lec01",
+      "id": "l01",
       "kind": "lecture",
       "n": 1,
-      "title": "Lec 1: Introduction to LP",
-      "titleAr": "مقدمة البرمجة الخطية",
-      "pdf": "1cxYeRblvCwbmR13bRW3umCqFJhm480_e",
+      "title": "Lec 1: Introduction to Operations Research",
+      "titleAr": "مقدمة في بحوث العمليات",
+      "pdf": "1fN0EfuSFv-TKUHkJo4VqJwb626r417r-",
       "mid": true
     },
     {
-      "id": "lec02",
+      "id": "l02",
       "kind": "lecture",
       "n": 2,
-      "title": "Lec 2: Linear Programming (Par & M&D)",
-      "titleAr": "البرمجة الخطية",
-      "pdf": "14mY89qbhB0qfW51tx9gYITZdE8ekxjEk",
+      "title": "Lec 2: Linear Programming & Model Formulation",
+      "titleAr": "البرمجة الخطية وصياغة النموذج",
+      "pdf": "1MTIgpnYgAAEQMFMPTRRwhTFeZ3ywdG2n",
       "mid": true
     },
     {
-      "id": "lec03",
+      "id": "l03",
       "kind": "lecture",
       "n": 3,
-      "title": "Lec 3: Graphical & Simplex",
-      "titleAr": "الحل البياني والسمبلكس",
-      "pdf": "1EHGp9jK_daYhR3xJwdo6OGk-fhHbTRRD",
+      "title": "Lec 3: Graphical Method",
+      "titleAr": "الحل البياني",
+      "pdf": "1VCGovGcf2UeWTscp__Wat2p9qHr4Kxwh",
       "mid": true
     },
     {
-      "id": "lec04",
+      "id": "l04",
       "kind": "lecture",
       "n": 4,
-      "title": "Lec 4: Special Cases, Duality & Sensitivity",
-      "titleAr": "الحالات الخاصة والـ Duality",
-      "pdf": "1p71kucpbxheFtRZQgZgYBx67-menuIEe",
+      "title": "Lec 4: Simplex Method",
+      "titleAr": "طريقة السمبلكس",
+      "pdf": "1_RnnLlx1jPK-m76hvYYAfVZF0SZceU5p",
+      "mid": true
+    },
+    {
+      "id": "l05",
+      "kind": "lecture",
+      "n": 5,
+      "title": "Lec 5: Simplex (2): Minimization & Special Cases",
+      "titleAr": "السمبلكس: التقليل والحالات الخاصة",
+      "pdf": "1ynOx3hNCWeq0XHnCn4MC0JU9ORpbGj7O",
       "mid": true
     },
     {
       "id": "bigm",
       "kind": "lecture",
-      "n": 11,
-      "title": "Big-M & Two-Phase Methods",
+      "n": 6,
+      "title": "Lec 6: Big-M & Two-Phase Methods",
       "titleAr": "طريقتا Big-M والمرحلتين",
       "pdf": "1EqCblUjTMiQr_0ClBqf2q975XlNvGOrT"
     },
     {
-      "id": "lec05",
+      "id": "l07",
       "kind": "lecture",
-      "n": 5,
-      "title": "Lec 5: Transportation (NW & Least Cost)",
-      "titleAr": "النقل: NW و Least Cost",
-      "pdf": "14FyYfPW4v7XUf3Q3wfKPSWfpA7BOCDWM",
-      "mid": true
-    },
-    {
-      "id": "lec06",
-      "kind": "lecture",
-      "n": 6,
-      "title": "Lec 6: Vogel's Method (VAM)",
-      "titleAr": "طريقة فوجل",
-      "pdf": "17HF4UI8eizqHmh3DeCIriXv2Ux1U82rk"
+      "n": 7,
+      "title": "Lec 7: Transportation Problems",
+      "titleAr": "مسائل النقل",
+      "pdf": "1qtRqa0-YI67WdkayfG-BL43M7_Boz5Lg"
     },
     {
       "id": "modi",
       "kind": "lecture",
-      "n": 12,
-      "title": "MODI Method (Transportation Optimality)",
+      "n": 8,
+      "title": "Lec 8: MODI Method (Transportation Optimality)",
       "titleAr": "طريقة التوزيع المعدّل",
       "pdf": "16koOX7torBNggqvz9w_3G07xVEPEpqon"
     },
     {
-      "id": "lec07",
-      "kind": "lecture",
-      "n": 7,
-      "title": "Lec 7: Assignment & Hungarian",
-      "titleAr": "التخصيص",
-      "pdf": "10LPkvB58R0CIOhlbG17awsySqoD3n9LL"
-    },
-    {
-      "id": "lec08",
-      "kind": "lecture",
-      "n": 8,
-      "title": "Lec 8: Integer Programming",
-      "titleAr": "البرمجة الصحيحة",
-      "pdf": "1W51bJVsGztmaieJVkInGPtAKPq-STbkh"
-    },
-    {
-      "id": "lec09",
+      "id": "l09",
       "kind": "lecture",
       "n": 9,
-      "title": "Lec 9: Dynamic Programming",
-      "titleAr": "البرمجة الديناميكية",
-      "pdf": "1d6ejNxF-j0-HhgWosf2Mr4-2gvJSeCc2"
+      "title": "Lec 9: Assignment Problem",
+      "titleAr": "مسائل التخصيص",
+      "pdf": "1vMf7qd6mSPbLTanGxkEv2mem8lLRuu1u"
     },
     {
-      "id": "transport",
+      "id": "l10",
       "kind": "lecture",
       "n": 10,
-      "title": "Transportation & Assignment",
-      "titleAr": "النقل والتخصيص",
-      "pdf": "1ubjez9DHcrE1bQKgXydN3J_elYxYFDWY"
+      "title": "Lec 10: Integer Programming",
+      "titleAr": "البرمجة الصحيحة",
+      "pdf": "1VihsvfwwuJkljknpmty9I_y8hbjUwPhk"
+    },
+    {
+      "id": "l11",
+      "kind": "lecture",
+      "n": 11,
+      "title": "Lec 11: Dynamic Programming",
+      "titleAr": "البرمجة الديناميكية",
+      "pdf": "1PcGB4QPWN3sKzdxWJka8GQjxaSbkHR0d"
     },
     {
       "id": "sheet1",

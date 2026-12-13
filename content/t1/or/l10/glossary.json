@@ -1,0 +1,14 @@
+[
+  {"en": "Integer Programming (IP)", "ar": "البرمجة الصحيحة", "def": "LP بشرط إن بعض أو كل المتغيرات أعداد صحيحة"},
+  {"en": "Pure integer program", "ar": "برنامج صحيح بحت", "def": "كل المتغيرات integer"},
+  {"en": "Mixed-integer program (MILP)", "ar": "برنامج صحيح مختلط", "def": "بعض المتغيرات integer والباقي continuous"},
+  {"en": "Binary (0-1) variable", "ar": "متغير ثنائي", "def": "قيمته 0 أو 1 لقرارات yes/no"},
+  {"en": "Logical restriction", "ar": "قيد منطقي", "def": "علاقة بين قرارات زي If-Then أو Either-Or"},
+  {"en": "LP relaxation", "ar": "الاسترخاء الخطي", "def": "نفس المسألة من غير شروط الـ integer"},
+  {"en": "Bound", "ar": "حد", "def": "حد أعلى أو أدنى لقيمة الهدف الصحيحة"},
+  {"en": "Branch and Bound", "ar": "التفرع والتحديد", "def": "بحث شجري بيقسم ويقيّم ويشيل الفروع"},
+  {"en": "Incumbent", "ar": "الحل الحالي الأفضل", "def": "أحسن حل صحيح feasible لقيناه لحد دلوقتي"},
+  {"en": "Pruning / Fathoming", "ar": "التقليم", "def": "وقف استكشاف عقدة ميؤوس منها"},
+  {"en": "Cutting plane", "ar": "مستوى قاطع", "def": "قيد صالح بيشيل حل كسري من غير ما يشيل حل صحيح"},
+  {"en": "Branch-and-Cut", "ar": "التفرع والقطع", "def": "دمج Branch and Bound مع Cutting Planes"}
+]

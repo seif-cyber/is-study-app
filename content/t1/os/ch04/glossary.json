@@ -15,5 +15,13 @@
   {"en": "Responsiveness", "ar": "سرعة الاستجابة", "def": "البرنامج يكمّل حتى لو جزء منه blocked"},
   {"en": "Scalability", "ar": "قابلية التوسع", "def": "الاستفادة من المعالجات المتعددة"},
   {"en": "Thread Library", "ar": "مكتبة الخيوط", "def": "API لعمل وإدارة الـ threads"},
-  {"en": "Pthreads", "ar": "خيوط POSIX", "def": "مكتبة threads لأنظمة UNIX و Linux"}
+  {"en": "Pthreads", "ar": "خيوط POSIX", "def": "مكتبة threads لأنظمة UNIX و Linux"},
+  {"en": "Thread cancellation", "ar": "إلغاء الخيط", "def": "إنهاء thread قبل ما تخلص"},
+  {"en": "Asynchronous cancellation", "ar": "إلغاء غير متزامن", "def": "إنهاء الـ thread فورًا"},
+  {"en": "Deferred cancellation", "ar": "إلغاء مؤجل", "def": "الـ thread بتشيّك دوريًا هل تتلغي"},
+  {"en": "Signal handler", "ar": "معالج الإشارات", "def": "بيعالج signal بلّغ عن حدث في UNIX"},
+  {"en": "Thread pool", "ar": "مجمع الخيوط", "def": "threads جاهزة مستنية شغل"},
+  {"en": "Thread-specific data", "ar": "بيانات خاصة بالخيط", "def": "نسخة بيانات خاصة لكل thread"},
+  {"en": "Scheduler activation / upcall", "ar": "تنشيط المجدول", "def": "تواصل من الـ kernel لمكتبة الـ threads"},
+  {"en": "clone()", "ar": "استنساخ", "def": "system call في Linux لإنشاء task تشارك address space"}
 ]

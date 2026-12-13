@@ -20,5 +20,17 @@
   {"en": "Dispatch", "ar": "إرسال للتنفيذ", "def": "إعطاء الـ CPU للـ process المختارة"},
   {"en": "Cooperating Process", "ar": "عملية متعاونة", "def": "بتأثر وبتتأثر بغيرها وبتشارك بيانات"},
   {"en": "IPC", "ar": "التواصل بين العمليات", "def": "Shared memory أو Message passing"},
-  {"en": "Fork", "ar": "تفرّع", "def": "عمل process ابن (child)"}
+  {"en": "Fork", "ar": "تفرّع", "def": "عمل process ابن (child)"},
+  {"en": "I/O-bound process", "ar": "عملية مقيدة بالإدخال والإخراج", "def": "بتصرف وقت في الـ I/O أكتر من الحساب"},
+  {"en": "CPU-bound process", "ar": "عملية مقيدة بالمعالج", "def": "بتصرف وقت في الحساب أكتر"},
+  {"en": "fork()", "ar": "تفريع", "def": "system call بيعمل process ابن"},
+  {"en": "exec()", "ar": "تنفيذ", "def": "بيبدّل ذاكرة الـ process ببرنامج جديد"},
+  {"en": "Cascading termination", "ar": "الإنهاء المتتالي", "def": "إنهاء كل الأبناء لما الأب يخلص"},
+  {"en": "Bounded buffer", "ar": "مخزن مؤقت محدود", "def": "buffer بحجم ثابت بين producer و consumer"},
+  {"en": "Mailbox (port)", "ar": "صندوق بريد", "def": "مكان الرسايل في الـ indirect communication"},
+  {"en": "Rendezvous", "ar": "الالتقاء", "def": "المرسل والمستقبل يستنوا بعض في zero capacity"},
+  {"en": "Socket", "ar": "مقبس", "def": "endpoint للاتصال = IP + port"},
+  {"en": "Remote Procedure Call (RPC)", "ar": "استدعاء إجراء بعيد", "def": "نداء procedure على جهاز تاني عن طريق stubs"},
+  {"en": "Marshalling", "ar": "تحزيم البارامترات", "def": "تجهيز البارامترات للإرسال عبر الشبكة"},
+  {"en": "Remote Method Invocation (RMI)", "ar": "استدعاء طريقة بعيدة", "def": "ميكانيزم Java لنداء method على remote object"}
 ]

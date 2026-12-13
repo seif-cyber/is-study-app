@@ -10,6 +10,7 @@
 3. نماذج تعدد الخيوط (Multithreading Models): One-to-One، Many-to-One، Many-to-Many، Two-level
 4. فوائد الـ Threads (Benefits)
 5. مكتبات الـ Threads (Thread Libraries)
+6. من سلايدات الكورس: أمثلة النماذج، Threading Issues (fork/exec، cancellation، signals، pools، thread-specific data، scheduler activations)، و Pthreads و Windows XP و Linux و Java threads
 
 ---
 
@@ -241,6 +242,92 @@ t1.join();  t2.join()    # wait for both to finish
 
 ---
 
+## 6. حاجات زيادة في سلايدات الكورس (7th edition)
+
+> [!NOTE]
+> سلايدات الدرايف الأساسي فيها كمان **Threading Issues** وأمثلة **Pthreads و Windows XP و Linux و Java threads**. دي شرحها.
+
+### 6.1 أمثلة النماذج في السلايدات
+
+| Model | أمثلة |
+|---|---|
+| **Many-to-One** | **Solaris Green Threads** · **GNU Portable Threads** |
+| **One-to-One** | **Windows NT/XP/2000** · **Linux** · **Solaris 9 and later** |
+| **Many-to-Many** | **Solaris قبل version 9** · **Windows NT/2000 مع ThreadFiber package** |
+| **Two-level** | **IRIX** · **HP-UX** · **Tru64 UNIX** · **Solaris 8 and earlier** |
+
+- **User threads:** الإدارة بتتعمل بـ **user-level threads library**: **POSIX Pthreads** (لازم `pthread.h`)، **Win32 threads** (لازم `windows.h`)، **Java threads**.
+- **Kernel threads:** مدعومة من الـ kernel، أمثلة: **Windows XP/2000، Solaris، Linux، Tru64 UNIX، Mac OS X**.
+
+### 6.2 Threading Issues
+
+| Issue | الشرح |
+|---|---|
+| **Semantics of fork() and exec()** | لو thread عملت `fork()`، **هل الـ process الجديدة تنسخ الـ thread دي بس ولا كل الـ threads؟** |
+| **Thread cancellation** | إنهاء thread **قبل ما تخلص** |
+| **Signal handling** | توصيل الـ signals للـ thread الصح |
+| **Thread pools** | threads جاهزة مستنية شغل |
+| **Thread-specific data** | كل thread ليها نسخة خاصة من بيانات معينة |
+| **Scheduler activations** | تواصل بين الـ kernel ومكتبة الـ threads |
+
+#### Thread Cancellation — نوعين
+
+| **Asynchronous cancellation** | **Deferred cancellation** |
+|---|---|
+| بينهي الـ **target thread فورًا** | الـ target thread **بتشيّك بشكل دوري** هل المفروض تتلغي |
+
+#### Signal Handling
+- الـ **signals** بتتستخدم في UNIX عشان **تبلّغ الـ process إن حدث معين حصل**.
+- الـ **signal handler** بيعالجها: (1) الـ signal **بيتولّد** بسبب حدث ← (2) **بيتوصّل** للـ process ← (3) **بيتعالج**.
+- **الاختيارات في الـ multithreaded process:**
+  1. يتوصّل للـ thread اللي الـ signal **يخصها**.
+  2. يتوصّل لـ **كل** thread في الـ process.
+  3. يتوصّل لـ **threads معينة**.
+  4. نخصص **thread معينة تستقبل كل الـ signals** بتاعة الـ process.
+
+#### Thread Pools
+- نعمل **عدد من الـ threads في pool** مستنيين شغل.
+- **المميزات:**
+  - خدمة الطلب بـ thread **موجودة** عادةً **أسرع شوية** من إنشاء thread جديدة.
+  - بتسمح إن **عدد الـ threads يتحدد بحجم الـ pool** (مايزيدش عن حد معين).
+
+#### Thread-Specific Data
+- بتسمح **لكل thread يبقى عندها نسخة خاصة من البيانات**.
+- مفيدة لما **مايكونش عندك تحكم في عملية إنشاء الـ threads** (زي لما تستخدم **thread pool**).
+
+#### Scheduler Activations
+- نموذجي **M:M و Two-level** محتاجين **تواصل** عشان يحافظوا على **العدد المناسب من الـ kernel threads** المخصصة للتطبيق.
+- الـ scheduler activations بتوفر **upcalls**: ميكانيزم تواصل **من الـ kernel لمكتبة الـ threads**.
+- التواصل ده بيخلّي التطبيق **يحافظ على العدد الصح من الـ kernel threads**.
+
+### 6.3 Pthreads
+- **POSIX standard (IEEE 1003.1c)** API لـ **إنشاء الـ threads ومزامنتها**.
+- الـ API بيحدد **سلوك (behavior)** مكتبة الـ threads، أما **التنفيذ (implementation)** فمتروك لمطوّر المكتبة.
+- شائع في أنظمة **UNIX** (Solaris، Linux، Mac OS X).
+
+### 6.4 Windows XP Threads
+- بيطبّق **one-to-one mapping**.
+- كل thread فيها: **thread id** · **register set** · **user stack و kernel stack منفصلين** · **private data storage area**.
+- الـ register set والـ stacks والـ private storage area اسمهم **context الـ thread**.
+- الـ data structures الأساسية:
+  - **ETHREAD** (executive thread block)
+  - **KTHREAD** (kernel thread block)
+  - **TEB** (thread environment block)
+
+### 6.5 Linux Threads
+- Linux بيسميهم **tasks** بدل threads.
+- إنشاء الـ thread بيتعمل بـ **`clone()` system call**.
+- `clone()` بتسمح للـ **child task يشارك address space** الـ parent task (process).
+
+### 6.6 Java Threads
+- الـ Java threads بيديرها الـ **JVM**.
+- بتتعمل بطريقتين:
+  1. **Extending the Thread class**.
+  2. **Implementing the Runnable interface**.
+- **Java thread states:** new ← runnable ← (blocked) ← dead.
+
+---
+
 ## ✅ خلاصة المحاضرة في 10 نقط
 
 1. الـ **Thread** = basic unit of CPU utilization، وليه: **thread ID, program counter, register set, stack**.
@@ -253,3 +340,4 @@ t1.join();  t2.join()    # wait for both to finish
 8. **Many-to-One**: كذا user ← kernel thread واحد، ومفيش parallelism.
 9. **Many-to-Many**: كذا user ← كذا kernel، والـ OS يعمل sufficient kernel threads · **Two-level**: + user thread **bound** لـ kernel thread.
 10. الفوائد: **Responsiveness, Resource Sharing, Economy, Scalability** · والمكتبات: **POSIX Pthreads, Windows, Java**.
+11. **Threading issues:** fork()/exec() · cancellation (**asynchronous** فورًا / **deferred** بتشيّك) · signals · **thread pools** (أسرع + عدد محدود) · thread-specific data · **scheduler activations (upcalls)** · **Pthreads = IEEE 1003.1c** · **Windows XP = one-to-one** (ETHREAD، KTHREAD، TEB) · **Linux = tasks بـ clone()** · **Java = Thread class أو Runnable**.

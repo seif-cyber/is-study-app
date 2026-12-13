@@ -1,0 +1,14 @@
+[
+  {"front": "يعني إيه Operations Research؟", "back": "منهج علمي منهجي لاتخاذ القرار بيستخدم mathematical models و quantitative analysis عشان يوصل لأحسن حل"},
+  {"front": "OR = ؟ (التعريف المختصر)", "back": "Systematic research into operations in order to improve decisions"},
+  {"front": "بنعظّم إيه وبنقلل إيه في OR؟", "back": "Max: profit، sales، output، efficiency · Min: loss، risk، cost، time"},
+  {"front": "Deterministic vs Stochastic models", "back": "Deterministic: كل المعلومات معروفة ومفيش uncertainty · Stochastic: فيه معلومات بتتوصف باحتمالات"},
+  {"front": "أمثلة Deterministic models", "back": "LP · Integer Programming · Network Optimization · Nonlinear Programming · Inventory (demand known)"},
+  {"front": "أمثلة Stochastic models", "back": "Markov · Queuing · Decision Analysis · Stochastic Inventory · Simulation"},
+  {"front": "OR بدأ فين وإمتى؟", "back": "إنجلترا في الحرب العالمية التانية · Bawdsey Research Station سنة 1937 لتحسين الـ Early Warning Radar"},
+  {"front": "Feasible vs Optimal", "back": "Feasible: بيحقق كل القيود · Optimal: feasible وأحسن قيمة للهدف · كل optimal feasible والعكس لأ"},
+  {"front": "خطوات اتخاذ القرار (7)", "back": "Define problem ← Alternatives ← Criteria ← Evaluate ← Choose ← Implement ← Evaluate results"},
+  {"front": "إمتى نستخدم الـ quantitative approach؟", "back": "لما المشكلة complex أو very important أو new أو repetitive"},
+  {"front": "Iconic vs Analog vs Mathematical", "back": "Iconic: نسخة مصغرة · Analog: مش شبهه بس بيتصرف زيه · Mathematical: معادلات"},
+  {"front": "Controllable vs Uncontrollable inputs", "back": "Controllable = decision variables · Uncontrollable = environmental factors · Output = projected results"}
+]
