@@ -1,4 +1,4 @@
-// Sign-in (email/password) + Firestore sync. Loaded only when Firebase is configured.
+// Sign-in (email link, no password) + Firestore sync. Loaded only when Firebase is configured.
 //
 // Firestore layout
 //   users/{uid}                 profile: email, name, access, createdAt, lastLoginAt, lastSeenAt,
@@ -8,8 +8,8 @@
 //   admins/{uid}                exists => this user can open /admin
 import { initializeApp } from 'firebase/app';
 import {
-  getAuth, connectAuthEmulator, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword,
-  updateProfile, sendPasswordResetEmail, sendEmailVerification, signOut as fbSignOut,
+  getAuth, connectAuthEmulator, onAuthStateChanged, sendSignInLinkToEmail, isSignInWithEmailLink, signInWithEmailLink,
+  signOut as fbSignOut,
 } from 'firebase/auth';
 import {
   initializeFirestore, connectFirestoreEmulator, persistentLocalCache, persistentMultipleTabManager, doc, getDoc, setDoc, updateDoc,
@@ -81,7 +81,6 @@ function summary(s) {
 let stop = [];
 let pushTimer = null;
 let sessionLogged = false;
-let signUpExtra = {}; // name + phone typed in the sign-up form
 
 function cleanup() {
   stop.forEach((f) => f());
@@ -134,7 +133,6 @@ async function startSession(user) {
     await setDoc(uref, {
       email: user.email,
       name: user.displayName || '',
-      ...signUpExtra,
       access: false,
       createdAt: serverTimestamp(),
       lastLoginAt: serverTimestamp(),
@@ -142,15 +140,13 @@ async function startSession(user) {
       device,
     });
   } else {
-    // the sign-up form may have created the document first (with just the name)
-    const extra = snap.data().createdAt ? {} : { createdAt: serverTimestamp() };
-    await updateDoc(uref, { lastLoginAt: serverTimestamp(), lastSeenAt: serverTimestamp(), device, email: user.email, ...extra });
+    await updateDoc(uref, { lastLoginAt: serverTimestamp(), lastSeenAt: serverTimestamp(), device, email: user.email });
   }
 
   // admin flag
   getDoc(doc(db, 'admins', user.uid)).then((a) => setAuth({ isAdmin: a.exists() })).catch(() => setAuth({ isAdmin: false }));
 
-  // live profile (access can be switched on by the admin while the student waits)
+  // live profile (devices can be freed by the admin while the app is open)
   stop.push(
     onSnapshot(uref, (d) => {
       setAuth({ profile: d.data() || null, ready: true });
@@ -217,27 +213,31 @@ const MESSAGES = {
   'auth/invalid-credential': 'الإيميل أو الباسورد غلط',
   'auth/user-not-found': 'مفيش حساب بالإيميل ده',
   'auth/wrong-password': 'الباسورد غلط',
+  'auth/invalid-action-code': 'اللينك ده اتستخدم قبل كده أو انتهى، اطلب لينك جديد',
+  'auth/expired-action-code': 'اللينك ده انتهى، اطلب لينك جديد',
+  'auth/operation-not-allowed': 'تسجيل الدخول باللينك مش متفعّل على Firebase لسه',
+  'auth/quota-exceeded': 'اتبعت إيميلات كتير النهارده، جرب بكرة',
   'auth/too-many-requests': 'محاولات كتير، استنى شوية وجرب تاني',
   'auth/network-request-failed': 'مفيش إنترنت',
 };
 export const authError = (e) => MESSAGES[e?.code] || e?.message || 'حصل خطأ';
 
-export const signIn = (email, password) => signInWithEmailAndPassword(auth, email.trim(), password);
-
-export async function signUp(name, email, password, phone) {
-  // startSession() may create the profile before this function writes it, so it picks these up too
-  signUpExtra = { name: name.trim(), phone };
-  const cred = await createUserWithEmailAndPassword(auth, email.trim(), password).catch((e) => {
-    signUpExtra = {};
-    throw e;
-  });
-  if (name) await updateProfile(cred.user, { displayName: name.trim() });
-  await setDoc(doc(db, 'users', cred.user.uid), signUpExtra, { merge: true }).catch(() => {});
-  sendEmailVerification(cred.user).catch(() => {});
-  return cred;
+// Passwordless sign-in: we email a link; opening it signs the student in (and proves the address is theirs).
+const LINK_EMAIL = 'is-study:emailForSignIn';
+export async function sendLoginLink(email) {
+  const e = email.trim();
+  const url = location.origin + import.meta.env.BASE_URL;
+  await sendSignInLinkToEmail(auth, e, { url, handleCodeInApp: true });
+  localStorage.setItem(LINK_EMAIL, e);
 }
-
-export const resetPassword = (email) => sendPasswordResetEmail(auth, email.trim());
+export const isLoginLink = () => isSignInWithEmailLink(auth, location.href);
+export const savedLoginEmail = () => localStorage.getItem(LINK_EMAIL) || '';
+export async function finishLoginLink(email) {
+  await signInWithEmailLink(auth, (email || savedLoginEmail()).trim(), location.href);
+  localStorage.removeItem(LINK_EMAIL);
+  // drop ?apiKey=…&oobCode=… so a refresh doesn't try the used link again
+  history.replaceState(null, '', location.pathname + location.hash);
+}
 
 // "Sync now" button: pull the cloud copy if it is newer, otherwise upload this device's copy.
 export async function syncNow() {
@@ -303,7 +303,6 @@ export async function listEvents(uid, max = 50) {
   const qs = await getDocs(query(collection(db, 'users', uid, 'events'), orderBy('at', 'desc'), limit(max)));
   return qs.docs.map((d) => ({ id: d.id, ...d.data() }));
 }
-export const setAccess = (uid, access) => updateDoc(doc(db, 'users', uid), { access });
 // Deletes a student: the marker first (so the app can't recreate the profile), then progress, activity and profile.
 export async function deleteAccount(uid) {
   await setDoc(doc(db, 'deleted', uid), { at: serverTimestamp() });

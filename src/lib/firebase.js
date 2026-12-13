@@ -13,24 +13,8 @@ export const firebaseConfig = {
 
 export const firebaseEnabled = Boolean(firebaseConfig.apiKey && firebaseConfig.projectId);
 
-// When true, a new account must be activated by an admin (users/{uid}.access = true) before using the app.
-export const requireAccess = env.VITE_REQUIRE_ACCESS === 'true';
-
-// Contact shown to students whose account is waiting for activation.
+// WhatsApp contact shown to students (e.g. to free a device after changing phones).
 export const contactInfo = env.VITE_CONTACT || '';
-
-// Egyptian mobile number as 01xxxxxxxxx (accepts +20 / 0020 / Arabic digits), or null if it isn't one.
-// firestore.rules checks the same pattern.
-export function normalizePhone(raw) {
-  const d = String(raw || '')
-    .replace(/[٠-٩]/g, (c) => '٠١٢٣٤٥٦٧٨٩'.indexOf(c))
-    .replace(/\D/g, '')
-    .replace(/^(0020|20)(?=1)/, '0');
-  return /^01[0125]\d{8}$/.test(d) ? d : null;
-}
-
-// Subscription price in EGP, shown on the sign-in page.
-export const price = env.VITE_PRICE || '200';
 
 // WhatsApp chat link for the contact number (local Egyptian numbers like 01xxxxxxxxx get the +20 code).
 export function whatsappUrl(text = '') {

@@ -65,12 +65,6 @@ export default function Admin() {
   if (!a.user) return <Page title="🛡 الأدمن"><p className="muted">لازم تسجل دخول.</p></Page>;
   if (!a.isAdmin) return <Page title="🛡 الأدمن"><p className="muted">الصفحة دي للأدمن بس.</p></Page>;
 
-  async function toggle(u) {
-    const m = await loadCloud();
-    await m.setAccess(u.uid, !u.access);
-    setUsers((l) => l.map((x) => (x.uid === u.uid ? { ...x, access: !u.access } : x)));
-  }
-
   async function freeDevice(u, kind) {
     if (!confirm(`فك ${KIND_NAME[kind]} من حساب ${u.name || u.email}؟ هيقدر يسجل جهاز جديد.`)) return;
     const m = await loadCloud();
@@ -90,7 +84,8 @@ export default function Admin() {
     }
   }
 
-  const active = (users || []).filter((u) => u.access).length;
+  const week = Date.now() - 7 * 864e5;
+  const activeWeek = (users || []).filter((u) => (u.lastSeenAt?.toMillis?.() || 0) > week).length;
   return (
     <Page title="🛡 لوحة الأدمن" subtitle="الطلاب ونشاطهم">
       {err && <p className="card" style={{ color: 'var(--bad)' }}>{err}</p>}
@@ -100,28 +95,22 @@ export default function Admin() {
         <>
           <div className="stats-row">
             <div className="stat"><b>{users.length}</b><small>حساب</small></div>
-            <div className="stat"><b>{active}</b><small>مفعّل</small></div>
-            <div className="stat"><b>{users.length - active}</b><small>مستني تفعيل</small></div>
+            <div className="stat"><b>{activeWeek}</b><small>دخل آخر 7 أيام</small></div>
           </div>
-          <input className="search" placeholder="🔎 دوّر بالاسم أو الإيميل أو الرقم" value={q} onChange={(e) => setQ(e.target.value)} />
+          <input className="search" placeholder="🔎 دوّر بالاسم أو الإيميل" value={q} onChange={(e) => setQ(e.target.value)} />
           <button className="btn small" onClick={load}>🔄 تحديث</button>
           {shown.map((u) => (
-            <div key={u.uid} className={`card ${u.access ? '' : 'pending'}`}>
+            <div key={u.uid} className="card">
               <div className="between">
                 <div style={{ minWidth: 0 }}>
                   <b dir="auto">{u.name || '—'}</b>
                   <div className="small muted" dir="ltr" style={{ overflowWrap: 'anywhere' }}>{u.email}</div>
-                  {u.phone ? (
+                  {u.phone && (
                     <a className="small" dir="ltr" href={`https://wa.me/2${u.phone}`} target="_blank" rel="noopener noreferrer">
                       📞 {u.phone} (واتساب)
                     </a>
-                  ) : (
-                    <div className="small muted">📞 مفيش رقم</div>
                   )}
                 </div>
-                <button className={`btn small ${u.access ? 'good' : 'primary'}`} style={{ flex: 'none' }} onClick={() => toggle(u)}>
-                  {u.access ? '✅ مفعّل' : 'تفعيل'}
-                </button>
               </div>
               <p className="small" style={{ margin: '8px 0 4px' }}>
                 آخر ظهور: {when(u.lastSeenAt)} · اتسجل: {when(u.createdAt)}

@@ -358,7 +358,6 @@ body, .topbar, .bottomnav { transition: background-color .3s ease, color .3s eas
 .auth-tabs { justify-content: center; }
 .auth-form { text-align: start; }
 .auth-msg { font-weight: 600; animation: fadeIn .3s ease both; }
-.card.pending { border-inline-start: 4px solid #ca8a04; }
 body:has(.auth-page) .bottomnav { display: none; }
 @media (min-width: 960px) { body:has(.auth-page) { padding-inline-start: 0; } }
 
@@ -386,12 +385,6 @@ body.protect img { -webkit-user-drag: none; pointer-events: none; }
 }
 
 /* pricing card on the sign-in page */
-.pricing { text-align: start; }
-.pricing .price { display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-bottom: 6px; }
-.pricing .price b { font-size: 2rem; color: var(--primary); }
-.pricing .price small { font-size: 1rem; }
-.pricing ul { list-style: none; padding: 0; margin: 8px 0; }
-.pricing li { padding: 4px 0; font-size: 0.92rem; }
 .btn.tiktok { background: #000; border-color: #000; color: #fff; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px; }
 :root[data-theme='dark'] .btn.tiktok { border-color: #333; }
 
