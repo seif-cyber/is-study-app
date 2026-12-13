@@ -173,6 +173,9 @@ select, input[type='date'], .search, .notes {
 .md table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
 .md th { background: var(--primary); color: #fff; }
 :root[data-theme='dark'] .md th { background: #1d3366; }
+.md th strong, .md th em, .md th a { color: inherit; }
+.md th code { background: rgba(255,255,255,.2); color: inherit; }
+.md thead:not(:has(th:not(:empty))) { display: none; }
 .md th, .md td { padding: 8px 10px; border: 1px solid var(--border); text-align: start; vertical-align: top; }
 .md tr:nth-child(even) td { background: var(--surface-2); }
 .md .figure { display: block; margin: 14px 0; text-align: center; }
