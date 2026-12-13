@@ -1,11 +1,10 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect } from 'react';
 
-// Makes copying the material harder for subscribed students:
-// no text selection / copy / right-click / print / save on the lessons, and a faint watermark with the
-// student's email over every page, so any screenshot or photo that leaks shows whose account it came from.
+// Makes copying the material harder for signed-in students:
+// no text selection / copy / right-click / print / save on the lessons.
 const BLOCKED_KEYS = new Set(['c', 'x', 'a', 'p', 's', 'u']);
 
-export default function Protect({ email, children }) {
+export default function Protect({ children }) {
   useEffect(() => {
     document.body.classList.add('protect');
     const editable = (t) => t?.closest?.('input, textarea, select, [contenteditable="true"]');
@@ -25,16 +24,5 @@ export default function Protect({ email, children }) {
     };
   }, []);
 
-  const mark = useMemo(() => {
-    const text = (email || '').replace(/[<&>"]/g, '');
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200"><text x="160" y="100" text-anchor="middle" transform="rotate(-25 160 100)" font-family="Arial" font-size="15" fill="#808080">${text}</text></svg>`;
-    return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
-  }, [email]);
-
-  return (
-    <>
-      {children}
-      <div className="watermark" aria-hidden="true" style={{ backgroundImage: mark }} />
-    </>
-  );
+  return children;
 }

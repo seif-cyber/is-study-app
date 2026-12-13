@@ -218,7 +218,7 @@ export default function AuthGate({ children }) {
     const slot = a.profile?.devices?.[kind];
     if (!slot) return <BindDevice kind={kind} />;
     if (slot.id !== deviceId()) return <DeviceBlocked kind={kind} email={a.user.email} />;
-    return <Protect email={a.user.email}>{children}</Protect>;
+    return <Protect>{children}</Protect>;
   }
   return children;
 }
