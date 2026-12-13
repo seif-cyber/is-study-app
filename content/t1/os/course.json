@@ -81,7 +81,7 @@
       "n": 1,
       "title": "Sec1: Intro & Virtualization",
       "titleAr": "مقدمة وتثبيت Linux",
-      "pdf": "12ndZtWUR3mjUJVKHb535g0wlq3w_8twl"
+      "pdf": "1l4MSvbcPzYe5G4uhNhbU8_NdfRJInwl_"
     },
     {
       "id": "sec02",
@@ -89,7 +89,7 @@
       "n": 2,
       "title": "Sec2: Basic Linux Commands",
       "titleAr": "أوامر Linux الأساسية",
-      "pdf": "1rltW2cMDlCFKSG8yOApw_UUGK9ebd2pf"
+      "pdf": "1bL5P35nBZVKPbZV5o9-68toHM-8WT0Jb"
     },
     {
       "id": "sec02lab",
@@ -97,7 +97,7 @@
       "n": 3,
       "title": "Sec2 Lab: Practice",
       "titleAr": "تطبيق عملي",
-      "pdf": "15PlOOd4BQs2SarYCxM8pEr_nNBo7Mvyk"
+      "pdf": "1gAZI_ZCpF438QUBMgnYoUpCHrYWS7_ni"
     },
     {
       "id": "sec03",
@@ -105,7 +105,7 @@
       "n": 4,
       "title": "Sec3: cp & mv Commands",
       "titleAr": "أوامر النسخ والنقل",
-      "pdf": "1mBKbKokbZym2ZrhCA6hOnjYv-FOjY-sK"
+      "pdf": "1FJSAGsKolyIarnqtBSoCLrq28brVCze9"
     },
     {
       "id": "sec04",
@@ -113,7 +113,7 @@
       "n": 5,
       "title": "Sec4: Permissions (chmod)",
       "titleAr": "الصلاحيات",
-      "pdf": "1mQ7rn70PJae4AY_SBa05Js9Hmr9mswCk"
+      "pdf": "1o00_FXbx4Rxtyn_QOTUsJobq6RCRU5-F"
     },
     {
       "id": "sec05",
@@ -121,7 +121,7 @@
       "n": 6,
       "title": "Sec5: Git & GitHub",
       "titleAr": "Git و GitHub",
-      "pdf": "1sZXhMf6Ab7fBN7Cs1aT2bAdnCAAN3yM4"
+      "pdf": "12yYTjH3uvVXWAD96067tkmkZTS44h9Dv"
     },
     {
       "id": "sec06sem",
@@ -129,7 +129,7 @@
       "n": 7,
       "title": "Sec6: Semaphores",
       "titleAr": "الـ Semaphores",
-      "pdf": "12nSBS1bQnfMCSuOuvZuSuumB0l8i3ai4"
+      "pdf": "1IsRyrIEAK7dTJrqsd_lg2VHRH7NMPLfU"
     },
     {
       "id": "sec06sch",
@@ -137,7 +137,7 @@
       "n": 8,
       "title": "Sec6: Task Scheduling",
       "titleAr": "جدولة المهام",
-      "pdf": "1V8p0XGMxX_WJsQNgpTYH_G0izNW_et8Q"
+      "pdf": "1dok4b7JtWtEQsyPXtqfU44zf7kk5LlqH"
     },
     {
       "id": "midbank",
